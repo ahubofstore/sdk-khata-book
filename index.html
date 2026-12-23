@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SDK Khata Book</title>
+<style>
+:root{
+  --bg:#eef4f0; --surface:#ffffff; --surface2:#f4f8f5; --ink:#12211a; --muted:#5d7267;
+  --line:#dce8df; --brand:#0b6b3a; --brand2:#084f2b; --brand-soft:#e2f2e7;
+  --red:#c0392b; --red-soft:#fdecea; --amber:#b7791f; --amber-soft:#fdf3e0;
+  --wa:#25d366; --shadow:0 6px 24px rgba(8,60,35,.10); --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1511; --surface:#15211b; --surface2:#1a2a21; --ink:#eaf4ee; --muted:#9db8a9;
+    --line:#26392e; --brand:#2fae66; --brand2:#2fae66; --brand-soft:#173325;
+    --red:#ff8a7a; --red-soft:#3a1d19; --amber:#f0c169; --amber-soft:#372b12;
+    --shadow:0 6px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0}
+p{margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 8px}
+.hidden{display:none!important}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--brand2);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;box-shadow:var(--shadow)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#fff;color:var(--brand2);
+  display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.5px}
+.topbar h1{font-size:20px;line-height:1.15}
+.topbar .sub{font-size:12.5px;opacity:.85}
+.topbar .spacer{flex:1}
+.icon-btn{min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);
+  color:#fff;font-size:19px;display:grid;place-items:center;padding:0 10px}
+.icon-btn:active{background:rgba(255,255,255,.3)}
+
+/* ---------- generic ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:10px 18px;border:0;border-radius:13px;background:var(--brand);color:#fff;
+  font-weight:700;font-size:15.5px;text-decoration:none}
+.btn:active{filter:brightness(.92)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn.wa{background:var(--wa);color:#06340f}
+.btn.small{min-height:40px;padding:7px 13px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;align-items:center}
+.row.wrap-row{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:13.5px}
+.section-title{font-size:17px;margin:20px 2px 10px}
+.empty{text-align:center;padding:30px 18px;color:var(--muted)}
+.empty .big{font-size:40px;margin-bottom:8px}
+.empty h3{color:var(--ink);margin-bottom:6px;font-size:16px}
+label.field{display:block;margin-bottom:13px}
+label.field span{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],
+input[type=date],input[type=month],input[type=search],select,textarea{
+  width:100%;min-height:48px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface);font-size:16px;outline:none}
+textarea{min-height:74px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+.alert{border-radius:13px;padding:13px 15px;font-size:14.5px;margin-bottom:14px;line-height:1.5}
+.alert.err{background:var(--red-soft);color:var(--red);border:1px solid var(--red)}
+.alert.info{background:var(--brand-soft);border:1px solid var(--line)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.chip.red{background:var(--red-soft);color:var(--red)}
+.chip.green{background:var(--brand-soft);color:var(--brand)}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+
+/* ---------- auth ---------- */
+.auth-hero{text-align:center;padding:26px 10px 6px}
+.auth-hero .book{width:84px;height:84px;margin:0 auto 14px;border-radius:22px;background:var(--brand2);
+  color:#fff;display:grid;place-items:center;font-size:34px;box-shadow:var(--shadow)}
+.auth-hero h2{font-size:26px;margin-bottom:6px}
+.auth-hero p{color:var(--muted);font-size:15px;line-height:1.55}
+.tabs{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:16px}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--brand);color:#fff}
+.link-btn{background:none;border:0;color:var(--brand);font-weight:700;min-height:44px;padding:8px 6px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:650;margin-bottom:5px}
+.stat .val{font-size:22px;font-weight:850;word-break:break-word}
+.stat.hero{grid-column:1/-1;background:var(--brand2);color:#fff;border:0}
+.stat.hero .lbl{color:rgba(255,255,255,.85)}
+.stat.hero .val{font-size:32px}
+.val.red{color:var(--red)} .val.green{color:var(--brand)}
+
+/* ---------- lists ---------- */
+.list-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+  display:grid;place-items:center;font-weight:850;font-size:19px}
+.list-item .name{font-weight:750;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-item .meta{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list-item .amt{text-align:right;flex:0 0 auto}
+.list-item .amt .n{font-weight:850;font-size:16.5px}
+.list-item .amt .t{font-size:12px;color:var(--muted)}
+.entry{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.entry .dot{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.entry .dot.up{background:var(--red-soft);color:var(--red)}
+.entry .dot.down{background:var(--brand-soft);color:var(--brand)}
+.entry .amt{font-weight:850;white-space:nowrap}
+.mini-btn{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--surface2);
+  border-radius:10px;font-size:15px;padding:0 9px}
+.searchbar{position:relative;margin-bottom:12px}
+.fab-row{display:flex;gap:10px;margin-bottom:14px}
+.fab-row .btn{flex:1}
+
+/* ---------- ad banner ---------- */
+.ad{background:linear-gradient(135deg,#0b6b3a,#084f2b);color:#fff;border-radius:var(--radius);
+  padding:17px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
+.ad::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;
+  background:rgba(255,255,255,.10)}
+.ad .tag{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.ad h3{font-size:19px;line-height:1.3;margin-bottom:6px;position:relative;z-index:1}
+.ad p{font-size:14.5px;line-height:1.55;opacity:.94;position:relative;z-index:1;margin-bottom:13px}
+.ad .btn{background:#fff;color:#084f2b;position:relative;z-index:1}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:6px 6px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+.bottomnav-in{max-width:760px;margin:0 auto;display:flex}
+.bottomnav button{flex:1;min-height:56px;border:0;background:none;border-radius:12px;color:var(--muted);
+  font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
+.bottomnav button .ic{font-size:21px;line-height:1}
+.bottomnav button.on{color:var(--brand);background:var(--brand-soft)}
+.wa-float{position:fixed;right:16px;z-index:41;width:58px;height:58px;border-radius:50%;background:var(--wa);
+  display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none;
+  bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+.wa-float svg{width:31px;height:31px;fill:#fff}
+
+/* ---------- modal / toast ---------- */
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(5,20,12,.55);display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--surface);width:100%;max-width:560px;max-height:92dvh;overflow:auto;
+  border-radius:20px 20px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+@media(min-width:640px){.modal-bg{align-items:center;padding:20px}.modal{border-radius:20px}}
+.modal h3{font-size:19px;margin-bottom:14px}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);font-weight:750}
+.seg button.on-red{background:var(--red);border-color:var(--red);color:#fff}
+.seg button.on-green{background:var(--brand);border-color:var(--brand);color:#fff}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);z-index:80;opacity:0;pointer-events:none;
+  bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:#12211a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:650;font-size:14.5px;
+  max-width:calc(100vw - 32px);text-align:center;transition:.25s;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.spinner{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--brand);
+  margin:40px auto;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spinner{animation:none}#toast{transition:none}}
+.bar-row{margin-bottom:11px}
+.bar-row .row{justify-content:space-between;font-size:14px;margin-bottom:5px}
+.bar{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right}
+/* ---------- calculator ---------- */
+.calc-bg{position:fixed;inset:0;z-index:70;background:rgba(5,20,12,.6);display:flex;align-items:flex-end;justify-content:center}
+.calc{background:var(--surface);width:100%;max-width:430px;border-radius:20px 20px 0 0;
+  padding:18px 16px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+@media(min-width:640px){.calc-bg{align-items:center;padding:20px}.calc{border-radius:20px}}
+.calc-display{background:var(--surface2);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;text-align:right;margin-bottom:12px;min-height:86px}
+.calc-expr{color:var(--muted);font-size:16px;min-height:22px;word-break:break-all}
+.calc-result{font-size:34px;font-weight:900;word-break:break-all;line-height:1.15}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calc-grid button{min-height:58px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface2);font-size:21px;font-weight:750}
+.calc-grid button:active{filter:brightness(.93)}
+.calc-grid button.op{background:var(--brand-soft);color:var(--brand)}
+.calc-grid button.eq{background:var(--brand);color:#fff;border-color:var(--brand)}
+.calc-grid button.danger{background:var(--red-soft);color:var(--red)}
+.amount-row{display:flex;gap:9px}
+.amount-row input{flex:1;min-width:0}
+.amount-row .btn{flex:0 0 auto}
+.print-only{display:none}
+@media print{
+  body{padding:0;background:#fff;color:#000}
+  .topbar,.bottomnav,.wa-float,.no-print,#toast{display:none!important}
+  .view{display:none!important}
+  #view-report{display:block!important}
+  .card,.stat{box-shadow:none;border:1px solid #bbb}
+  .print-only{display:block}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">SDK</div>
+    <div class="grow">
+      <h1>SDK Khata Book</h1>
+      <div class="sub" id="headerSub">Dukaan aur zaati hisaab, aik jagah</div>
+    </div>
+    <button class="icon-btn hidden" id="calcTopBtn" type="button" aria-label="Calculator kholein" title="Calculator">🧮</button>
+    <button class="icon-btn hidden" id="logoutTopBtn" type="button" aria-label="Logout" title="Logout">⎋</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="fatalError" class="alert err hidden" role="alert"></div>
+  <div id="loadingBox"><div class="spinner" aria-label="Load ho raha hai"></div>
+    <p class="muted" style="text-align:center">Load ho raha hai…</p></div>
+
+  <!-- ============ AUTH ============ -->
+  <section id="authView" class="hidden">
+    <div class="auth-hero">
+      <div class="book">📒</div>
+      <h2>Apna khata, mehfooz online</h2>
+      <p>Har kisi ka apna account. Dukaan ka udhaar, vasooli aur zaati kharcha — sab kuch aap ke account mein mehfooz rahega.</p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabLogin" class="on">Login</button>
+        <button type="button" id="tabSignup">Naya Account</button>
+      </div>
+      <div id="authError" class="alert err hidden" role="alert"></div>
+      <div id="authInfo" class="alert info hidden" role="status"></div>
+      <form id="authForm">
+        <label class="field hidden" id="nameField"><span>Aap ka naam</span>
+          <input type="text" id="authName" autocomplete="name" placeholder="Masalan: Muhammad Ali"></label>
+        <label class="field"><span>Email</span>
+          <input type="email" id="authEmail" autocomplete="email" required placeholder="aapki@email.com"></label>
+        <label class="field"><span>Password</span>
+          <input type="password" id="authPassword" autocomplete="current-password" required minlength="6" placeholder="Kam az kam 6 haroof"></label>
+        <button class="btn block" type="submit" id="authSubmit">Login Karein</button>
+      </form>
+      <div style="text-align:center">
+        <button class="link-btn" type="button" id="forgotBtn">Password bhool gaye?</button>
+      </div>
+    </div>
+    <div id="adAuth"></div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div id="appView" class="hidden">
+
+    <!-- HOME -->
+    <section class="view" id="view-home">
+      <h2 id="greeting" style="font-size:21px;margin:4px 2px 14px">Assalam-o-Alaikum</h2>
+      <div class="stats">
+        <div class="stat hero">
+          <div class="lbl">Dukaan — Kul Udhaar Lena Hai</div>
+          <div class="val" id="statTotalUdhaar">Rs. 0</div>
+          <div class="lbl" id="statCustomersLine" style="margin:6px 0 0"></div>
+        </div>
+        <div class="stat"><div class="lbl">Is Mahinay Vasooli</div><div class="val green" id="statVasooliMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Is Mahinay Udhaar Diya</div><div class="val red" id="statUdhaarMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Zaati Aamdani (mahina)</div><div class="val green" id="statIncomeMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Zaati Kharcha (mahina)</div><div class="val red" id="statExpenseMonth">Rs. 0</div></div>
+      </div>
+      <div class="fab-row no-print">
+        <button class="btn" type="button" data-goto="dukaan">🏪 Dukaan Khata</button>
+        <button class="btn ghost" type="button" data-goto="zaati">👛 Zaati Kharcha</button>
+      </div>
+      <div class="fab-row no-print">
+        <button class="btn ghost block" type="button" id="calcHomeBtn">🧮 Calculator — hisaab karke raqam khate mein daalein</button>
+      </div>
+      <div id="adHome"></div>
+      <h3 class="section-title">Haal ki entries</h3>
+      <div id="recentList"></div>
+    </section>
+
+    <!-- DUKAAN -->
+    <section class="view hidden" id="view-dukaan">
+      <div class="stats">
+        <div class="stat hero">
+          <div class="lbl">Kul Udhaar Lena Hai</div>
+          <div class="val" id="dukaanTotal">Rs. 0</div>
+          <div class="lbl" id="dukaanCount" style="margin:6px 0 0"></div>
+        </div>
+      </div>
+      <div class="fab-row">
+        <button class="btn block" type="button" id="addCustomerBtn">＋ Naya Grahak Add Karein</button>
+      </div>
+      <div class="searchbar">
+        <input type="search" id="customerSearch" placeholder="🔍 Grahak ka naam ya number dhoondein" aria-label="Grahak dhoondein">
+      </div>
+      <div id="customerList"></div>
+    </section>
+
+    <!-- CUSTOMER DETAIL -->
+    <section class="view hidden" id="view-customer">
+      <button class="link-btn" type="button" id="backToDukaan">← Wapas grahakon ki list</button>
+      <div class="card">
+        <div class="row">
+          <div class="avatar" id="custAvatar">?</div>
+          <div class="grow">
+            <h2 id="custName" style="font-size:20px"></h2>
+            <div class="muted" id="custMeta"></div>
+          </div>
+        </div>
+        <div style="text-align:center;padding:16px 0 6px">
+          <div class="muted" id="custBalanceLabel">Balance</div>
+          <div id="custBalance" style="font-size:32px;font-weight:900">Rs. 0</div>
+        </div>
+        <div class="fab-row" style="margin-top:12px">
+          <button class="btn red" type="button" id="addUdhaarBtn">↑ Udhaar Diya</button>
+          <button class="btn" type="button" id="addVasooliBtn">↓ Vasooli Mili</button>
+        </div>
+        <div class="fab-row">
+          <button class="btn wa" type="button" id="reminderBtn">WhatsApp Reminder</button>
+          <a class="btn ghost hidden" id="callBtn" href="#">📞 Call</a>
+        </div>
+        <div class="row wrap-row">
+          <button class="btn ghost small" type="button" id="editCustomerBtn">✏️ Grahak Edit</button>
+          <button class="btn ghost small" type="button" id="deleteCustomerBtn" style="color:var(--red)">🗑 Grahak Delete</button>
+        </div>
+      </div>
+      <h3 class="section-title">Is grahak ki entries</h3>
+      <div id="custEntries"></div>
+    </section>
+
+    <!-- ZAATI -->
+    <section class="view hidden" id="view-zaati">
+      <label class="field"><span>Mahina chunein</span>
+        <input type="month" id="zaatiMonth"></label>
+      <div class="stats">
+        <div class="stat"><div class="lbl">Aamdani</div><div class="val green" id="zaatiIncome">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Kharcha</div><div class="val red" id="zaatiExpense">Rs. 0</div></div>
+        <div class="stat hero"><div class="lbl">Bachat (Aamdani − Kharcha)</div><div class="val" id="zaatiSaving">Rs. 0</div></div>
+      </div>
+      <div class="fab-row">
+        <button class="btn block" type="button" id="addZaatiBtn">＋ Kharcha / Aamdani Add Karein</button>
+      </div>
+      <div class="card" id="categoryCard">
+        <h3 style="font-size:16px;margin-bottom:13px">Kharcha kis cheez par hua</h3>
+        <div id="categoryBars"></div>
+      </div>
+      <h3 class="section-title">Is mahinay ki entries</h3>
+      <div id="zaatiList"></div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view hidden" id="view-report">
+      <div class="print-only" style="margin-bottom:14px">
+        <h2>SDK Khata Book — Report</h2>
+        <p id="printMeta"></p>
+      </div>
+      <h2 style="font-size:21px;margin:4px 2px 14px" class="no-print">Report aur Backup</h2>
+      <div class="stats">
+        <div class="stat"><div class="lbl">Kul Udhaar Lena Hai</div><div class="val red" id="repUdhaar">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Grahak</div><div class="val" id="repCustomers">0</div></div>
+        <div class="stat"><div class="lbl">Kul Vasooli (ab tak)</div><div class="val green" id="repVasooli">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Kul Udhaar Diya (ab tak)</div><div class="val" id="repGiven">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Zaati Aamdani (is mahina)</div><div class="val green" id="repIncome">Rs. 0</div></div>
+        <div class="stat"><div class="lbl">Zaati Kharcha (is mahina)</div><div class="val red" id="repExpense">Rs. 0</div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:10px">Sab se zyada udhaar walay grahak</h3>
+        <div id="repTopDebtors"></div>
+      </div>
+      <div class="card no-print">
+        <h3 style="font-size:16px;margin-bottom:6px">Backup aur Export</h3>
+        <p class="muted" style="margin-bottom:14px;line-height:1.55">Apna saara data file mein mehfooz karein. Backup file baad mein isi app mein wapas restore bhi ho sakti hai.</p>
+        <div class="fab-row">
+          <button class="btn" type="button" id="backupBtn">⬇ Backup (JSON)</button>
+          <button class="btn ghost" type="button" id="csvBtn">⬇ CSV Export</button>
+        </div>
+        <div class="fab-row">
+          <button class="btn ghost" type="button" id="restoreBtn">⬆ Backup Restore Karein</button>
+          <button class="btn ghost" type="button" id="printBtn">⬇ Report File</button>
+        </div>
+        <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+        <p class="muted">Report file download karke browser mein kholein — wahan se print ya “Save as PDF” ho jayegi.</p>
+      </div>
+      <div id="adReport" class="no-print"></div>
+    </section>
+
+    <!-- MORE / ADMIN -->
+    <section class="view hidden" id="view-more">
+      <h2 style="font-size:21px;margin:4px 2px 14px">Mera Account</h2>
+      <div class="card">
+        <div class="row">
+          <div class="avatar" id="profileAvatar">?</div>
+          <div class="grow">
+            <div class="name" id="profileName" style="font-weight:800;font-size:17px"></div>
+            <div class="muted" id="profileEmail"></div>
+          </div>
+          <span class="chip amber hidden" id="adminChip">ADMIN</span>
+        </div>
+        <form id="profileForm" style="margin-top:16px">
+          <label class="field"><span>Naam badlein</span>
+            <input type="text" id="profileNameInput" autocomplete="name"></label>
+          <button class="btn ghost block" type="submit" id="profileSaveBtn">Naam Save Karein</button>
+        </form>
+      </div>
+
+      <div class="card hidden" id="adminPanel">
+        <h3 style="font-size:17px;margin-bottom:6px">👑 Admin Panel</h3>
+        <p class="muted" style="margin-bottom:14px;line-height:1.55">Ye panel sirf aap ko nazar aata hai. Yahan se app mein chalnay wali mashoori (ad banner) badlein.</p>
+        <form id="adsForm">
+          <label class="field"><span>Mashoori ka title</span>
+            <input type="text" id="adsTitle" maxlength="90"></label>
+          <label class="field"><span>Mashoori ki tafseel</span>
+            <textarea id="adsText" maxlength="300"></textarea></label>
+          <label class="field"><span>Button ka text</span>
+            <input type="text" id="adsButton" maxlength="40"></label>
+          <label class="row" style="margin-bottom:14px;min-height:44px">
+            <input type="checkbox" id="adsEnabled" style="width:22px;height:22px">
+            <span style="font-weight:650">Mashoori sab users ko dikhayein</span>
+          </label>
+          <button class="btn block" type="submit" id="adsSaveBtn">Mashoori Save Karein</button>
+        </form>
+        <h3 style="font-size:16px;margin:20px 0 8px">App Stats</h3>
+        <div id="adminStatsBox"><p class="muted">Stats load ho rahay hain…</p></div>
+        <button class="btn ghost small" type="button" id="statsRefreshBtn" style="margin-top:10px">Stats Dobara Load Karein</button>
+      </div>
+
+      <div id="adMore"></div>
+
+      <div class="card">
+        <h3 style="font-size:16px;margin-bottom:8px">SDK Khata Book ke baaray mein</h3>
+        <p class="muted" style="line-height:1.6">Dukaan ka udhaar khata aur zaati kharcha/aamdani — har user ka data sirf usi ke account mein mehfooz hai. WhatsApp reminder, report aur backup sab isi app mein hai.</p>
+        <p class="muted" style="line-height:1.6;margin-top:8px">Banaya gaya: <strong>Azeem Arslan</strong> — Graphic Designing, Website Development, Digital Marketing, YouTube Automation.</p>
+      </div>
+      <button class="btn red block" type="button" id="logoutBtn">Logout Karein</button>
+    </section>
+  </div>
+</main>
+
+<nav class="bottomnav hidden" id="bottomNav" aria-label="App menu">
+  <div class="bottomnav-in">
+    <button type="button" data-nav="home" class="on"><span class="ic">🏠</span>Home</button>
+    <button type="button" data-nav="dukaan"><span class="ic">🏪</span>Dukaan</button>
+    <button type="button" data-nav="zaati"><span class="ic">👛</span>Zaati</button>
+    <button type="button" data-nav="report"><span class="ic">📊</span>Report</button>
+    <button type="button" data-nav="more"><span class="ic">👤</span>Account</button>
+  </div>
+</nav>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Azeem Arslan se WhatsApp par baat karein"
+   href="https://wa.me/923708793459?text=Assalam-o-Alaikum%20Azeem%20bhai%2C%20mujhe%20aap%20ki%20services%20ke%20baary%20mein%20maloomat%20chahiye.">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5.1 2.5 7.2L4.6 29l7.1-1.9c1.3.7 2.8 1.1 4.3 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.3-1.4-2.9-1.4-4.5 0-4.7 3.8-8.5 8.4-8.5s8.4 3.8 8.4 8.5-3.8 8.3-8.4 8.3zm4.6-6.3c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-2.9-1.4-4.7-4.2-5-4.4-.2-.3.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<div id="modalRoot"></div>
+<div id="calcRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var ADMIN_EMAIL="ahubofstore@gmail.com";
+var OWNER_WA="923708793459";
+var DEFAULT_AD={
+  title:"Graphic Designing, Website, Digital Marketing — Azeem Arslan",
+  text:"Poster, logo, social media design, professional website, digital marketing aur YouTube automation. Apnay karobar ko online barhayein — aaj hi WhatsApp par baat karein.",
+  buttonText:"WhatsApp Par Order Karein", enabled:true
+};
+var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankhwah","Karobar","Deegar"];
+
+var state={user:null,profileName:"",customers:[],entries:[],expenses:[],ads:null,
+  currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date())};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){var v=Math.round(Number(n)||0);
+  return (v<0?"− Rs. ":"Rs. ")+Math.abs(v).toLocaleString("en-US")}
+function todayStr(){var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function fmtDate(s){if(!s)return"";var p=String(s).split("-");if(p.length!==3)return esc(s);
+  var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return Number(p[2])+" "+(months[Number(p[1])-1]||"")+" "+p[0]}
+function initial(name){var t=String(name||"?").trim();return t?t.charAt(0).toUpperCase():"?"}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200)}
+function waNumber(phone){var d=String(phone||"").replace(/\D/g,"");
+  if(d.indexOf("00")===0)d=d.slice(2);
+  if(d.charAt(0)==="0")d="92"+d.slice(1);
+  return d}
+
+/* ---------- Firebase init ---------- */
+if(typeof firebase==="undefined"||!firebase.initializeApp){
+  $("loadingBox").classList.add("hidden");
+  var fe=$("fatalError");fe.classList.remove("hidden");
+  fe.textContent="Internet se server load nahi ho saka. Apna internet check karke page dobara kholein — SDK Khata Book ko chalnay ke liye internet chahiye.";
+  return;
+}
+firebase.initializeApp({
+  apiKey:"AIzaSyCA5fG-h8vu_HPXBqWb1Or3WE03Nsb_zWQ",
+  authDomain:"sdk-khata-book.firebaseapp.com",
+  projectId:"sdk-khata-book",
+  storageBucket:"sdk-khata-book.firebasestorage.app",
+  messagingSenderId:"561282315492",
+  appId:"1:561282315492:web:fb7747c2963e9bf2b868f1"
+});
+var auth=firebase.auth(), db=firebase.firestore();
+
+function userRef(){return db.collection("users").doc(state.user.uid)}
+function isAdmin(){return state.user && String(state.user.email||"").toLowerCase()===ADMIN_EMAIL}
+
+/* ---------- Ads ---------- */
+function adHTML(){
+  var ad=state.ads||DEFAULT_AD;
+  if(ad.enabled===false)return "";
+  return '<div class="ad"><div class="tag">Mashoori</div><h3>'+esc(ad.title||DEFAULT_AD.title)+
+    '</h3><p>'+esc(ad.text||DEFAULT_AD.text)+'</p>'+
+    '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/'+OWNER_WA+
+    '?text='+encodeURIComponent("Assalam-o-Alaikum Azeem bhai, mujhe aap ki services (design / website / marketing) ke baary mein maloomat chahiye.")+
+    '">'+esc(ad.buttonText||DEFAULT_AD.buttonText)+'</a></div>';
+}
+function renderAds(){
+  var h=adHTML();
+  ["adAuth","adHome","adReport","adMore"].forEach(function(id){var el=$(id);if(el)el.innerHTML=h});
+}
+
+/* ---------- Computed ---------- */
+function balanceOf(customerId){
+  var bal=0;
+  state.entries.forEach(function(e){if(e.customerId===customerId){
+    bal+= e.type==="vasooli" ? -(Number(e.amount)||0) : (Number(e.amount)||0);}});
+  return bal;
+}
+function customerById(id){for(var i=0;i<state.customers.length;i++)
+  if(state.customers[i].id===id)return state.customers[i];return null}
+function monthEntries(list,mk){return list.filter(function(e){return String(e.date||"").slice(0,7)===mk})}
+function sum(list){return list.reduce(function(a,e){return a+(Number(e.amount)||0)},0)}
+
+/* ---------- Render: home/report ---------- */
+function entryRowHTML(e,showCustomer){
+  var isVas=e.type==="vasooli";
+  var cust=showCustomer?customerById(e.customerId):null;
+  var title=(isVas?"Vasooli mili":"Udhaar diya")+(cust?" — "+cust.name:"");
+  return '<div class="entry"><div class="dot '+(isVas?"down":"up")+'">'+(isVas?"↓":"↑")+'</div>'+
+    '<div class="grow"><div style="font-weight:700">'+esc(title)+'</div>'+
+    '<div class="muted">'+fmtDate(e.date)+(e.note?" · "+esc(e.note):"")+'</div></div>'+
+    '<div class="amt" style="color:'+(isVas?"var(--brand)":"var(--red)")+'">'+(isVas?"+":"−")+" "+money(e.amount)+'</div></div>';
+}
+function renderHome(){
+  var total=0,owing=0;
+  state.customers.forEach(function(c){var b=balanceOf(c.id);if(b>0){total+=b;owing++}});
+  $("statTotalUdhaar").textContent=money(total);
+  $("dukaanTotal").textContent=money(total);
+  var line=state.customers.length+" grahak · "+owing+" par udhaar baqi hai";
+  $("statCustomersLine").textContent=line; $("dukaanCount").textContent=line;
+  var mk=monthKey(new Date());
+  var mEntries=monthEntries(state.entries,mk);
+  $("statVasooliMonth").textContent=money(sum(mEntries.filter(function(e){return e.type==="vasooli"})));
+  $("statUdhaarMonth").textContent=money(sum(mEntries.filter(function(e){return e.type!=="vasooli"})));
+  var mExp=monthEntries(state.expenses,mk);
+  $("statIncomeMonth").textContent=money(sum(mExp.filter(function(e){return e.type==="aamdani"})));
+  $("statExpenseMonth").textContent=money(sum(mExp.filter(function(e){return e.type!=="aamdani"})));
+  var recent=state.entries.slice().sort(function(a,b){
+    return String(b.date||"").localeCompare(String(a.date||""))}).slice(0,6);
+  $("recentList").innerHTML=recent.length?recent.map(function(e){return entryRowHTML(e,true)}).join("")
+    :'<div class="card empty"><div class="big">📒</div><h3>Abhi koi entry nahi</h3><p>Dukaan khata mein grahak add karke pehli udhaar entry likhein.</p></div>';
+  /* report */
+  $("repUdhaar").textContent=money(total);
+  $("repCustomers").textContent=String(state.customers.length);
+  $("repVasooli").textContent=money(sum(state.entries.filter(function(e){return e.type==="vasooli"})));
+  $("repGiven").textContent=money(sum(state.entries.filter(function(e){return e.type!=="vasooli"})));
+  $("repIncome").textContent=$("statIncomeMonth").textContent;
+  $("repExpense").textContent=$("statExpenseMonth").textContent;
+  var debtors=state.customers.map(function(c){return{c:c,b:balanceOf(c.id)}})
+    .filter(function(x){return x.b>0}).sort(function(a,b){return b.b-a.b}).slice(0,10);
+  $("repTopDebtors").innerHTML=debtors.length
+    ?'<table><tr><th>Grahak</th><th>Udhaar baqi</th></tr>'+debtors.map(function(x){
+      return "<tr><td>"+esc(x.c.name)+(x.c.phone?'<div class="muted">'+esc(x.c.phone)+"</div>":"")+
+        "</td><td><strong>"+money(x.b)+"</strong></td></tr>"}).join("")+"</table>"
+    :'<p class="muted">Kisi grahak par udhaar baqi nahi hai. 🎉</p>';
+  $("printMeta").textContent=(state.profileName||"")+" · "+fmtDate(todayStr());
+}
+
+/* ---------- Render: customers ---------- */
+function renderCustomers(){
+  var q=($("customerSearch").value||"").trim().toLowerCase();
+  var list=state.customers.map(function(c){return{c:c,b:balanceOf(c.id)}})
+    .filter(function(x){return !q||String(x.c.name||"").toLowerCase().indexOf(q)>-1||
+      String(x.c.phone||"").indexOf(q)>-1})
+    .sort(function(a,b){return b.b-a.b||String(a.c.name).localeCompare(String(b.c.name))});
+  if(!list.length){
+    $("customerList").innerHTML='<div class="card empty"><div class="big">🏪</div><h3>'+
+      (state.customers.length?"Koi grahak nahi mila":"Abhi koi grahak nahi")+'</h3><p>'+
+      (state.customers.length?"Search badal kar dobara dekhein.":"“Naya Grahak Add Karein” se pehla grahak add karein, phir us ka udhaar likhein.")+
+      '</p></div>';return;
+  }
+  $("customerList").innerHTML=list.map(function(x){
+    var chip=x.b>0?'<span class="chip red">Lena hai</span>'
+      :x.b<0?'<span class="chip green">Dena hai</span>':'<span class="chip green">Hisaab barabar</span>';
+    return '<button type="button" class="list-item" data-customer="'+esc(x.c.id)+'">'+
+      '<span class="avatar">'+esc(initial(x.c.name))+'</span>'+
+      '<span class="grow"><span class="name">'+esc(x.c.name)+'</span>'+
+      '<span class="meta" style="display:block">'+esc(x.c.phone||x.c.note||"Number nahi diya")+'</span></span>'+
+      '<span class="amt"><span class="n" style="color:'+(x.b>0?"var(--red)":"var(--brand)")+'">'+
+      money(Math.abs(x.b))+'</span><span class="t" style="display:block">'+chip+'</span></span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("customerList").querySelectorAll("[data-customer]"),function(btn){
+    btn.addEventListener("click",function(){openCustomer(btn.getAttribute("data-customer"))});
+  });
+}
+function openCustomer(id){state.currentCustomerId=id;renderCustomerDetail();showView("customer")}
+function renderCustomerDetail(){
+  var c=customerById(state.currentCustomerId);
+  if(!c){showView("dukaan");return}
+  var b=balanceOf(c.id);
+  $("custAvatar").textContent=initial(c.name);
+  $("custName").textContent=c.name||"";
+  $("custMeta").textContent=[c.phone,c.note].filter(Boolean).join(" · ")||"Number nahi diya";
+  $("custBalance").textContent=money(Math.abs(b));
+  $("custBalance").style.color=b>0?"var(--red)":"var(--brand)";
+  $("custBalanceLabel").textContent=b>0?"Is grahak se lena hai":b<0?"Is grahak ko dena hai":"Hisaab barabar hai";
+  var call=$("callBtn");
+  if(c.phone){call.classList.remove("hidden");call.href="tel:"+String(c.phone).replace(/[^\d+]/g,"")}
+  else call.classList.add("hidden");
+  var list=state.entries.filter(function(e){return e.customerId===c.id})
+    .sort(function(a,b2){return String(b2.date||"").localeCompare(String(a.date||""))});
+  $("custEntries").innerHTML=list.length?list.map(function(e){
+    var isVas=e.type==="vasooli";
+    return '<div class="entry"><div class="dot '+(isVas?"down":"up")+'">'+(isVas?"↓":"↑")+'</div>'+
+      '<div class="grow"><div style="font-weight:700">'+(isVas?"Vasooli mili":"Udhaar diya")+'</div>'+
+      '<div class="muted">'+fmtDate(e.date)+(e.note?" · "+esc(e.note):"")+'</div></div>'+
+      '<div><div class="amt" style="color:'+(isVas?"var(--brand)":"var(--red)")+'">'+money(e.amount)+'</div>'+
+      '<div class="row" style="justify-content:flex-end;margin-top:5px">'+
+      '<button type="button" class="mini-btn" data-edit-entry="'+esc(e.id)+'" aria-label="Entry edit">✏️</button>'+
+      '<button type="button" class="mini-btn" data-del-entry="'+esc(e.id)+'" aria-label="Entry delete">🗑</button>'+
+      '</div></div></div>';
+  }).join("")
+  :'<div class="card empty"><div class="big">🧾</div><h3>Abhi koi entry nahi</h3><p>“Udhaar Diya” ya “Vasooli Mili” se pehli entry likhein.</p></div>';
+  Array.prototype.forEach.call($("custEntries").querySelectorAll("[data-edit-entry]"),function(btn){
+    btn.addEventListener("click",function(){
+      var e=state.entries.filter(function(x){return x.id===btn.getAttribute("data-edit-entry")})[0];
+      if(e)entryModal(e.type,e);});
+  });
+  Array.prototype.forEach.call($("custEntries").querySelectorAll("[data-del-entry]"),function(btn){
+    btn.addEventListener("click",function(){
+      confirmModal("Entry delete karein?","Ye entry hamesha ke liye delete ho jayegi aur balance badal jayega.",function(){
+        userRef().collection("entries").doc(btn.getAttribute("data-del-entry")).delete()
+          .then(function(){toast("Entry delete ho gayi")})
+          .catch(function(){toast("Delete nahi ho saka, internet check karein")});
+      });});
+  });
+}
+
+/* ---------- Render: zaati ---------- */
+function renderZaati(){
+  $("zaatiMonth").value=state.zaatiMonth;
+  var list=monthEntries(state.expenses,state.zaatiMonth)
+    .sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});
+  var inc=sum(list.filter(function(e){return e.type==="aamdani"}));
+  var exp=sum(list.filter(function(e){return e.type!=="aamdani"}));
+  $("zaatiIncome").textContent=money(inc);
+  $("zaatiExpense").textContent=money(exp);
+  $("zaatiSaving").textContent=money(inc-exp);
+  var byCat={};
+  list.forEach(function(e){if(e.type!=="aamdani"){
+    var k=e.category||"Deegar";byCat[k]=(byCat[k]||0)+(Number(e.amount)||0)}});
+  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
+  $("categoryCard").classList.toggle("hidden",!cats.length);
+  $("categoryBars").innerHTML=cats.map(function(k){
+    var pct=exp?Math.round(byCat[k]/exp*100):0;
+    return '<div class="bar-row"><div class="row"><span style="font-weight:650">'+esc(k)+
+      '</span><span>'+money(byCat[k])+' · '+pct+'%</span></div>'+
+      '<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join("");
+  $("zaatiList").innerHTML=list.length?list.map(function(e){
+    var isInc=e.type==="aamdani";
+    return '<div class="entry"><div class="dot '+(isInc?"down":"up")+'">'+(isInc?"↓":"↑")+'</div>'+
+      '<div class="grow"><div style="font-weight:700">'+esc(e.category||"Deegar")+
+      ' <span class="chip '+(isInc?"green":"red")+'">'+(isInc?"Aamdani":"Kharcha")+'</span></div>'+
+      '<div class="muted">'+fmtDate(e.date)+(e.note?" · "+esc(e.note):"")+'</div></div>'+
+      '<div><div class="amt" style="color:'+(isInc?"var(--brand)":"var(--red)")+'">'+money(e.amount)+'</div>'+
+      '<div class="row" style="justify-content:flex-end;margin-top:5px">'+
+      '<button type="button" class="mini-btn" data-edit-zaati="'+esc(e.id)+'" aria-label="Entry edit">✏️</button>'+
+      '<button type="button" class="mini-btn" data-del-zaati="'+esc(e.id)+'" aria-label="Entry delete">🗑</button>'+
+      '</div></div></div>';
+  }).join("")
+  :'<div class="card empty"><div class="big">👛</div><h3>Is mahinay koi entry nahi</h3><p>“Kharcha / Aamdani Add Karein” se pehli entry likhein.</p></div>';
+  Array.prototype.forEach.call($("zaatiList").querySelectorAll("[data-edit-zaati]"),function(btn){
+    btn.addEventListener("click",function(){
+      var e=state.expenses.filter(function(x){return x.id===btn.getAttribute("data-edit-zaati")})[0];
+      if(e)zaatiModal(e);});
+  });
+  Array.prototype.forEach.call($("zaatiList").querySelectorAll("[data-del-zaati]"),function(btn){
+    btn.addEventListener("click",function(){
+      confirmModal("Entry delete karein?","Ye zaati entry hamesha ke liye delete ho jayegi.",function(){
+        userRef().collection("expenses").doc(btn.getAttribute("data-del-zaati")).delete()
+          .then(function(){toast("Entry delete ho gayi")})
+          .catch(function(){toast("Delete nahi ho saka, internet check karein")});
+      });});
+  });
+}
+function renderAll(){renderHome();renderCustomers();renderZaati();
+  if(state.currentCustomerId&&!$("view-customer").classList.contains("hidden"))renderCustomerDetail()}
+
+/* ---------- Navigation ---------- */
+function showView(name){
+  ["home","dukaan","customer","zaati","report","more"].forEach(function(v){
+    $("view-"+v).classList.toggle("hidden",v!==name)});
+  var navName=name==="customer"?"dukaan":name;
+  Array.prototype.forEach.call(document.querySelectorAll("#bottomNav [data-nav]"),function(b){
+    b.classList.toggle("on",b.getAttribute("data-nav")===navName)});
+  window.scrollTo(0,0);
+}
+Array.prototype.forEach.call(document.querySelectorAll("#bottomNav [data-nav]"),function(b){
+  b.addEventListener("click",function(){showView(b.getAttribute("data-nav"))})});
+Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(b){
+  b.addEventListener("click",function(){showView(b.getAttribute("data-goto"))})});
+$("backToDukaan").addEventListener("click",function(){showView("dukaan")});
+$("customerSearch").addEventListener("input",renderCustomers);
+$("zaatiMonth").addEventListener("change",function(){
+  if(this.value){state.zaatiMonth=this.value;renderZaati()}});
+
+/* ---------- Modal helpers ---------- */
+function openModal(html){
+  $("modalRoot").innerHTML='<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';
+  $("modalBg").addEventListener("click",function(ev){if(ev.target===this)closeModal()});
+  var first=$("modalRoot").querySelector("input,select,textarea,button.btn");
+  if(first)setTimeout(function(){try{first.focus()}catch(e){}},60);
+}
+function closeModal(){$("modalRoot").innerHTML=""}
+function confirmModal(title,text,onYes){
+  openModal("<h3>"+esc(title)+'</h3><p class="muted" style="line-height:1.6;margin-bottom:18px">'+esc(text)+
+    '</p><div class="fab-row"><button class="btn ghost" type="button" id="cfNo">Nahi, rehne dein</button>'+
+    '<button class="btn red" type="button" id="cfYes">Haan, pakka</button></div>');
+  $("cfNo").addEventListener("click",closeModal);
+  $("cfYes").addEventListener("click",function(){closeModal();onYes()});
+}
+function busy(btn,on,label){if(!btn)return;btn.disabled=on;
+  if(on){btn.dataset.old=btn.textContent;btn.textContent=label||"Save ho raha hai…"}
+  else if(btn.dataset.old)btn.textContent=btn.dataset.old}
+
+/* ---------- Customer form ---------- */
+function customerModal(existing){
+  var c=existing||{name:"",phone:"",note:""};
+  openModal("<h3>"+(existing?"Grahak Edit Karein":"Naya Grahak Add Karein")+'</h3><form id="custForm">'+
+    '<label class="field"><span>Grahak ka naam *</span><input type="text" id="cfName" required maxlength="80" value="'+esc(c.name)+'"></label>'+
+    '<label class="field"><span>Mobile / WhatsApp number</span><input type="tel" id="cfPhone" maxlength="20" placeholder="03XX XXXXXXX" value="'+esc(c.phone||"")+'"></label>'+
+    '<label class="field"><span>Pata / note</span><input type="text" id="cfNote" maxlength="120" placeholder="Masalan: Galli No 6" value="'+esc(c.note||"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="cfCancel">Cancel</button>'+
+    '<button class="btn" type="submit" id="cfSave">'+(existing?"Save Karein":"Grahak Add Karein")+'</button></div></form>');
+  $("cfCancel").addEventListener("click",closeModal);
+  $("custForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var data={name:$("cfName").value.trim(),phone:$("cfPhone").value.trim(),note:$("cfNote").value.trim()};
+    if(!data.name){toast("Grahak ka naam likhein");return}
+    busy($("cfSave"),true);
+    var ref=userRef().collection("customers");
+    var p=existing?ref.doc(existing.id).update(data)
+      :ref.add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
+    p.then(function(){closeModal();toast(existing?"Grahak save ho gaya":"Grahak add ho gaya")})
+     .catch(function(){busy($("cfSave"),false);toast("Save nahi ho saka, internet check karein")});
+  });
+}
+$("addCustomerBtn").addEventListener("click",function(){customerModal(null)});
+$("editCustomerBtn").addEventListener("click",function(){
+  var c=customerById(state.currentCustomerId);if(c)customerModal(c)});
+$("deleteCustomerBtn").addEventListener("click",function(){
+  var c=customerById(state.currentCustomerId);if(!c)return;
+  confirmModal("Grahak delete karein?",
+    "“"+c.name+"” aur is ki saari entries hamesha ke liye delete ho jayengi. Ye wapas nahi aayega.",function(){
+    var batch=db.batch();
+    state.entries.filter(function(e){return e.customerId===c.id}).forEach(function(e){
+      batch.delete(userRef().collection("entries").doc(e.id))});
+    batch.delete(userRef().collection("customers").doc(c.id));
+    batch.commit().then(function(){state.currentCustomerId=null;showView("dukaan");toast("Grahak delete ho gaya")})
+      .catch(function(){toast("Delete nahi ho saka, internet check karein")});
+  });
+});
+
+/* ---------- Dukaan entry form ---------- */
+function entryModal(type,existing){
+  var c=customerById(state.currentCustomerId);if(!c)return;
+  var cur=existing?existing.type:type;
+  openModal("<h3>"+(existing?"Entry Edit Karein":"Nayi Entry")+" — "+esc(c.name)+'</h3><form id="entryForm">'+
+    '<div class="seg"><button type="button" id="segUdhaar">↑ Udhaar Diya</button>'+
+    '<button type="button" id="segVasooli">↓ Vasooli Mili</button></div>'+
+    '<label class="field"><span>Raqam (Rs.) *</span><span class="amount-row"><input type="number" id="efAmount" required min="1" step="any" inputmode="decimal" value="'+(existing?esc(existing.amount):"")+'"><button class="btn ghost" type="button" id="efCalc">🧮 Calculator</button></span></label>'+
+    '<label class="field"><span>Tareekh</span><input type="date" id="efDate" value="'+esc(existing?existing.date:todayStr())+'"></label>'+
+    '<label class="field"><span>Note</span><input type="text" id="efNote" maxlength="140" placeholder="Masalan: Cheeni, atta" value="'+esc(existing?existing.note||"":"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="efCancel">Cancel</button>'+
+    '<button class="btn" type="submit" id="efSave">Save Karein</button></div></form>');
+  function paint(){
+    $("segUdhaar").className=cur==="udhaar"?"on-red":"";
+    $("segVasooli").className=cur==="vasooli"?"on-green":"";
+  }
+  paint();
+  $("segUdhaar").addEventListener("click",function(){cur="udhaar";paint()});
+  $("segVasooli").addEventListener("click",function(){cur="vasooli";paint()});
+  $("efCancel").addEventListener("click",closeModal);
+  $("efCalc").addEventListener("click",function(){openCalculator("efAmount")});
+  $("entryForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var amount=Number($("efAmount").value);
+    if(!(amount>0)){toast("Sahi raqam likhein");return}
+    var data={customerId:c.id,type:cur,amount:amount,
+      date:$("efDate").value||todayStr(),note:$("efNote").value.trim()};
+    busy($("efSave"),true);
+    var ref=userRef().collection("entries");
+    var p=existing?ref.doc(existing.id).update(data)
+      :ref.add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
+    p.then(function(){closeModal();toast(cur==="vasooli"?"Vasooli likh di gayi":"Udhaar likh diya gaya")})
+     .catch(function(){busy($("efSave"),false);toast("Save nahi ho saka, internet check karein")});
+  });
+}
+$("addUdhaarBtn").addEventListener("click",function(){entryModal("udhaar",null)});
+$("addVasooliBtn").addEventListener("click",function(){entryModal("vasooli",null)});
+
+/* WhatsApp reminder */
+$("reminderBtn").addEventListener("click",function(){
+  var c=customerById(state.currentCustomerId);if(!c)return;
+  var num=waNumber(c.phone);
+  if(num.length<10){toast("Is grahak ka sahi WhatsApp number pehle add karein (Grahak Edit se)");return}
+  var b=balanceOf(c.id);
+  var shop=state.profileName||"SDK Khata Book";
+  var msg=b>0
+    ?"Assalam-o-Alaikum "+c.name+" bhai, aap ke khata mein "+money(b)+" udhaar baqi hai. Meharbani karke jald ada kar dein. Shukriya — "+shop+" (SDK Khata Book)"
+    :b<0
+    ?"Assalam-o-Alaikum "+c.name+" bhai, aap ke khata mein "+money(-b)+" aap ke haq mein baqi hai. — "+shop+" (SDK Khata Book)"
+    :"Assalam-o-Alaikum "+c.name+" bhai, aap ka khata hisaab barabar hai, koi udhaar baqi nahi. Shukriya — "+shop+" (SDK Khata Book)";
+  window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
+});
+
+/* ---------- Zaati form ---------- */
+function zaatiModal(existing){
+  var cur=existing?existing.type:"kharcha";
+  var catOpts=CATEGORIES.map(function(k){
+    return '<option value="'+esc(k)+'"'+(existing&&existing.category===k?" selected":"")+">"+esc(k)+"</option>"}).join("");
+  openModal("<h3>"+(existing?"Entry Edit Karein":"Kharcha / Aamdani Add Karein")+'</h3><form id="zaatiForm">'+
+    '<div class="seg"><button type="button" id="segKharcha">↑ Kharcha</button>'+
+    '<button type="button" id="segAamdani">↓ Aamdani</button></div>'+
+    '<label class="field"><span>Category</span><select id="zfCategory">'+catOpts+'</select></label>'+
+    '<label class="field"><span>Raqam (Rs.) *</span><span class="amount-row"><input type="number" id="zfAmount" required min="1" step="any" inputmode="decimal" value="'+(existing?esc(existing.amount):"")+'"><button class="btn ghost" type="button" id="zfCalc">🧮 Calculator</button></span></label>'+
+    '<label class="field"><span>Tareekh</span><input type="date" id="zfDate" value="'+esc(existing?existing.date:todayStr())+'"></label>'+
+    '<label class="field"><span>Note</span><input type="text" id="zfNote" maxlength="140" placeholder="Masalan: Bijli ka bill" value="'+esc(existing?existing.note||"":"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="zfCancel">Cancel</button>'+
+    '<button class="btn" type="submit" id="zfSave">Save Karein</button></div></form>');
+  function paint(){
+    $("segKharcha").className=cur==="kharcha"?"on-red":"";
+    $("segAamdani").className=cur==="aamdani"?"on-green":"";
+  }
+  paint();
+  $("segKharcha").addEventListener("click",function(){cur="kharcha";paint()});
+  $("segAamdani").addEventListener("click",function(){cur="aamdani";paint()});
+  $("zfCancel").addEventListener("click",closeModal);
+  $("zfCalc").addEventListener("click",function(){openCalculator("zfAmount")});
+  $("zaatiForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var amount=Number($("zfAmount").value);
+    if(!(amount>0)){toast("Sahi raqam likhein");return}
+    var data={type:cur,category:$("zfCategory").value,amount:amount,
+      date:$("zfDate").value||todayStr(),note:$("zfNote").value.trim()};
+    busy($("zfSave"),true);
+    var ref=userRef().collection("expenses");
+    var p=existing?ref.doc(existing.id).update(data)
+      :ref.add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
+    p.then(function(){closeModal();
+        state.zaatiMonth=String(data.date).slice(0,7);renderZaati();
+        toast(cur==="aamdani"?"Aamdani likh di gayi":"Kharcha likh diya gaya")})
+     .catch(function(){busy($("zfSave"),false);toast("Save nahi ho saka, internet check karein")});
+  });
+}
+$("addZaatiBtn").addEventListener("click",function(){zaatiModal(null)});
+
+/* ---------- Backup / CSV / Restore / Print ---------- */
+function download(filename,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=filename;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+}
+function stripCreated(list){return list.map(function(x){
+  var o={};Object.keys(x).forEach(function(k){if(k!=="createdAt")o[k]=x[k]});return o})}
+$("backupBtn").addEventListener("click",function(){
+  var data={app:"SDK Khata Book",version:1,exportedAt:new Date().toISOString(),
+    customers:stripCreated(state.customers),entries:stripCreated(state.entries),
+    expenses:stripCreated(state.expenses)};
+  download("sdk-khata-book-backup-"+todayStr()+".json",JSON.stringify(data,null,2),"application/json");
+  toast("Backup file download ho gayi");
+});
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+$("csvBtn").addEventListener("click",function(){
+  var rows=[["Qisam","Naam / Category","Tareekh","Raqam (Rs.)","Note"]];
+  state.entries.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))})
+    .forEach(function(e){var c=customerById(e.customerId);
+      rows.push([e.type==="vasooli"?"Dukaan - Vasooli":"Dukaan - Udhaar Diya",
+        c?c.name:"(delete shuda grahak)",e.date||"",e.amount||0,e.note||""])});
+  state.expenses.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))})
+    .forEach(function(e){
+      rows.push([e.type==="aamdani"?"Zaati - Aamdani":"Zaati - Kharcha",
+        e.category||"Deegar",e.date||"",e.amount||0,e.note||""])});
+  download("sdk-khata-book-"+todayStr()+".csv",
+    "﻿"+rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n"),"text/csv");
+  toast("CSV file download ho gayi");
+});
+$("restoreBtn").addEventListener("click",function(){$("restoreFile").click()});
+$("restoreFile").addEventListener("change",function(){
+  var file=this.files&&this.files[0];this.value="";
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var data;
+    try{data=JSON.parse(String(reader.result))}catch(e){toast("Ye sahi backup file nahi hai");return}
+    if(!data||!Array.isArray(data.customers)||!Array.isArray(data.entries)||!Array.isArray(data.expenses)){
+      toast("Ye SDK Khata Book ki backup file nahi lagti");return}
+    confirmModal("Backup restore karein?",
+      "File mein "+data.customers.length+" grahak, "+data.entries.length+
+      " dukaan entries aur "+data.expenses.length+" zaati entries hain. Ye aap ke account mein add / update ho jayengi.",function(){
+      var jobs=[];
+      function writeAll(colName,list){
+        for(var i=0;i<list.length;i+=400){
+          var batch=db.batch();
+          list.slice(i,i+400).forEach(function(item){
+            if(!item||typeof item!=="object")return;
+            var copy={};Object.keys(item).forEach(function(k){if(k!=="id")copy[k]=item[k]});
+            var ref=item.id?userRef().collection(colName).doc(String(item.id))
+                           :userRef().collection(colName).doc();
+            batch.set(ref,copy,{merge:true});
+          });
+          jobs.push(batch.commit());
+        }
+      }
+      writeAll("customers",data.customers);
+      writeAll("entries",data.entries);
+      writeAll("expenses",data.expenses);
+      Promise.all(jobs).then(function(){toast("Backup restore ho gaya 🎉")})
+        .catch(function(){toast("Restore mukammal nahi ho saka, internet check karke dobara try karein")});
+    });
+  };
+  reader.onerror=function(){toast("File parhi nahi ja saki")};
+  reader.readAsText(file);
+});
+$("printBtn").addEventListener("click",function(){
+  var total=0;
+  var custRows=state.customers.map(function(c){return{c:c,b:balanceOf(c.id)}})
+    .sort(function(a,b){return b.b-a.b}).map(function(x){
+      if(x.b>0)total+=x.b;
+      return "<tr><td>"+esc(x.c.name)+"</td><td>"+esc(x.c.phone||"")+"</td><td>"+
+        (x.b>0?money(x.b)+" lena hai":x.b<0?money(-x.b)+" dena hai":"Hisaab barabar")+"</td></tr>";
+    }).join("");
+  var entryRows=state.entries.slice()
+    .sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))})
+    .map(function(e){var c=customerById(e.customerId);
+      return "<tr><td>"+fmtDate(e.date)+"</td><td>"+esc(c?c.name:"")+"</td><td>"+
+        (e.type==="vasooli"?"Vasooli mili":"Udhaar diya")+"</td><td>"+money(e.amount)+
+        "</td><td>"+esc(e.note||"")+"</td></tr>"}).join("");
+  var zaatiRows=state.expenses.slice()
+    .sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))})
+    .map(function(e){
+      return "<tr><td>"+fmtDate(e.date)+"</td><td>"+esc(e.category||"Deegar")+"</td><td>"+
+        (e.type==="aamdani"?"Aamdani":"Kharcha")+"</td><td>"+money(e.amount)+
+        "</td><td>"+esc(e.note||"")+"</td></tr>"}).join("");
+  var html="<!doctype html><html lang='ur'><head><meta charset='utf-8'>"+
+    "<meta name='viewport' content='width=device-width,initial-scale=1'>"+
+    "<title>SDK Khata Book Report</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#12211a}"+
+    "h1{color:#084f2b}table{width:100%;border-collapse:collapse;margin:10px 0 26px;font-size:14px}"+
+    "td,th{border:1px solid #ccc;padding:7px;text-align:left}.big{font-size:20px;font-weight:800}</style></head><body>"+
+    "<h1>SDK Khata Book — Report</h1><p>"+esc(state.profileName||"")+" · "+fmtDate(todayStr())+"</p>"+
+    "<p class='big'>Kul udhaar lena hai: "+money(total)+"</p>"+
+    "<h2>Grahak aur balance</h2><table><tr><th>Naam</th><th>Number</th><th>Balance</th></tr>"+
+    (custRows||"<tr><td colspan='3'>Koi grahak nahi</td></tr>")+"</table>"+
+    "<h2>Dukaan entries</h2><table><tr><th>Tareekh</th><th>Grahak</th><th>Qisam</th><th>Raqam</th><th>Note</th></tr>"+
+    (entryRows||"<tr><td colspan='5'>Koi entry nahi</td></tr>")+"</table>"+
+    "<h2>Zaati kharcha / aamdani</h2><table><tr><th>Tareekh</th><th>Category</th><th>Qisam</th><th>Raqam</th><th>Note</th></tr>"+
+    (zaatiRows||"<tr><td colspan='5'>Koi entry nahi</td></tr>")+"</table>"+
+    "<p>SDK Khata Book — by Azeem Arslan · WhatsApp 0370 8793459</p></body></html>";
+  download("sdk-khata-book-report-"+todayStr()+".html",html,"text/html");
+  toast("Report file download ho gayi — browser mein khol kar print / PDF karein");
+});
+
+/* ---------- Profile / Admin ---------- */
+$("profileForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var name=$("profileNameInput").value.trim();
+  if(!name){toast("Naam likhein");return}
+  busy($("profileSaveBtn"),true);
+  Promise.all([
+    state.user.updateProfile({displayName:name}),
+    userRef().set({name:name,email:state.user.email},{merge:true})
+  ]).then(function(){state.profileName=name;paintProfile();busy($("profileSaveBtn"),false);
+      toast("Naam save ho gaya")})
+    .catch(function(){busy($("profileSaveBtn"),false);toast("Save nahi ho saka, internet check karein")});
+});
+function paintProfile(){
+  var name=state.profileName||(state.user&&state.user.displayName)||"";
+  $("greeting").textContent="Assalam-o-Alaikum"+(name?", "+name:"")+" 👋";
+  $("profileName").textContent=name||"SDK Khata Book User";
+  $("profileEmail").textContent=state.user?state.user.email:"";
+  $("profileAvatar").textContent=initial(name||(state.user?state.user.email:"?"));
+  $("profileNameInput").value=name;
+  $("headerSub").textContent=name?name+" ka khata":"Dukaan aur zaati hisaab, aik jagah";
+}
+function paintAdmin(){
+  var admin=isAdmin();
+  $("adminPanel").classList.toggle("hidden",!admin);
+  $("adminChip").classList.toggle("hidden",!admin);
+  if(!admin)return;
+  var ad=state.ads||DEFAULT_AD;
+  $("adsTitle").value=ad.title||"";
+  $("adsText").value=ad.text||"";
+  $("adsButton").value=ad.buttonText||"";
+  $("adsEnabled").checked=ad.enabled!==false;
+  loadAdminStats();
+}
+function loadAdminStats(){
+  if(!isAdmin())return;
+  $("adminStatsBox").innerHTML='<p class="muted">Stats load ho rahay hain…</p>';
+  db.collection("adminStats").get().then(function(snap){
+    if(snap.empty){
+      $("adminStatsBox").innerHTML='<p class="muted" style="line-height:1.6">Abhi server par app stats maujood nahi hain. Jab stats record honge to yahan nazar aayenge. (Users ka zaati khata admin ko bhi nazar nahi aata — har user ka data sirf usi ka hai.)</p>';
+      return;
+    }
+    var html="<table>";
+    snap.forEach(function(doc){
+      var d=doc.data();
+      Object.keys(d).forEach(function(k){
+        var v=d[k];
+        if(v&&typeof v.toDate==="function")v=fmtDate(v.toDate().toISOString().slice(0,10));
+        else if(typeof v==="object")v=JSON.stringify(v);
+        html+="<tr><td>"+esc(doc.id)+" · "+esc(k)+"</td><td><strong>"+esc(v)+"</strong></td></tr>";
+      });
+    });
+    $("adminStatsBox").innerHTML=html+"</table>";
+  }).catch(function(){
+    $("adminStatsBox").innerHTML='<p class="muted">Stats load nahi ho sakay. Internet check karke dobara try karein.</p>';
+  });
+}
+$("statsRefreshBtn").addEventListener("click",loadAdminStats);
+$("adsForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!isAdmin()){toast("Ye sirf admin kar sakta hai");return}
+  var data={title:$("adsTitle").value.trim()||DEFAULT_AD.title,
+    text:$("adsText").value.trim()||DEFAULT_AD.text,
+    buttonText:$("adsButton").value.trim()||DEFAULT_AD.buttonText,
+    enabled:$("adsEnabled").checked,
+    updatedBy:state.user.email,
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  busy($("adsSaveBtn"),true);
+  db.collection("appConfig").doc("ads").set(data,{merge:true})
+    .then(function(){busy($("adsSaveBtn"),false);toast("Mashoori save ho gayi — sab users ko nayi mashoori nazar aayegi")})
+    .catch(function(){busy($("adsSaveBtn"),false);toast("Save nahi ho saka — sirf admin account se save hota hai")});
+});
+
+/* ---------- Auth UI ---------- */
+function setAuthMode(mode){
+  state.authMode=mode;
+  $("tabLogin").classList.toggle("on",mode==="login");
+  $("tabSignup").classList.toggle("on",mode==="signup");
+  $("nameField").classList.toggle("hidden",mode!=="signup");
+  $("authSubmit").textContent=mode==="signup"?"Account Banayein":"Login Karein";
+  $("authPassword").setAttribute("autocomplete",mode==="signup"?"new-password":"current-password");
+  $("forgotBtn").classList.toggle("hidden",mode!=="login");
+  $("authError").classList.add("hidden");
+}
+$("tabLogin").addEventListener("click",function(){setAuthMode("login")});
+$("tabSignup").addEventListener("click",function(){setAuthMode("signup")});
+function authErrorMsg(err){
+  var code=(err&&err.code)||"";
+  var map={
+    "auth/invalid-email":"Email sahi nahi likhi gayi.",
+    "auth/user-not-found":"Is email ka account nahi mila. Pehle “Naya Account” banayein.",
+    "auth/wrong-password":"Password ghalat hai. Dobara check karein.",
+    "auth/invalid-credential":"Email ya password ghalat hai.",
+    "auth/email-already-in-use":"Is email ka account pehle se bana hai. Login karein.",
+    "auth/weak-password":"Password kamzor hai — kam az kam 6 haroof rakhein.",
+    "auth/too-many-requests":"Bohat zyada koshishein ho gayi hain. Thodi dair baad dobara try karein.",
+    "auth/network-request-failed":"Internet nahi mil raha. Connection check karke dobara try karein."
+  };
+  return map[code]||"Kuch ghalat ho gaya. Internet check karke dobara try karein.";
+}
+function showAuthError(msg){var e=$("authError");e.textContent=msg;e.classList.remove("hidden")}
+$("authForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  $("authError").classList.add("hidden");$("authInfo").classList.add("hidden");
+  var email=$("authEmail").value.trim(),pass=$("authPassword").value;
+  var name=$("authName").value.trim();
+  if(state.authMode==="signup"&&!name){showAuthError("Apna naam likhein.");return}
+  busy($("authSubmit"),true,state.authMode==="signup"?"Account ban raha hai…":"Login ho raha hai…");
+  var p=state.authMode==="signup"
+    ?auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
+        return cred.user.updateProfile({displayName:name}).then(function(){
+          return db.collection("users").doc(cred.user.uid).set(
+            {name:name,email:email,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+        });})
+    :auth.signInWithEmailAndPassword(email,pass);
+  p.catch(function(err){busy($("authSubmit"),false);showAuthError(authErrorMsg(err))});
+});
+$("forgotBtn").addEventListener("click",function(){
+  var email=$("authEmail").value.trim();
+  if(!email){showAuthError("Pehle apni email likhein, phir “Password bhool gaye?” dabayein.");return}
+  auth.sendPasswordResetEmail(email).then(function(){
+    var i=$("authInfo");
+    i.textContent="Password badalnay ki email "+email+" par bhej di gayi hai. Gmail check karein (Spam folder bhi).";
+    i.classList.remove("hidden");$("authError").classList.add("hidden");
+  }).catch(function(err){showAuthError(authErrorMsg(err))});
+});
+function doLogout(){
+  confirmModal("Logout karein?","Aap ka data account mein mehfooz rahega. Dobara login karke sab wapas mil jayega.",function(){
+    auth.signOut().then(function(){toast("Logout ho gaya")});
+  });
+}
+$("logoutBtn").addEventListener("click",doLogout);
+$("logoutTopBtn").addEventListener("click",doLogout);
+
+/* ---------- Data listeners ---------- */
+function stopListeners(){state.unsubs.forEach(function(u){try{u()}catch(e){}});state.unsubs=[]}
+function snapList(snap){var out=[];snap.forEach(function(d){
+  var o=d.data();o.id=d.id;out.push(o)});return out}
+function startListeners(){
+  stopListeners();
+  var base=userRef();
+  state.unsubs.push(base.collection("customers").onSnapshot(function(s){
+    state.customers=snapList(s);renderAll();
+  },function(){toast("Grahak load nahi ho sakay, internet check karein")}));
+  state.unsubs.push(base.collection("entries").onSnapshot(function(s){
+    state.entries=snapList(s);renderAll();
+  },function(){toast("Entries load nahi ho sakin, internet check karein")}));
+  state.unsubs.push(base.collection("expenses").onSnapshot(function(s){
+    state.expenses=snapList(s);renderAll();
+  },function(){toast("Zaati khata load nahi ho saka, internet check karein")}));
+  state.unsubs.push(db.collection("appConfig").doc("ads").onSnapshot(function(doc){
+    state.ads=doc.exists?doc.data():null;renderAds();paintAdmin();
+  },function(){state.ads=null;renderAds()}));
+}
+
+auth.onAuthStateChanged(function(user){
+  $("loadingBox").classList.add("hidden");
+  state.user=user;
+  if(!user){
+    stopListeners();
+    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;
+    $("appView").classList.add("hidden");
+    $("bottomNav").classList.add("hidden");
+    $("logoutTopBtn").classList.add("hidden");
+    $("calcTopBtn").classList.add("hidden");
+    $("authView").classList.remove("hidden");
+    $("headerSub").textContent="Dukaan aur zaati hisaab, aik jagah";
+    busy($("authSubmit"),false);
+    renderAds();
+    return;
+  }
+  $("authView").classList.add("hidden");
+  $("appView").classList.remove("hidden");
+  $("bottomNav").classList.remove("hidden");
+  $("logoutTopBtn").classList.remove("hidden");
+  $("calcTopBtn").classList.remove("hidden");
+  state.profileName=user.displayName||"";
+  paintProfile();paintAdmin();showView("home");renderAll();
+  userRef().get().then(function(doc){
+    if(doc.exists&&doc.data().name){state.profileName=doc.data().name}
+    else{
+      userRef().set({name:state.profileName,email:user.email,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});
+    }
+    paintProfile();renderHome();
+  }).catch(function(){});
+  startListeners();
+});
+
+/* ---------- Calculator ---------- */
+var calc={expr:"",targetId:null,justEvaluated:false};
+function calcPretty(s){return s.replace(/\*/g,"×").replace(/\//g,"÷").replace(/-/g,"−")||"0"}
+function calcEval(expr){
+  var s=String(expr).replace(/\s+/g,"");
+  if(!s)throw new Error("empty");
+  var i=0;
+  function peek(){return s.charAt(i)}
+  function parseExpr(){
+    var v=parseTerm();
+    while(peek()==="+"||peek()==="-"){var op=s.charAt(i++);var r=parseTerm();
+      v=op==="+"?v+r:v-r}
+    return v;
+  }
+  function parseTerm(){
+    var v=parseFactor();
+    while(peek()==="*"||peek()==="/"){var op=s.charAt(i++);var r=parseFactor();
+      if(op==="/"){if(r===0)throw new Error("zero");v=v/r}else v=v*r}
+    return v;
+  }
+  function parseFactor(){
+    var v;
+    if(peek()==="-"){i++;v=-parseFactor()}
+    else if(peek()==="+"){i++;v=parseFactor()}
+    else if(peek()==="("){i++;v=parseExpr();
+      if(peek()!==")")throw new Error("paren");i++}
+    else{
+      var m=/^\d*\.?\d+/.exec(s.slice(i));
+      if(!m)throw new Error("num");
+      v=parseFloat(m[0]);i+=m[0].length;
+    }
+    while(peek()==="%"){i++;v=v/100}
+    return v;
+  }
+  var out=parseExpr();
+  if(i!==s.length||!isFinite(out))throw new Error("bad");
+  return out;
+}
+function calcFormat(n){
+  var r=Math.round(n*100000000)/100000000;
+  return String(r);
+}
+function calcPaint(){
+  var ex=$("calcExpr"),res=$("calcResult");
+  if(!ex)return;
+  ex.textContent=calc.expr?calcPretty(calc.expr):"Hisaab likhein";
+  try{
+    res.textContent=calc.expr?calcFormat(calcEval(calc.expr)):"0";
+  }catch(e){res.textContent=calc.expr?"…":"0"}
+}
+function calcPress(key){
+  var last=calc.expr.slice(-1);
+  if(key==="C"){calc.expr="";calc.justEvaluated=false}
+  else if(key==="⌫"){calc.expr=calc.expr.slice(0,-1);calc.justEvaluated=false}
+  else if(key==="="){
+    try{calc.expr=calcFormat(calcEval(calc.expr));calc.justEvaluated=true}
+    catch(e){toast("Hisaab mukammal nahi — pehle sahi number likhein");return}
+  }
+  else if("+-*/".indexOf(key)>-1){
+    if(!calc.expr&&key!=="-")return;
+    if("+-*/".indexOf(last)>-1)calc.expr=calc.expr.slice(0,-1)+key;
+    else calc.expr+=key;
+    calc.justEvaluated=false;
+  }
+  else if(key==="%"){
+    if(!/[\d)]$/.test(calc.expr))return;
+    calc.expr+="%";calc.justEvaluated=false;
+  }
+  else if(key==="."){
+    var parts=calc.expr.split(/[+\-*/()]/);
+    if(parts[parts.length-1].indexOf(".")>-1)return;
+    if(calc.justEvaluated){calc.expr="0.";calc.justEvaluated=false}
+    else calc.expr+=(/[\d]$/.test(calc.expr)?".":"0.");
+  }
+  else{ /* digit */
+    if(calc.justEvaluated){calc.expr=key;calc.justEvaluated=false}
+    else calc.expr+=key;
+  }
+  if(calc.expr.length>60)calc.expr=calc.expr.slice(0,60);
+  calcPaint();
+}
+function closeCalculator(){$("calcRoot").innerHTML="";calc.targetId=null}
+function openCalculator(targetId){
+  calc.targetId=targetId||null;
+  calc.expr="";calc.justEvaluated=false;
+  var keys=["C","⌫","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","="];
+  var grid=keys.map(function(k){
+    var cls=k==="="?"eq":k==="C"?"danger":"÷×−+%⌫".indexOf(k)>-1?"op":"";
+    var style=k==="0"?' style="grid-column:span 2"':"";
+    return '<button type="button" class="'+cls+'" data-calc="'+k+'"'+style+">"+k+"</button>";
+  }).join("");
+  $("calcRoot").innerHTML='<div class="calc-bg" id="calcBg"><div class="calc" role="dialog" aria-modal="true" aria-label="Calculator">'+
+    '<div class="row" style="margin-bottom:12px"><h3 class="grow" style="font-size:18px">🧮 Calculator</h3>'+
+    '<button type="button" class="mini-btn" id="calcClose" aria-label="Calculator band karein">✕</button></div>'+
+    '<div class="calc-display"><div class="calc-expr" id="calcExpr">Hisaab likhein</div>'+
+    '<div class="calc-result" id="calcResult">0</div></div>'+
+    '<div class="calc-grid">'+grid+'</div>'+
+    '<p class="muted" style="margin:12px 2px;line-height:1.55">Percentage ke liye: 200 ka 10% nikalna ho to <strong>200 × 10 %</strong> dabayein.</p>'+
+    '<button type="button" class="btn block" id="calcUse">'+
+    (calc.targetId?"✓ Ye Raqam Khate Mein Daalein":"Result Copy Karein")+'</button>'+
+    '</div></div>';
+  $("calcBg").addEventListener("click",function(ev){if(ev.target===this)closeCalculator()});
+  $("calcClose").addEventListener("click",closeCalculator);
+  Array.prototype.forEach.call($("calcRoot").querySelectorAll("[data-calc]"),function(btn){
+    btn.addEventListener("click",function(){
+      var k=btn.getAttribute("data-calc");
+      calcPress(k==="×"?"*":k==="÷"?"/":k==="−"?"-":k);
+    });
+  });
+  $("calcUse").addEventListener("click",function(){
+    var val;
+    try{val=calcEval(calc.expr)}catch(e){toast("Pehle sahi hisaab likhein");return}
+    if(calc.targetId){
+      var input=$(calc.targetId);
+      if(!(val>0)){toast("Raqam zero se zyada honi chahiye");return}
+      if(input)input.value=String(Math.round(val*100)/100);
+      closeCalculator();
+      toast("Raqam bhar di gayi: "+money(val));
+    }else{
+      var text=calcFormat(val);
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){toast("Result copy ho gaya: "+text)})
+          .catch(function(){toast("Result: "+text)});
+      }else toast("Result: "+text);
+    }
+  });
+  calcPaint();
+}
+$("calcTopBtn").addEventListener("click",function(){openCalculator(null)});
+$("calcHomeBtn").addEventListener("click",function(){openCalculator(null)});
+document.addEventListener("keydown",function(ev){
+  if(!$("calcBg"))return;
+  var k=ev.key;
+  if(k==="Escape")closeCalculator();
+  else if(/^[0-9.+\-*/%]$/.test(k)){ev.preventDefault();calcPress(k)}
+  else if(k==="Enter"||k==="="){ev.preventDefault();calcPress("=")}
+  else if(k==="Backspace"){ev.preventDefault();calcPress("⌫")}
+});
+
+renderAds();
+})();
+</script>
+</body>
+</html>
