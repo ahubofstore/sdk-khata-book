@@ -215,6 +215,23 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
 .shop-card{border:1.5px solid var(--brand);background:var(--brand-soft)}
 .shop-card .shop-name-display{font-size:19px;font-weight:850;word-break:break-word}
 .shop-card .row{flex-wrap:wrap}
+.shop-logo-avatar{overflow:hidden;padding:0}
+.shop-logo-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.shop-detail-display{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:3px;word-break:break-word}
+.shop-detail-display .chip{margin-inline-end:6px}
+.receipt-paper .r-shop-logo{width:64px;height:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 8px}
+.receipt-paper .r-type{font-size:13px;font-weight:800;color:#0b6b3a;letter-spacing:.2px}
+.logo-picker{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.logo-picker .lp-preview{width:62px;height:62px;flex:0 0 62px;border-radius:15px;background:var(--brand-soft);
+  border:1.5px dashed var(--brand);display:grid;place-items:center;font-size:27px;overflow:hidden}
+.logo-picker .lp-preview img{width:100%;height:100%;object-fit:cover;display:block}
+details.more-details{border:1px solid var(--line);border-radius:13px;padding:4px 13px;margin-bottom:14px;background:var(--surface2)}
+details.more-details summary{min-height:46px;display:flex;align-items:center;font-weight:750;cursor:pointer;font-size:15px}
+details.more-details .inner{padding-top:6px}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=time]{width:100%;min-height:48px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface);font-size:16px;outline:none;direction:ltr}
+html[dir="rtl"] input[type=time]{text-align:left}
 .receipt-paper .r-shop{font-size:13.5px;color:#5d7267}
 .receipt-paper .r-row{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
 .receipt-paper .r-row .k{color:#5d7267}
@@ -288,6 +305,10 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
           <input type="text" id="authShopName" maxlength="80" placeholder="e.g. Al Hafiz Burger Point" data-i18n-ph="shopNamePh"></label>
         <label class="field hidden" id="shopPhoneField"><span data-i18n="shopPhoneLabel">Shop mobile / WhatsApp number *</span>
           <input type="tel" id="authShopPhone" maxlength="20" placeholder="03XX XXXXXXX"></label>
+        <label class="field hidden" id="shopTypeField"><span data-i18n="shopTypeLabel">What type of shop is it? (optional)</span>
+          <select id="authShopType"></select></label>
+        <label class="field hidden" id="shopTypeOtherField"><span data-i18n="shopTypeOtherLabel">Write your shop type</span>
+          <input type="text" id="authShopTypeOther" maxlength="50" placeholder="e.g. Toys Shop" data-i18n-ph="shopTypeOtherPh"></label>
         <label class="field"><span data-i18n="email">Email</span>
           <input type="email" id="authEmail" autocomplete="email" required placeholder="aapki@email.com"></label>
         <label class="field"><span data-i18n="password">Password</span>
@@ -309,11 +330,12 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
       <h2 id="greeting" style="font-size:21px;margin:4px 2px 14px">Welcome</h2>
       <div class="card shop-card">
         <div class="row">
-          <div class="avatar" aria-hidden="true">🏪</div>
+          <div class="avatar shop-logo-avatar" aria-hidden="true">🏪</div>
           <div class="grow">
             <div class="muted" data-i18n="myShop">🏪 My Shop</div>
             <div class="shop-name-display">Add your shop</div>
             <div class="muted shop-meta-display"></div>
+            <div class="shop-detail-display"></div>
           </div>
           <button class="btn small edit-shop-btn" type="button">＋ Add My Shop</button>
         </div>
@@ -346,10 +368,11 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
       <h2 style="font-size:21px;margin:4px 2px 14px" id="shopViewTitle">🏪 My Shop</h2>
       <div class="card shop-card">
         <div class="row">
-          <div class="avatar" aria-hidden="true">🏪</div>
+          <div class="avatar shop-logo-avatar" aria-hidden="true">🏪</div>
           <div class="grow">
             <div class="shop-name-display">Add your shop</div>
             <div class="muted shop-meta-display"></div>
+            <div class="shop-detail-display"></div>
           </div>
         </div>
         <button class="btn block edit-shop-btn" type="button" style="margin-top:13px">＋ Add My Shop</button>
@@ -484,7 +507,8 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
       <div class="card shop-card">
         <h3 style="font-size:17px;margin-bottom:10px" data-i18n="myShop">🏪 My Shop</h3>
         <div class="shop-name-display">Add your shop</div>
-        <div class="muted shop-meta-display" style="margin:4px 0 13px"></div>
+        <div class="muted shop-meta-display" style="margin-top:4px"></div>
+        <div class="shop-detail-display" style="margin-bottom:13px"></div>
         <button class="btn block edit-shop-btn" type="button">＋ Add My Shop</button>
       </div>
 
@@ -560,7 +584,7 @@ var DEFAULT_ADS={
 function defaultAd(){return DEFAULT_ADS[state.lang]||DEFAULT_ADS.en}
 var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankhwah","Karobar","Deegar"];
 
-var state={user:null,profileName:"",shop:{name:"",phone:"",address:""},customers:[],entries:[],expenses:[],ads:null,lang:"en",
+var state={user:null,profileName:"",shop:{name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""},customers:[],entries:[],expenses:[],ads:null,lang:"en",
   currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date())};
 
 var LANG={
@@ -664,7 +688,7 @@ useAmount:"✓ Put This Amount in the Book",copyResult:"Copy Result",
 calcIncomplete:"Sum is not complete — first write a right number",
 enterValidCalc:"First write a right sum",amountPositive:"Amount must be more than zero",
 amountFilled:"Amount filled: {amount}",resultCopied:"Result copied: {result}",resultLabel:"Result: {result}",
-waOwnerMsg:"Assalam-o-Alaikum Azeem bhai, I want information about your services (design / website / marketing).",receipt:"Receipt",receiptBtn:"🧾 Receipt",balanceReceipt:"🧾 Balance Receipt",printReceipt:"🖨 Print Receipt",sendWhatsApp:"Send on WhatsApp",downloadReceipt:"⬇ Download Receipt",shareReceipt:"Share / Copy",closeBtn:"Close",receiptName:"Name",receiptNumber:"Number",receiptDate:"Date",receiptType:"Type",receiptNote:"Note",receiptAmount:"Amount",receiptBalance:"Balance",receiptShop:"Shop",thankYou:"Thank you!",receiptDownloaded:"Receipt file downloaded — open it to print",receiptCopied:"Receipt copied",printOpened:"Print page is open",popupBlocked:"Print page did not open — receipt file is downloaded, open it and print",udhaarLeft:"Loan Still to Receive",extraMoney:"Your Extra Money With Us",balanceClear:"Balance Clear",receiptOf:"Receipt — {name}",paidAmount:"Paid",loanGivenAmount:"Loan Given",remainingLoan:"Remaining Loan",totalLoanNow:"Total Loan to Receive Now",paymentSavedReceipt:"✓ Payment saved — here is the receipt",loanSavedReceipt:"✓ Loan saved — here is the receipt",printReportBtn:"🖨 Print Report",myShop:"🏪 My Shop",addMyShop:"＋ Add My Shop",editShop:"✏️ Edit Shop",shopNameLabel:"Shop name *",shopNamePh:"e.g. Al Hafiz Burger Point",shopPhoneLabel:"Shop mobile / WhatsApp number *",shopAddressLabel:"Shop address",shopAddressPh:"e.g. Main Bazaar, Street No. 6",saveShop:"Save Shop",shopSaved:"Shop saved",enterShopName:"Write your shop name",shopNotAdded:"Add your shop",shopNotAddedText:"Write your shop name, number and address. Your customers and receipt will be under your shop name.",shopReceiptNeed:"First write your shop name and shop phone number — these will come on the receipt.",enterShopPhone:"Write the right shop phone number",shopCustomers:"Customers of {shop}"},
+waOwnerMsg:"Assalam-o-Alaikum Azeem bhai, I want information about your services (design / website / marketing).",receipt:"Receipt",receiptBtn:"🧾 Receipt",balanceReceipt:"🧾 Balance Receipt",printReceipt:"🖨 Print Receipt",sendWhatsApp:"Send on WhatsApp",downloadReceipt:"⬇ Download Receipt",shareReceipt:"Share / Copy",closeBtn:"Close",receiptName:"Name",receiptNumber:"Number",receiptDate:"Date",receiptType:"Type",receiptNote:"Note",receiptAmount:"Amount",receiptBalance:"Balance",receiptShop:"Shop",thankYou:"Thank you!",receiptDownloaded:"Receipt file downloaded — open it to print",receiptCopied:"Receipt copied",printOpened:"Print page is open",popupBlocked:"Print page did not open — receipt file is downloaded, open it and print",udhaarLeft:"Loan Still to Receive",extraMoney:"Your Extra Money With Us",balanceClear:"Balance Clear",receiptOf:"Receipt — {name}",paidAmount:"Paid",loanGivenAmount:"Loan Given",remainingLoan:"Remaining Loan",totalLoanNow:"Total Loan to Receive Now",paymentSavedReceipt:"✓ Payment saved — here is the receipt",loanSavedReceipt:"✓ Loan saved — here is the receipt",printReportBtn:"🖨 Print Report",myShop:"🏪 My Shop",addMyShop:"＋ Add My Shop",editShop:"✏️ Edit Shop",shopNameLabel:"Shop name *",shopNamePh:"e.g. Al Hafiz Burger Point",shopPhoneLabel:"Shop mobile / WhatsApp number *",shopAddressLabel:"Shop address",shopAddressPh:"e.g. Main Bazaar, Street No. 6",saveShop:"Save Shop",shopSaved:"Shop saved",enterShopName:"Write your shop name",shopNotAdded:"Add your shop",shopNotAddedText:"Write your shop name, number and address. Your customers and receipt will be under your shop name.",shopReceiptNeed:"First write your shop name and shop phone number — these will come on the receipt.",enterShopPhone:"Write the right shop phone number",shopCustomers:"Customers of {shop}",shopTypeLabel:"What type of shop is it? (optional)",shopTypeOtherLabel:"Write your shop type",shopTypeOtherPh:"e.g. Toys Shop",selectShopType:"— Select shop type —",moreDetails:"More details (optional)",ownerNameLabel:"Shop owner name",ownerNamePh:"e.g. Muhammad Ali",cityLabel:"City / Area",cityPh:"e.g. Sadiq Abad, Rahim Yar Khan",openTimeLabel:"Shop opens",closeTimeLabel:"Shop closes",offDayLabel:"Weekly off day",noOffDay:"No off — open every day",shopLogoLabel:"Shop logo photo",addLogo:"＋ Add Logo Photo",changeLogo:"Change Logo",removeLogo:"Remove",logoHint:"Your logo will come on the receipt and your shop page.",logoTooBig:"This photo could not be used — try another photo",ownerWord:"Owner",openWord:"Open",offWord:"Off",everyDay:"every day"},
 ur:{loading:"لوڈ ہو رہا ہے…",headerSub:"دکان اور میرا حساب، ایک جگہ",
 authTitle:"آپ کا کھاتہ، آن لائن محفوظ",
 authDesc:"ہر کسی کا اپنا اکاؤنٹ۔ دکان کا ادھار، پیسے ملے اور میرا خرچہ — سب کچھ آپ کے اکاؤنٹ میں سیو رہے گا۔",
@@ -765,12 +789,68 @@ useAmount:"✓ یہ رقم کھاتے میں ڈالیں",copyResult:"نتیجہ 
 calcIncomplete:"حساب مکمل نہیں — پہلے صحیح نمبر لکھیں",
 enterValidCalc:"پہلے صحیح حساب لکھیں",amountPositive:"رقم صفر سے زیادہ ہونی چاہیے",
 amountFilled:"رقم بھر دی گئی: {amount}",resultCopied:"نتیجہ کاپی ہو گیا: {result}",resultLabel:"نتیجہ: {result}",
-waOwnerMsg:"السلام علیکم عظیم بھائی، مجھے آپ کی سروسز (ڈیزائن / ویب سائٹ / مارکیٹنگ) کے بارے میں معلومات چاہیے۔",receipt:"رسید",receiptBtn:"🧾 رسید",balanceReceipt:"🧾 بیلنس رسید",printReceipt:"🖨 رسید پرنٹ کریں",sendWhatsApp:"واٹس ایپ پر بھیجیں",downloadReceipt:"⬇ رسید ڈاؤن لوڈ",shareReceipt:"شیئر / کاپی",closeBtn:"بند کریں",receiptName:"نام",receiptNumber:"نمبر",receiptDate:"تاریخ",receiptType:"قسم",receiptNote:"نوٹ",receiptAmount:"رقم",receiptBalance:"بیلنس",receiptShop:"دکان",thankYou:"شکریہ!",receiptDownloaded:"رسید فائل ڈاؤن لوڈ ہو گئی — کھول کر پرنٹ کریں",receiptCopied:"رسید کاپی ہو گئی",printOpened:"پرنٹ صفحہ کھل گیا",popupBlocked:"پرنٹ صفحہ نہیں کھلا — رسید فائل ڈاؤن لوڈ ہو گئی، اسے کھول کر پرنٹ کریں",udhaarLeft:"ادھار رہ گیا",extraMoney:"آپ کے اضافی پیسے ہمارے پاس",balanceClear:"بیلنس کلیئر",receiptOf:"رسید — {name}",paidAmount:"ادا کی گئی رقم",loanGivenAmount:"ادھار دیا گیا",remainingLoan:"باقی ادھار",totalLoanNow:"اب کل ادھار لینا ہے",paymentSavedReceipt:"✓ پیسے سیو ہو گئے — یہ رہی رسید",loanSavedReceipt:"✓ ادھار سیو ہو گیا — یہ رہی رسید",printReportBtn:"🖨 رپورٹ پرنٹ کریں",myShop:"🏪 میری دکان",addMyShop:"＋ میری دکان شامل کریں",editShop:"✏️ دکان بدلیں",shopNameLabel:"دکان کا نام *",shopNamePh:"مثلاً: الحافظ برگر پوائنٹ",shopPhoneLabel:"دکان کا موبائل / واٹس ایپ نمبر *",shopAddressLabel:"دکان کا پتہ",shopAddressPh:"مثلاً: مین بازار، گلی نمبر 6",saveShop:"دکان سیو کریں",shopSaved:"دکان سیو ہو گئی",enterShopName:"اپنی دکان کا نام لکھیں",shopNotAdded:"اپنی دکان شامل کریں",shopNotAddedText:"اپنی دکان کا نام، نمبر اور پتہ لکھیں۔ آپ کے گاہک اور رسید آپ کی دکان کے نام سے ہوں گے۔",shopReceiptNeed:"پہلے اپنی دکان کا نام اور دکان کا فون نمبر لکھیں — یہی رسید پر آئے گا۔",enterShopPhone:"دکان کا صحیح فون نمبر لکھیں",shopCustomers:"{shop} کے گاہک"}};
+waOwnerMsg:"السلام علیکم عظیم بھائی، مجھے آپ کی سروسز (ڈیزائن / ویب سائٹ / مارکیٹنگ) کے بارے میں معلومات چاہیے۔",receipt:"رسید",receiptBtn:"🧾 رسید",balanceReceipt:"🧾 بیلنس رسید",printReceipt:"🖨 رسید پرنٹ کریں",sendWhatsApp:"واٹس ایپ پر بھیجیں",downloadReceipt:"⬇ رسید ڈاؤن لوڈ",shareReceipt:"شیئر / کاپی",closeBtn:"بند کریں",receiptName:"نام",receiptNumber:"نمبر",receiptDate:"تاریخ",receiptType:"قسم",receiptNote:"نوٹ",receiptAmount:"رقم",receiptBalance:"بیلنس",receiptShop:"دکان",thankYou:"شکریہ!",receiptDownloaded:"رسید فائل ڈاؤن لوڈ ہو گئی — کھول کر پرنٹ کریں",receiptCopied:"رسید کاپی ہو گئی",printOpened:"پرنٹ صفحہ کھل گیا",popupBlocked:"پرنٹ صفحہ نہیں کھلا — رسید فائل ڈاؤن لوڈ ہو گئی، اسے کھول کر پرنٹ کریں",udhaarLeft:"ادھار رہ گیا",extraMoney:"آپ کے اضافی پیسے ہمارے پاس",balanceClear:"بیلنس کلیئر",receiptOf:"رسید — {name}",paidAmount:"ادا کی گئی رقم",loanGivenAmount:"ادھار دیا گیا",remainingLoan:"باقی ادھار",totalLoanNow:"اب کل ادھار لینا ہے",paymentSavedReceipt:"✓ پیسے سیو ہو گئے — یہ رہی رسید",loanSavedReceipt:"✓ ادھار سیو ہو گیا — یہ رہی رسید",printReportBtn:"🖨 رپورٹ پرنٹ کریں",myShop:"🏪 میری دکان",addMyShop:"＋ میری دکان شامل کریں",editShop:"✏️ دکان بدلیں",shopNameLabel:"دکان کا نام *",shopNamePh:"مثلاً: الحافظ برگر پوائنٹ",shopPhoneLabel:"دکان کا موبائل / واٹس ایپ نمبر *",shopAddressLabel:"دکان کا پتہ",shopAddressPh:"مثلاً: مین بازار، گلی نمبر 6",saveShop:"دکان سیو کریں",shopSaved:"دکان سیو ہو گئی",enterShopName:"اپنی دکان کا نام لکھیں",shopNotAdded:"اپنی دکان شامل کریں",shopNotAddedText:"اپنی دکان کا نام، نمبر اور پتہ لکھیں۔ آپ کے گاہک اور رسید آپ کی دکان کے نام سے ہوں گے۔",shopReceiptNeed:"پہلے اپنی دکان کا نام اور دکان کا فون نمبر لکھیں — یہی رسید پر آئے گا۔",enterShopPhone:"دکان کا صحیح فون نمبر لکھیں",shopCustomers:"{shop} کے گاہک",shopTypeLabel:"دکان کس قسم کی ہے؟ (اختیاری)",shopTypeOtherLabel:"اپنی دکان کی قسم لکھیں",shopTypeOtherPh:"مثلاً: کھلونوں کی دکان",selectShopType:"— دکان کی قسم چنیں —",moreDetails:"مزید تفصیل (اختیاری)",ownerNameLabel:"دکان کے مالک کا نام",ownerNamePh:"مثلاً: محمد علی",cityLabel:"شہر / علاقہ",cityPh:"مثلاً: صادق آباد، رحیم یار خان",openTimeLabel:"دکان کھلنے کا وقت",closeTimeLabel:"دکان بند ہونے کا وقت",offDayLabel:"ہفتہ وار چھٹی کا دن",noOffDay:"چھٹی نہیں — روز کھلی ہے",shopLogoLabel:"دکان کے لوگو کی تصویر",addLogo:"＋ لوگو تصویر لگائیں",changeLogo:"لوگو بدلیں",removeLogo:"ہٹائیں",logoHint:"آپ کا لوگو رسید اور دکان کے صفحے پر آئے گا۔",logoTooBig:"یہ تصویر استعمال نہیں ہو سکی — کوئی اور تصویر آزمائیں",ownerWord:"مالک",openWord:"کھلی",offWord:"چھٹی",everyDay:"روز"}};
 function t(k){var d=LANG[state.lang]||LANG.en;return d[k]||LANG.en[k]||k}
 var CAT_LABELS={
   en:{Khana:"Food",Safar:"Travel",Bill:"Bill",Shopping:"Shopping",Sehat:"Health",Taleem:"Education",Ghar:"Home",Tankhwah:"Salary",Karobar:"Business",Deegar:"Other"},
   ur:{Khana:"کھانا",Safar:"سفر",Bill:"بل",Shopping:"شاپنگ",Sehat:"صحت",Taleem:"تعلیم",Ghar:"گھر",Tankhwah:"تنخواہ",Karobar:"کاروبار",Deegar:"دیگر"}};
 function catLabel(k){var d=CAT_LABELS[state.lang]||CAT_LABELS.en;return d[k]||k}
+var SHOP_TYPES=[
+ {key:"general",icon:"🏪",en:"General Store",ur:"جنرل اسٹور"},
+ {key:"grocery",icon:"🛒",en:"Grocery / Kiryana",ur:"کریانہ / راشن"},
+ {key:"jewelry",icon:"💎",en:"Jewelry",ur:"زیورات"},
+ {key:"cosmetics",icon:"💄",en:"Cosmetics",ur:"کاسمیٹکس"},
+ {key:"clothes",icon:"👕",en:"Clothes",ur:"کپڑے"},
+ {key:"mobile",icon:"📱",en:"Mobile Shop",ur:"موبائل شاپ"},
+ {key:"pharmacy",icon:"💊",en:"Pharmacy / Medical",ur:"میڈیکل اسٹور"},
+ {key:"bakery",icon:"🍞",en:"Bakery",ur:"بیکری"},
+ {key:"restaurant",icon:"🍔",en:"Restaurant / Fast Food",ur:"ریسٹورنٹ / فاسٹ فوڈ"},
+ {key:"hardware",icon:"🔩",en:"Hardware",ur:"ہارڈویئر"},
+ {key:"electronics",icon:"📺",en:"Electronics",ur:"الیکٹرانکس"},
+ {key:"stationery",icon:"✏️",en:"Stationery",ur:"اسٹیشنری"},
+ {key:"other",icon:"🏬",en:"Other",ur:"دیگر"}];
+var WEEK_DAYS=[
+ {key:"monday",en:"Monday",ur:"پیر"},{key:"tuesday",en:"Tuesday",ur:"منگل"},
+ {key:"wednesday",en:"Wednesday",ur:"بدھ"},{key:"thursday",en:"Thursday",ur:"جمعرات"},
+ {key:"friday",en:"Friday",ur:"جمعہ"},{key:"saturday",en:"Saturday",ur:"ہفتہ"},
+ {key:"sunday",en:"Sunday",ur:"اتوار"}];
+function shopTypeInfo(key){for(var i=0;i<SHOP_TYPES.length;i++)if(SHOP_TYPES[i].key===key)return SHOP_TYPES[i];return null}
+function shopTypeLabel(){
+  var sh=state.shop||{};
+  if(sh.type==="other")return String(sh.typeOther||"").trim();
+  var info=shopTypeInfo(sh.type);
+  return info?(state.lang==="ur"?info.ur:info.en):"";
+}
+function shopTypeIcon(){var info=shopTypeInfo((state.shop||{}).type);return info?info.icon:"🏪"}
+function dayLabel(key){for(var i=0;i<WEEK_DAYS.length;i++)if(WEEK_DAYS[i].key===key)
+  return state.lang==="ur"?WEEK_DAYS[i].ur:WEEK_DAYS[i].en;return ""}
+function fmtTime(v){
+  var m=/^(\d{1,2}):(\d{2})/.exec(String(v||""));if(!m)return "";
+  var h=Number(m[1]),min=m[2];
+  var suffix=state.lang==="ur"?(h<12?" صبح":" شام"):(h<12?" AM":" PM");
+  var h12=h%12;if(h12===0)h12=12;
+  return h12+":"+min+suffix;
+}
+function shopTimingText(){
+  var sh=state.shop||{},parts=[];
+  if(sh.openTime&&sh.closeTime)parts.push(t("openWord")+": "+fmtTime(sh.openTime)+" – "+fmtTime(sh.closeTime));
+  else if(sh.openTime)parts.push(t("openWord")+": "+fmtTime(sh.openTime));
+  if(sh.offDay)parts.push(t("offWord")+": "+dayLabel(sh.offDay));
+  return parts.join(" · ");
+}
+function shopTypeOptionsHTML(selected){
+  var html='<option value="">'+esc(t("selectShopType"))+"</option>";
+  SHOP_TYPES.forEach(function(x){
+    html+='<option value="'+x.key+'"'+(x.key===selected?" selected":"")+">"+x.icon+" "+
+      esc(state.lang==="ur"?x.ur:x.en)+"</option>";});
+  return html;
+}
+function paintAuthShopType(){
+  var sel=$("authShopType");if(!sel)return;
+  var cur=sel.value;sel.innerHTML=shopTypeOptionsHTML(cur);
+  var other=$("shopTypeOtherField");
+  if(other)other.classList.toggle("hidden",!(state.authMode==="signup"&&sel.value==="other"));
+}
 $("langBtn").addEventListener("click",function(){
   state.lang=state.lang==="ur"?"en":"ur";
   applyLanguage();
@@ -896,7 +976,7 @@ function renderHome(){
         "</td><td><strong>"+money(x.b)+"</strong></td></tr>"}).join("")+"</table>"
     :'<p class="muted">'+esc(t("noPendingCredit"))+'</p>';
   $("printTitle").textContent=(shopName()||t("myShop"))+" — "+t("navReport");
-  $("printMeta").textContent=[[state.shop.phone,state.shop.address].filter(Boolean).join(" · "),fmtDate(todayStr())].filter(Boolean).join(" · ");
+  $("printMeta").textContent=[[shopTypeLabel(),state.shop.phone,[state.shop.address,state.shop.city].filter(Boolean).join(", "),shopTimingText()].filter(Boolean).join(" · "),fmtDate(todayStr())].filter(Boolean).join(" · ");
 }
 
 /* ---------- Render: customers ---------- */
@@ -1243,9 +1323,13 @@ function receiptRowsHTML(r){
   var shop=shopName();
   function row(k,v){return v?'<div class="r-row"><span class="k">'+esc(k)+'</span><span class="v">'+esc(v)+'</span></div>':""}
   /* Owner logo placeholder: Azeem apni logo pic baad mein bhejega, tab .r-owner-logo ki jagah wo pic lagegi. */
+  var shopAddr=[state.shop.address,state.shop.city].filter(Boolean).join(', ');
   return '<div class="receipt-paper" id="receiptPaper">'+
-    '<div class="r-head"><div class="r-title">'+esc(shop)+'</div>'+
-    (state.shop.address?'<div class="r-shop">'+esc(state.shop.address)+'</div>':"")+
+    '<div class="r-head">'+
+    (state.shop.logo?'<img class="r-shop-logo" src="' + esc(state.shop.logo) + '" alt="">':"")+
+    '<div class="r-title">'+esc(shop)+'</div>'+
+    (shopTypeLabel()?'<div class="r-type">'+esc(shopTypeIcon()+" "+shopTypeLabel())+'</div>':"")+
+    (shopAddr?'<div class="r-shop">'+esc(shopAddr)+'</div>':"")+
     '<div class="r-shop"><strong>'+esc(t("receipt"))+'</strong></div></div>'+
     row(t("receiptName"),r.name)+row(t("receiptNumber"),r.phone)+
     row(t("receiptDate"),fmtDate(r.date))+row(t("receiptType"),r.type)+row(t("receiptNote"),r.note)+
@@ -1259,7 +1343,9 @@ function receiptRowsHTML(r){
 function receiptText(r){
   var shop=shopName();
   var lines=["🧾 "+shop+" — "+t("receipt")];
-  if(state.shop.address)lines.push(state.shop.address);
+  if(shopTypeLabel())lines.push(shopTypeIcon()+" "+shopTypeLabel());
+  var shopAddr=[state.shop.address,state.shop.city].filter(Boolean).join(", ");
+  if(shopAddr)lines.push(shopAddr);
   if(r.name)lines.push(t("receiptName")+": "+r.name);
   if(r.phone)lines.push(t("receiptNumber")+": "+r.phone);
   lines.push(t("receiptDate")+": "+fmtDate(r.date));
@@ -1280,6 +1366,8 @@ function receiptFileHTML(r,autoPrint){
     ".r-owner-logo{flex:0 0 50px;width:50px;height:50px;border-radius:11px;background:#084f2b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}"+
     ".r-owner-logo b{font-size:14px;letter-spacing:.5px}.r-owner-logo small{font-size:7.5px;opacity:.92}"+
     ".r-foot-main{flex:1;min-width:0}.r-foot-phone{direction:ltr;unicode-bidi:embed;font-weight:750;color:#12211a}"+
+    ".r-shop-logo{width:64px;height:64px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 8px}"+
+    ".r-type{font-size:13px;font-weight:800;color:#0b6b3a}"+
     ".r-title{font-size:23px;font-weight:900;color:#084f2b;line-height:1.25;word-break:break-word}.r-shop{font-size:13.5px;color:#5d7267}"+
     ".r-row{display:flex;justify-content:space-between;gap:14px;padding:5px 0}.r-row .k{color:#5d7267}"+
     ".r-row .v{font-weight:700;text-align:end;word-break:break-word}"+
@@ -1362,7 +1450,7 @@ function stripCreated(list){return list.map(function(x){
   var o={};Object.keys(x).forEach(function(k){if(k!=="createdAt")o[k]=x[k]});return o})}
 $("backupBtn").addEventListener("click",function(){
   var data={app:"SDK Khata Book",version:1,exportedAt:new Date().toISOString(),
-    shop:{name:state.shop.name||"",phone:state.shop.phone||"",address:state.shop.address||""},
+    shop:{name:state.shop.name||"",phone:state.shop.phone||"",address:state.shop.address||"",type:state.shop.type||"",typeOther:state.shop.typeOther||"",owner:state.shop.owner||"",city:state.shop.city||"",openTime:state.shop.openTime||"",closeTime:state.shop.closeTime||"",offDay:state.shop.offDay||"",logo:state.shop.logo||""},
     customers:stripCreated(state.customers),entries:stripCreated(state.entries),
     expenses:stripCreated(state.expenses)};
   download("sdk-khata-book-backup-"+todayStr()+".json",JSON.stringify(data,null,2),"application/json");
@@ -1411,9 +1499,17 @@ $("restoreFile").addEventListener("change",function(){
         }
       }
       if(data.shop&&data.shop.name){
-        jobs.push(userRef().set({shopName:String(data.shop.name),
-          shopPhone:String(data.shop.phone||""),shopAddress:String(data.shop.address||"")},{merge:true}));
-        state.shop={name:String(data.shop.name),phone:String(data.shop.phone||""),address:String(data.shop.address||"")};
+        var rs={name:String(data.shop.name),phone:String(data.shop.phone||""),
+          address:String(data.shop.address||""),type:String(data.shop.type||""),
+          typeOther:String(data.shop.typeOther||""),owner:String(data.shop.owner||""),
+          city:String(data.shop.city||""),openTime:String(data.shop.openTime||""),
+          closeTime:String(data.shop.closeTime||""),offDay:String(data.shop.offDay||""),
+          logo:String(data.shop.logo||"")};
+        jobs.push(userRef().set({shopName:rs.name,shopPhone:rs.phone,shopAddress:rs.address,
+          shopType:rs.type,shopTypeOther:rs.typeOther,shopOwner:rs.owner,shopCity:rs.city,
+          shopOpenTime:rs.openTime,shopCloseTime:rs.closeTime,shopOffDay:rs.offDay,
+          shopLogo:rs.logo},{merge:true}));
+        state.shop=rs;
         paintShop();paintProfile();
       }
       writeAll("customers",data.customers);
@@ -1451,7 +1547,7 @@ $("printBtn").addEventListener("click",function(){
     "<title>"+esc(shopName()||t("myShop"))+" — Report</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#12211a}"+
     "h1{color:#084f2b}table{width:100%;border-collapse:collapse;margin:10px 0 26px;font-size:14px}"+
     "td,th{border:1px solid #ccc;padding:7px;text-align:left}.big{font-size:20px;font-weight:800}@media print{button{display:none}}</style></head><body>"+
-    "<h1>"+esc(shopName()||t("myShop"))+" — Report</h1><p>"+esc([state.shop.phone,state.shop.address].filter(Boolean).join(" · "))+(shopName()?" · ":"")+fmtDate(todayStr())+"</p>"+
+    "<h1>"+esc(shopName()||t("myShop"))+" — Report</h1><p>"+esc([shopTypeLabel(),state.shop.phone,[state.shop.address,state.shop.city].filter(Boolean).join(", "),shopTimingText()].filter(Boolean).join(" · "))+(shopName()?" · ":"")+fmtDate(todayStr())+"</p>"+
     "<p class='big'>"+esc(t("reportTotalReceivable"))+money(total)+"</p>"+
     "<h2>"+esc(t("customersAndBalance"))+"</h2><table><tr><th>"+esc(t("nameCol"))+"</th><th>"+esc(t("numberCol"))+"</th><th>"+esc(t("balanceCol"))+"</th></tr>"+
     (custRows||"<tr><td colspan='3'>"+esc(t("noCustomers"))+"</td></tr>")+"</table>"+
@@ -1479,11 +1575,24 @@ $("printBtn").addEventListener("click",function(){
 function shopName(){return String((state.shop&&state.shop.name)||"").trim()}
 function paintShop(){
   var name=shopName();
-  var meta=[state.shop.phone,state.shop.address].filter(Boolean).join(" · ");
+  var sh=state.shop||{};
+  var meta=[sh.phone,[sh.address,sh.city].filter(Boolean).join(", ")].filter(Boolean).join(" · ");
+  var detailParts=[];
+  if(name&&sh.owner)detailParts.push(t("ownerWord")+": "+sh.owner);
+  if(name&&shopTimingText())detailParts.push(shopTimingText());
   Array.prototype.forEach.call(document.querySelectorAll(".shop-name-display"),function(el){
     el.textContent=name||t("shopNotAdded")});
   Array.prototype.forEach.call(document.querySelectorAll(".shop-meta-display"),function(el){
     el.textContent=name?meta:t("shopNotAddedText")});
+  Array.prototype.forEach.call(document.querySelectorAll(".shop-detail-display"),function(el){
+    if(!name){el.innerHTML="";return}
+    var html="";
+    if(shopTypeLabel())html+='<span class="chip green">'+esc(shopTypeIcon()+" "+shopTypeLabel())+"</span>";
+    html+=esc(detailParts.join(" · "));
+    el.innerHTML=html;});
+  Array.prototype.forEach.call(document.querySelectorAll(".shop-logo-avatar"),function(el){
+    if(name&&sh.logo)el.innerHTML='<img src="'+esc(sh.logo)+'" alt="">';
+    else el.textContent=name?shopTypeIcon():"🏪";});
   Array.prototype.forEach.call(document.querySelectorAll(".edit-shop-btn"),function(el){
     el.textContent=name?t("editShop"):t("addMyShop")});
   var vt=$("shopViewTitle");if(vt)vt.textContent=name?"🏪 "+name:t("myShop");
@@ -1492,24 +1601,103 @@ function paintShop(){
   var lbl=$("shopStatLabel");
   if(lbl)lbl.textContent=name?name+" — "+t("totalReceivable"):t("shopTotalReceivable");
 }
+function compressLogo(file,done){
+  var reader=new FileReader();
+  reader.onerror=function(){done("")};
+  reader.onload=function(){
+    var img=new Image();
+    img.onerror=function(){done("")};
+    img.onload=function(){
+      var size=256,quality=0.82,out="";
+      for(var tries=0;tries<5;tries++){
+        var scale=Math.min(1,size/Math.max(img.width,img.height));
+        var w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
+        var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        out=canvas.toDataURL("image/jpeg",quality);
+        if(out.length<170000)break;
+        size=Math.round(size*0.75);quality=Math.max(0.5,quality-0.12);
+      }
+      done(out.length<400000?out:"");
+    };
+    img.src=String(reader.result);
+  };
+  reader.readAsDataURL(file);
+}
 function shopModal(forReceipt){
-  var sh=state.shop||{name:"",phone:"",address:""};
+  var sh=state.shop||{};
+  var logoData=sh.logo||"";
+  var hasMore=!!(sh.owner||sh.city||sh.openTime||sh.closeTime||sh.offDay||sh.address);
+  var dayOpts='<option value="">'+esc(t("noOffDay"))+"</option>"+WEEK_DAYS.map(function(d){
+    return '<option value="'+d.key+'"'+(d.key===sh.offDay?" selected":"")+">"+
+      esc(state.lang==="ur"?d.ur:d.en)+"</option>"}).join("");
   openModal("<h3>"+esc(t("myShop"))+"</h3>"+
     (forReceipt?'<div class="saved-banner">'+esc(t("shopReceiptNeed"))+"</div>":"")+
     '<form id="shopForm">'+
     '<label class="field"><span>'+esc(t("shopNameLabel"))+'</span><input type="text" id="sfName" required maxlength="80" placeholder="'+esc(t("shopNamePh"))+'" value="'+esc(sh.name||"")+'"></label>'+
     '<label class="field"><span>'+esc(t("shopPhoneLabel"))+'</span><input type="tel" id="sfPhone" required maxlength="20" placeholder="03XX XXXXXXX" value="'+esc(sh.phone||"")+'"></label>'+
+    '<label class="field"><span>'+esc(t("shopTypeLabel"))+'</span><select id="sfType">'+shopTypeOptionsHTML(sh.type||"")+"</select></label>"+
+    '<label class="field'+(sh.type==="other"?"":" hidden")+'" id="sfTypeOtherField"><span>'+esc(t("shopTypeOtherLabel"))+'</span><input type="text" id="sfTypeOther" maxlength="50" placeholder="'+esc(t("shopTypeOtherPh"))+'" value="'+esc(sh.typeOther||"")+'"></label>'+
+    '<div class="field" style="margin-bottom:13px"><span style="display:block;font-weight:650;font-size:14px;margin-bottom:6px">'+esc(t("shopLogoLabel"))+"</span>"+
+    '<div class="logo-picker"><div class="lp-preview" id="sfLogoPreview">'+
+    (logoData?'<img src="'+esc(logoData)+'" alt="">':esc(shopTypeIcon()))+"</div>"+
+    '<div class="grow"><div class="row wrap-row">'+
+    '<button class="btn ghost small" type="button" id="sfLogoBtn">'+esc(logoData?t("changeLogo"):t("addLogo"))+"</button>"+
+    '<button class="btn ghost small'+(logoData?"":" hidden")+'" type="button" id="sfLogoRemove" style="color:var(--red)">'+esc(t("removeLogo"))+"</button></div>"+
+    '<p class="muted" style="margin-top:6px">'+esc(t("logoHint"))+"</p></div></div>"+
+    '<input type="file" id="sfLogoFile" accept="image/*" class="hidden"></div>'+
+    '<details class="more-details"'+(hasMore?" open":"")+'><summary>'+esc(t("moreDetails"))+'</summary><div class="inner">'+
+    '<label class="field"><span>'+esc(t("ownerNameLabel"))+'</span><input type="text" id="sfOwner" maxlength="60" placeholder="'+esc(t("ownerNamePh"))+'" value="'+esc(sh.owner||"")+'"></label>'+
+    '<label class="field"><span>'+esc(t("cityLabel"))+'</span><input type="text" id="sfCity" maxlength="60" placeholder="'+esc(t("cityPh"))+'" value="'+esc(sh.city||"")+'"></label>'+
     '<label class="field"><span>'+esc(t("shopAddressLabel"))+'</span><input type="text" id="sfAddress" maxlength="140" placeholder="'+esc(t("shopAddressPh"))+'" value="'+esc(sh.address||"")+'"></label>'+
+    '<div class="time-row">'+
+    '<label class="field"><span>'+esc(t("openTimeLabel"))+'</span><input type="time" id="sfOpen" value="'+esc(sh.openTime||"")+'"></label>'+
+    '<label class="field"><span>'+esc(t("closeTimeLabel"))+'</span><input type="time" id="sfClose" value="'+esc(sh.closeTime||"")+'"></label></div>'+
+    '<label class="field"><span>'+esc(t("offDayLabel"))+'</span><select id="sfOffDay">'+dayOpts+"</select></label>"+
+    "</div></details>"+
     '<div class="fab-row"><button class="btn ghost" type="button" id="sfCancel">'+esc(t("cancel"))+'</button>'+
     '<button class="btn" type="submit" id="sfSave">'+esc(t("saveShop"))+'</button></div></form>');
+  $("sfType").addEventListener("change",function(){
+    $("sfTypeOtherField").classList.toggle("hidden",this.value!=="other");
+    if(!logoData){var info=shopTypeInfo(this.value);
+      $("sfLogoPreview").textContent=info?info.icon:"🏪";}
+  });
+  $("sfLogoBtn").addEventListener("click",function(){$("sfLogoFile").click()});
+  $("sfLogoFile").addEventListener("change",function(){
+    var file=this.files&&this.files[0];this.value="";
+    if(!file)return;
+    compressLogo(file,function(data){
+      if(!data){toast(t("logoTooBig"));return}
+      logoData=data;
+      $("sfLogoPreview").innerHTML='<img src="'+esc(data)+'" alt="">';
+      $("sfLogoBtn").textContent=t("changeLogo");
+      $("sfLogoRemove").classList.remove("hidden");
+    });
+  });
+  $("sfLogoRemove").addEventListener("click",function(){
+    logoData="";
+    var info=shopTypeInfo($("sfType").value);
+    $("sfLogoPreview").textContent=info?info.icon:"🏪";
+    $("sfLogoBtn").textContent=t("addLogo");
+    this.classList.add("hidden");
+  });
   $("sfCancel").addEventListener("click",function(){pendingReceipt=null;closeModal()});
   $("shopForm").addEventListener("submit",function(ev){
     ev.preventDefault();
-    var data={name:$("sfName").value.trim(),phone:$("sfPhone").value.trim(),address:$("sfAddress").value.trim()};
+    var data={name:$("sfName").value.trim(),phone:$("sfPhone").value.trim(),
+      type:$("sfType").value,typeOther:$("sfType").value==="other"?$("sfTypeOther").value.trim():"",
+      owner:$("sfOwner").value.trim(),city:$("sfCity").value.trim(),
+      address:$("sfAddress").value.trim(),openTime:$("sfOpen").value,
+      closeTime:$("sfClose").value,offDay:$("sfOffDay").value,logo:logoData};
     if(!data.name){toast(t("enterShopName"));return}
     if(data.phone.replace(/\D/g,"").length<10){toast(t("enterShopPhone"));return}
     busy($("sfSave"),true);
-    userRef().set({shopName:data.name,shopPhone:data.phone,shopAddress:data.address},{merge:true})
+    userRef().set({shopName:data.name,shopPhone:data.phone,shopAddress:data.address,
+      shopType:data.type,shopTypeOther:data.typeOther,shopOwner:data.owner,shopCity:data.city,
+      shopOpenTime:data.openTime,shopCloseTime:data.closeTime,shopOffDay:data.offDay,
+      shopLogo:data.logo},{merge:true})
       .then(function(){
         state.shop=data;paintShop();paintProfile();
         var pending=pendingReceipt;pendingReceipt=null;
@@ -1603,11 +1791,14 @@ function setAuthMode(mode){
   $("nameField").classList.toggle("hidden",mode!=="signup");
   $("shopField").classList.toggle("hidden",mode!=="signup");
   $("shopPhoneField").classList.toggle("hidden",mode!=="signup");
+  $("shopTypeField").classList.toggle("hidden",mode!=="signup");
+  paintAuthShopType();
   $("authSubmit").textContent=mode==="signup"?t("createAccount"):t("login");
   $("authPassword").setAttribute("autocomplete",mode==="signup"?"new-password":"current-password");
   $("forgotBtn").classList.toggle("hidden",mode!=="login");
   $("authError").classList.add("hidden");
 }
+$("authShopType").addEventListener("change",paintAuthShopType);
 $("tabLogin").addEventListener("click",function(){setAuthMode("login")});
 $("tabSignup").addEventListener("click",function(){setAuthMode("signup")});
 function authErrorMsg(err){
@@ -1628,6 +1819,8 @@ $("authForm").addEventListener("submit",function(ev){
   var name=$("authName").value.trim();
   var shop=$("authShopName").value.trim();
   var shopPhone=$("authShopPhone").value.trim();
+  var shopType=$("authShopType").value;
+  var shopTypeOther=shopType==="other"?$("authShopTypeOther").value.trim():"";
   if(state.authMode==="signup"&&!name){showAuthError(t("enterName"));return}
   if(state.authMode==="signup"&&!shop){showAuthError(t("enterShopName"));return}
   if(state.authMode==="signup"&&shopPhone.replace(/\D/g,"").length<10){showAuthError(t("enterShopPhone"));return}
@@ -1637,8 +1830,12 @@ $("authForm").addEventListener("submit",function(ev){
         return cred.user.updateProfile({displayName:name}).then(function(){
           return db.collection("users").doc(cred.user.uid).set(
             {name:name,email:email,lang:state.lang,shopName:shop,shopPhone:shopPhone,shopAddress:"",
+             shopType:shopType,shopTypeOther:shopTypeOther,shopOwner:"",shopCity:"",
+             shopOpenTime:"",shopCloseTime:"",shopOffDay:"",shopLogo:"",
              createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
-            .then(function(){state.shop={name:shop,phone:shopPhone,address:""};paintShop();paintProfile()});
+            .then(function(){state.shop={name:shop,phone:shopPhone,address:"",type:shopType,
+              typeOther:shopTypeOther,owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""};
+              paintShop();paintProfile()});
         });})
     :auth.signInWithEmailAndPassword(email,pass);
   p.catch(function(err){busy($("authSubmit"),false);showAuthError(authErrorMsg(err))});
@@ -1687,7 +1884,7 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     stopListeners();
     state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;
-    state.shop={name:"",phone:"",address:""};pendingReceipt=null;paintShop();
+    state.shop={name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""};pendingReceipt=null;paintShop();
     $("appView").classList.add("hidden");
     $("bottomNav").classList.add("hidden");
     $("logoutTopBtn").classList.add("hidden");
@@ -1712,7 +1909,15 @@ auth.onAuthStateChanged(function(user){
       var d=doc.data();
       state.shop={name:d.shopName||(d.shop&&d.shop.name)||"",
         phone:d.shopPhone||(d.shop&&d.shop.phone)||"",
-        address:d.shopAddress||(d.shop&&d.shop.address)||""};
+        address:d.shopAddress||(d.shop&&d.shop.address)||"",
+        type:d.shopType||(d.shop&&d.shop.type)||"",
+        typeOther:d.shopTypeOther||(d.shop&&d.shop.typeOther)||"",
+        owner:d.shopOwner||(d.shop&&d.shop.owner)||"",
+        city:d.shopCity||(d.shop&&d.shop.city)||"",
+        openTime:d.shopOpenTime||(d.shop&&d.shop.openTime)||"",
+        closeTime:d.shopCloseTime||(d.shop&&d.shop.closeTime)||"",
+        offDay:d.shopOffDay||(d.shop&&d.shop.offDay)||"",
+        logo:d.shopLogo||(d.shop&&d.shop.logo)||""};
     }
     if(doc.exists&&doc.data().name){state.profileName=doc.data().name}
     else{
