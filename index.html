@@ -206,7 +206,11 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
 .receipt-paper .r-head{text-align:center;border-bottom:2px dashed #cfe0d5;padding-bottom:10px;margin-bottom:10px}
 .receipt-paper .r-logo{width:46px;height:46px;margin:0 auto 6px;border-radius:11px;background:#084f2b;color:#fff;
   display:grid;place-items:center;font-weight:900;font-size:14px}
-.receipt-paper .r-title{font-size:19px;font-weight:900;color:#084f2b}
+.receipt-paper .r-title{font-size:23px;font-weight:900;color:#084f2b;line-height:1.25;word-break:break-word}
+.receipt-paper .r-foot strong{color:#084f2b;font-size:15px}
+.shop-card{border:1.5px solid var(--brand);background:var(--brand-soft)}
+.shop-card .shop-name-display{font-size:19px;font-weight:850;word-break:break-word}
+.shop-card .row{flex-wrap:wrap}
 .receipt-paper .r-shop{font-size:13.5px;color:#5d7267}
 .receipt-paper .r-row{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
 .receipt-paper .r-row .k{color:#5d7267}
@@ -276,6 +280,8 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
       <form id="authForm">
         <label class="field hidden" id="nameField"><span data-i18n="yourName">Your name</span>
           <input type="text" id="authName" autocomplete="name" placeholder="e.g. Muhammad Ali" data-i18n-ph="namePh"></label>
+        <label class="field hidden" id="shopField"><span data-i18n="shopNameLabel">Shop name *</span>
+          <input type="text" id="authShopName" maxlength="80" placeholder="e.g. Al Hafiz Burger Point" data-i18n-ph="shopNamePh"></label>
         <label class="field"><span data-i18n="email">Email</span>
           <input type="email" id="authEmail" autocomplete="email" required placeholder="aapki@email.com"></label>
         <label class="field"><span data-i18n="password">Password</span>
@@ -295,9 +301,20 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
     <!-- HOME -->
     <section class="view" id="view-home">
       <h2 id="greeting" style="font-size:21px;margin:4px 2px 14px">Welcome</h2>
+      <div class="card shop-card">
+        <div class="row">
+          <div class="avatar" aria-hidden="true">🏪</div>
+          <div class="grow">
+            <div class="muted" data-i18n="myShop">🏪 My Shop</div>
+            <div class="shop-name-display">Add your shop</div>
+            <div class="muted shop-meta-display"></div>
+          </div>
+          <button class="btn small edit-shop-btn" type="button">＋ Add My Shop</button>
+        </div>
+      </div>
       <div class="stats">
         <div class="stat hero">
-          <div class="lbl" data-i18n="shopTotalReceivable">Shop — Total Loan to Receive</div>
+          <div class="lbl" id="shopStatLabel">Shop — Total Loan to Receive</div>
           <div class="val" id="statTotalUdhaar">Rs. 0</div>
           <div class="lbl" id="statCustomersLine" style="margin:6px 0 0"></div>
         </div>
@@ -320,6 +337,17 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
 
     <!-- DUKAAN -->
     <section class="view hidden" id="view-dukaan">
+      <h2 style="font-size:21px;margin:4px 2px 14px" data-i18n="myShop">🏪 My Shop</h2>
+      <div class="card shop-card">
+        <div class="row">
+          <div class="avatar" aria-hidden="true">🏪</div>
+          <div class="grow">
+            <div class="shop-name-display">Add your shop</div>
+            <div class="muted shop-meta-display"></div>
+          </div>
+        </div>
+        <button class="btn block edit-shop-btn" type="button" style="margin-top:13px">＋ Add My Shop</button>
+      </div>
       <div class="stats">
         <div class="stat hero">
           <div class="lbl" data-i18n="totalReceivable">Total Loan to Receive</div>
@@ -446,6 +474,13 @@ html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rt
         </form>
       </div>
 
+      <div class="card shop-card">
+        <h3 style="font-size:17px;margin-bottom:10px" data-i18n="myShop">🏪 My Shop</h3>
+        <div class="shop-name-display">Add your shop</div>
+        <div class="muted shop-meta-display" style="margin:4px 0 13px"></div>
+        <button class="btn block edit-shop-btn" type="button">＋ Add My Shop</button>
+      </div>
+
       <div class="card hidden" id="adminPanel">
         <h3 style="font-size:17px;margin-bottom:6px" data-i18n="adminPanel">👑 Admin Panel</h3>
         <p class="muted" style="margin-bottom:14px;line-height:1.55" data-i18n="adminDesc">Only you can see this. Change the ad shown in the app from here.</p>
@@ -518,7 +553,7 @@ var DEFAULT_ADS={
 function defaultAd(){return DEFAULT_ADS[state.lang]||DEFAULT_ADS.en}
 var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankhwah","Karobar","Deegar"];
 
-var state={user:null,profileName:"",customers:[],entries:[],expenses:[],ads:null,lang:"en",
+var state={user:null,profileName:"",shop:{name:"",phone:"",address:""},customers:[],entries:[],expenses:[],ads:null,lang:"en",
   currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date())};
 
 var LANG={
@@ -577,9 +612,9 @@ customerDeleted:"Customer deleted",editEntryTitle:"Edit Record",newEntry:"New Re
 calculator:"🧮 Calculator",date:"Date",note:"Note",notePhEntry:"e.g. Sugar, flour",
 enterValidAmount:"Write the right amount",paymentRecorded:"Money received — saved",creditRecorded:"Loan given — saved",
 addWhatsAppNumberFirst:"First add this customer's right WhatsApp number (from Edit Customer)",
-reminderDue:"Assalam-o-Alaikum {name} bhai, you have a loan of {amount} to pay. Please pay it soon. Thank you — {shop} (SDK Khata Book)",
-reminderAdvance:"Assalam-o-Alaikum {name} bhai, your {amount} extra money is with us. — {shop} (SDK Khata Book)",
-reminderSettled:"Assalam-o-Alaikum {name} bhai, your balance is clear — no loan to pay. Thank you — {shop} (SDK Khata Book)",
+reminderDue:"Assalam-o-Alaikum {name} bhai, you have a loan of {amount} to pay. Please pay it soon. Thank you — {shop}",
+reminderAdvance:"Assalam-o-Alaikum {name} bhai, your {amount} extra money is with us. — {shop}",
+reminderSettled:"Assalam-o-Alaikum {name} bhai, your balance is clear — no loan to pay. Thank you — {shop}",
 addExpenseIncomeTitle:"Add Expenses / Income",expenseBtn:"↑ Expenses",incomeBtn:"↓ Income",category:"Type",
 notePhZaati:"e.g. Electricity bill",incomeRecorded:"Income saved",expenseRecorded:"Expenses saved",
 backupDownloaded:"Backup file downloaded",csvType:"Type",csvNameCategory:"Name / Type",csvDate:"Date",
@@ -622,7 +657,7 @@ useAmount:"✓ Put This Amount in the Book",copyResult:"Copy Result",
 calcIncomplete:"Sum is not complete — first write a right number",
 enterValidCalc:"First write a right sum",amountPositive:"Amount must be more than zero",
 amountFilled:"Amount filled: {amount}",resultCopied:"Result copied: {result}",resultLabel:"Result: {result}",
-waOwnerMsg:"Assalam-o-Alaikum Azeem bhai, I want information about your services (design / website / marketing).",receipt:"Receipt",receiptBtn:"🧾 Receipt",balanceReceipt:"🧾 Balance Receipt",printReceipt:"🖨 Print Receipt",sendWhatsApp:"Send on WhatsApp",downloadReceipt:"⬇ Download Receipt",shareReceipt:"Share / Copy",closeBtn:"Close",receiptName:"Name",receiptNumber:"Number",receiptDate:"Date",receiptType:"Type",receiptNote:"Note",receiptAmount:"Amount",receiptBalance:"Balance",receiptShop:"Shop / Name",thankYou:"Thank you!",receiptDownloaded:"Receipt file downloaded — open it to print",receiptCopied:"Receipt copied",printOpened:"Print page is open",popupBlocked:"Print page did not open — receipt file is downloaded, open it and print",udhaarLeft:"Loan Still to Receive",extraMoney:"Your Extra Money With Us",balanceClear:"Balance Clear",receiptOf:"Receipt — {name}",paidAmount:"Paid",loanGivenAmount:"Loan Given",remainingLoan:"Remaining Loan",totalLoanNow:"Total Loan to Receive Now",paymentSavedReceipt:"✓ Payment saved — here is the receipt",loanSavedReceipt:"✓ Loan saved — here is the receipt",printReportBtn:"🖨 Print Report"},
+waOwnerMsg:"Assalam-o-Alaikum Azeem bhai, I want information about your services (design / website / marketing).",receipt:"Receipt",receiptBtn:"🧾 Receipt",balanceReceipt:"🧾 Balance Receipt",printReceipt:"🖨 Print Receipt",sendWhatsApp:"Send on WhatsApp",downloadReceipt:"⬇ Download Receipt",shareReceipt:"Share / Copy",closeBtn:"Close",receiptName:"Name",receiptNumber:"Number",receiptDate:"Date",receiptType:"Type",receiptNote:"Note",receiptAmount:"Amount",receiptBalance:"Balance",receiptShop:"Shop",thankYou:"Thank you!",receiptDownloaded:"Receipt file downloaded — open it to print",receiptCopied:"Receipt copied",printOpened:"Print page is open",popupBlocked:"Print page did not open — receipt file is downloaded, open it and print",udhaarLeft:"Loan Still to Receive",extraMoney:"Your Extra Money With Us",balanceClear:"Balance Clear",receiptOf:"Receipt — {name}",paidAmount:"Paid",loanGivenAmount:"Loan Given",remainingLoan:"Remaining Loan",totalLoanNow:"Total Loan to Receive Now",paymentSavedReceipt:"✓ Payment saved — here is the receipt",loanSavedReceipt:"✓ Loan saved — here is the receipt",printReportBtn:"🖨 Print Report",myShop:"🏪 My Shop",addMyShop:"＋ Add My Shop",editShop:"✏️ Edit Shop",shopNameLabel:"Shop name *",shopNamePh:"e.g. Al Hafiz Burger Point",shopPhoneLabel:"Shop mobile / WhatsApp number",shopAddressLabel:"Shop address",shopAddressPh:"e.g. Main Bazaar, Street No. 6",saveShop:"Save Shop",shopSaved:"Shop saved",enterShopName:"Write your shop name",shopNotAdded:"Add your shop",shopNotAddedText:"Write your shop name, number and address. Your customers and receipt will be under your shop name.",shopReceiptNeed:"First write your shop name — this name will come on the receipt."},
 ur:{loading:"لوڈ ہو رہا ہے…",headerSub:"دکان اور میرا حساب، ایک جگہ",
 authTitle:"آپ کا کھاتہ، آن لائن محفوظ",
 authDesc:"ہر کسی کا اپنا اکاؤنٹ۔ دکان کا ادھار، پیسے ملے اور میرا خرچہ — سب کچھ آپ کے اکاؤنٹ میں سیو رہے گا۔",
@@ -678,9 +713,9 @@ customerDeleted:"گاہک ڈیلیٹ ہو گیا",editEntryTitle:"ریکارڈ �
 calculator:"🧮 کیلکولیٹر",date:"تاریخ",note:"نوٹ",notePhEntry:"مثلاً: چینی، آٹا",
 enterValidAmount:"صحیح رقم لکھیں",paymentRecorded:"پیسے ملے — سیو ہو گیا",creditRecorded:"ادھار دیا — سیو ہو گیا",
 addWhatsAppNumberFirst:"اس گاہک کا صحیح واٹس ایپ نمبر پہلے شامل کریں (گاہک بدلیں سے)",
-reminderDue:"السلام علیکم {name} بھائی، آپ کے کھاتے میں {amount} ادھار رہ گیا ہے۔ مہربانی کر کے جلد ادا کر دیں۔ شکریہ — {shop} (SDK Khata Book)",
-reminderAdvance:"السلام علیکم {name} بھائی، آپ کے کھاتے میں {amount} آپ کے حق میں باقی ہے۔ — {shop} (SDK Khata Book)",
-reminderSettled:"السلام علیکم {name} بھائی، آپ کا کھاتہ بیلنس کلیئر ہے، کوئی ادھار رہ نہیں گیا۔ شکریہ — {shop} (SDK Khata Book)",
+reminderDue:"السلام علیکم {name} بھائی، آپ کے کھاتے میں {amount} ادھار رہ گیا ہے۔ مہربانی کر کے جلد ادا کر دیں۔ شکریہ — {shop}",
+reminderAdvance:"السلام علیکم {name} بھائی، آپ کے کھاتے میں {amount} آپ کے حق میں باقی ہے۔ — {shop}",
+reminderSettled:"السلام علیکم {name} بھائی، آپ کا کھاتہ بیلنس کلیئر ہے، کوئی ادھار رہ نہیں گیا۔ شکریہ — {shop}",
 addExpenseIncomeTitle:"خرچہ / آمدنی شامل کریں",expenseBtn:"↑ خرچہ",incomeBtn:"↓ آمدنی",category:"قسم",
 notePhZaati:"مثلاً: بجلی کا بل",incomeRecorded:"آمدنی لکھ دی گئی",expenseRecorded:"خرچہ لکھ دیا گیا",
 backupDownloaded:"بیک اپ فائل ڈاؤن لوڈ ہو گئی",csvType:"قسم",csvNameCategory:"نام / قسم",csvDate:"تاریخ",
@@ -723,7 +758,7 @@ useAmount:"✓ یہ رقم کھاتے میں ڈالیں",copyResult:"نتیجہ 
 calcIncomplete:"حساب مکمل نہیں — پہلے صحیح نمبر لکھیں",
 enterValidCalc:"پہلے صحیح حساب لکھیں",amountPositive:"رقم صفر سے زیادہ ہونی چاہیے",
 amountFilled:"رقم بھر دی گئی: {amount}",resultCopied:"نتیجہ کاپی ہو گیا: {result}",resultLabel:"نتیجہ: {result}",
-waOwnerMsg:"السلام علیکم عظیم بھائی، مجھے آپ کی سروسز (ڈیزائن / ویب سائٹ / مارکیٹنگ) کے بارے میں معلومات چاہیے۔",receipt:"رسید",receiptBtn:"🧾 رسید",balanceReceipt:"🧾 بیلنس رسید",printReceipt:"🖨 رسید پرنٹ کریں",sendWhatsApp:"واٹس ایپ پر بھیجیں",downloadReceipt:"⬇ رسید ڈاؤن لوڈ",shareReceipt:"شیئر / کاپی",closeBtn:"بند کریں",receiptName:"نام",receiptNumber:"نمبر",receiptDate:"تاریخ",receiptType:"قسم",receiptNote:"نوٹ",receiptAmount:"رقم",receiptBalance:"بیلنس",receiptShop:"دکان / نام",thankYou:"شکریہ!",receiptDownloaded:"رسید فائل ڈاؤن لوڈ ہو گئی — کھول کر پرنٹ کریں",receiptCopied:"رسید کاپی ہو گئی",printOpened:"پرنٹ صفحہ کھل گیا",popupBlocked:"پرنٹ صفحہ نہیں کھلا — رسید فائل ڈاؤن لوڈ ہو گئی، اسے کھول کر پرنٹ کریں",udhaarLeft:"ادھار رہ گیا",extraMoney:"آپ کے اضافی پیسے ہمارے پاس",balanceClear:"بیلنس کلیئر",receiptOf:"رسید — {name}",paidAmount:"ادا کی گئی رقم",loanGivenAmount:"ادھار دیا گیا",remainingLoan:"باقی ادھار",totalLoanNow:"اب کل ادھار لینا ہے",paymentSavedReceipt:"✓ پیسے سیو ہو گئے — یہ رہی رسید",loanSavedReceipt:"✓ ادھار سیو ہو گیا — یہ رہی رسید",printReportBtn:"🖨 رپورٹ پرنٹ کریں"}};
+waOwnerMsg:"السلام علیکم عظیم بھائی، مجھے آپ کی سروسز (ڈیزائن / ویب سائٹ / مارکیٹنگ) کے بارے میں معلومات چاہیے۔",receipt:"رسید",receiptBtn:"🧾 رسید",balanceReceipt:"🧾 بیلنس رسید",printReceipt:"🖨 رسید پرنٹ کریں",sendWhatsApp:"واٹس ایپ پر بھیجیں",downloadReceipt:"⬇ رسید ڈاؤن لوڈ",shareReceipt:"شیئر / کاپی",closeBtn:"بند کریں",receiptName:"نام",receiptNumber:"نمبر",receiptDate:"تاریخ",receiptType:"قسم",receiptNote:"نوٹ",receiptAmount:"رقم",receiptBalance:"بیلنس",receiptShop:"دکان",thankYou:"شکریہ!",receiptDownloaded:"رسید فائل ڈاؤن لوڈ ہو گئی — کھول کر پرنٹ کریں",receiptCopied:"رسید کاپی ہو گئی",printOpened:"پرنٹ صفحہ کھل گیا",popupBlocked:"پرنٹ صفحہ نہیں کھلا — رسید فائل ڈاؤن لوڈ ہو گئی، اسے کھول کر پرنٹ کریں",udhaarLeft:"ادھار رہ گیا",extraMoney:"آپ کے اضافی پیسے ہمارے پاس",balanceClear:"بیلنس کلیئر",receiptOf:"رسید — {name}",paidAmount:"ادا کی گئی رقم",loanGivenAmount:"ادھار دیا گیا",remainingLoan:"باقی ادھار",totalLoanNow:"اب کل ادھار لینا ہے",paymentSavedReceipt:"✓ پیسے سیو ہو گئے — یہ رہی رسید",loanSavedReceipt:"✓ ادھار سیو ہو گیا — یہ رہی رسید",printReportBtn:"🖨 رپورٹ پرنٹ کریں",myShop:"🏪 میری دکان",addMyShop:"＋ میری دکان شامل کریں",editShop:"✏️ دکان بدلیں",shopNameLabel:"دکان کا نام *",shopNamePh:"مثلاً: الحافظ برگر پوائنٹ",shopPhoneLabel:"دکان کا موبائل / واٹس ایپ نمبر",shopAddressLabel:"دکان کا پتہ",shopAddressPh:"مثلاً: مین بازار، گلی نمبر 6",saveShop:"دکان سیو کریں",shopSaved:"دکان سیو ہو گئی",enterShopName:"اپنی دکان کا نام لکھیں",shopNotAdded:"اپنی دکان شامل کریں",shopNotAddedText:"اپنی دکان کا نام، نمبر اور پتہ لکھیں۔ آپ کے گاہک اور رسید آپ کی دکان کے نام سے ہوں گے۔",shopReceiptNeed:"پہلے اپنی دکان کا نام لکھیں — یہی نام رسید پر آئے گا۔"}};
 function t(k){var d=LANG[state.lang]||LANG.en;return d[k]||LANG.en[k]||k}
 var CAT_LABELS={
   en:{Khana:"Food",Safar:"Travel",Bill:"Bill",Shopping:"Shopping",Sehat:"Health",Taleem:"Education",Ghar:"Home",Tankhwah:"Salary",Karobar:"Business",Deegar:"Other"},
@@ -853,7 +888,7 @@ function renderHome(){
       return "<tr><td>"+esc(x.c.name)+(x.c.phone?'<div class="muted">'+esc(x.c.phone)+"</div>":"")+
         "</td><td><strong>"+money(x.b)+"</strong></td></tr>"}).join("")+"</table>"
     :'<p class="muted">'+esc(t("noPendingCredit"))+'</p>';
-  $("printMeta").textContent=(state.profileName||"")+" · "+fmtDate(todayStr());
+  $("printMeta").textContent=(shopName()||state.profileName||"")+" · "+fmtDate(todayStr());
 }
 
 /* ---------- Render: customers ---------- */
@@ -986,7 +1021,7 @@ function renderZaati(){
       });});
   });
 }
-function renderAll(){renderHome();renderCustomers();renderZaati();
+function renderAll(){paintShop();renderHome();renderCustomers();renderZaati();
   if(state.currentCustomerId&&!$("view-customer").classList.contains("hidden"))renderCustomerDetail()}
 
 /* ---------- Navigation ---------- */
@@ -1114,7 +1149,7 @@ $("reminderBtn").addEventListener("click",function(){
   var num=waNumber(c.phone);
   if(num.length<10){toast(t("addWhatsAppNumberFirst"));return}
   var b=balanceOf(c.id);
-  var shop=state.profileName||"SDK Khata Book";
+  var shop=shopName()||state.profileName||"SDK Khata Book";
   var tpl=b>0?t("reminderDue"):b<0?t("reminderAdvance"):t("reminderSettled");
   var msg=tpl.replace("{name}",c.name).replace("{amount}",money(Math.abs(b))).replace("{shop}",shop);
   window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
@@ -1196,24 +1231,27 @@ function receiptForZaati(e){
     balanceLabel:t("savings"),balance:bachat};
 }
 function receiptRowsHTML(r){
-  var shop=state.profileName||"SDK Khata Book";
+  var shop=shopName();
+  var shopMeta=[state.shop.phone,state.shop.address].filter(Boolean).join(" · ");
   function row(k,v){return v?'<div class="r-row"><span class="k">'+esc(k)+'</span><span class="v">'+esc(v)+'</span></div>':""}
   return '<div class="receipt-paper" id="receiptPaper">'+
-    '<div class="r-head"><div class="r-logo">SDK</div>'+
-    '<div class="r-title">SDK Khata Book</div>'+
-    '<div class="r-shop">'+esc(t("receiptShop"))+': '+esc(shop)+'</div>'+
+    '<div class="r-head"><div class="r-logo">'+esc(initial(shop))+'</div>'+
+    '<div class="r-title">'+esc(shop)+'</div>'+
+    (shopMeta?'<div class="r-shop">'+esc(shopMeta)+'</div>':"")+
     '<div class="r-shop"><strong>'+esc(t("receipt"))+'</strong></div></div>'+
     row(t("receiptName"),r.name)+row(t("receiptNumber"),r.phone)+
     row(t("receiptDate"),fmtDate(r.date))+row(t("receiptType"),r.type)+row(t("receiptNote"),r.note)+
     '<div class="r-amt"><div class="k" style="color:#5d7267">'+esc(r.amountLabel||t("receiptAmount"))+'</div>'+
     '<div class="n">'+money(r.amount)+'</div></div>'+
     (r.hideBalance?"":'<div class="r-bal">'+esc(r.balanceLabel)+': '+money(r.balance)+'</div>')+
-    '<div class="r-foot">'+esc(t("thankYou"))+'<br>SDK Khata Book — by Azeem Arslan<br>WhatsApp 0370 8793459</div></div>';
+    '<div class="r-foot">'+esc(t("thankYou"))+'<br><strong>'+esc(shop)+'</strong>'+
+    (shopMeta?'<br>'+esc(shopMeta):"")+'</div></div>';
 }
 function receiptText(r){
-  var shop=state.profileName||"SDK Khata Book";
-  var lines=["🧾 SDK Khata Book — "+t("receipt"),
-    t("receiptShop")+": "+shop];
+  var shop=shopName();
+  var shopMeta=[state.shop.phone,state.shop.address].filter(Boolean).join(" · ");
+  var lines=["🧾 "+shop+" — "+t("receipt")];
+  if(shopMeta)lines.push(shopMeta);
   if(r.name)lines.push(t("receiptName")+": "+r.name);
   if(r.phone)lines.push(t("receiptNumber")+": "+r.phone);
   lines.push(t("receiptDate")+": "+fmtDate(r.date));
@@ -1222,6 +1260,8 @@ function receiptText(r){
   lines.push((r.amountLabel||t("receiptAmount"))+": "+money(r.amount));
   if(!r.hideBalance)lines.push(r.balanceLabel+": "+money(r.balance));
   lines.push(t("thankYou"));
+  lines.push(shop);
+  if(shopMeta)lines.push(shopMeta);
   return lines.join("\n");
 }
 function receiptFileHTML(r,autoPrint){
@@ -1230,18 +1270,18 @@ function receiptFileHTML(r,autoPrint){
     ".receipt-paper{background:#fff;border:1px dashed #9db8a9;border-radius:8px;padding:16px 14px;max-width:72mm;margin:0 auto;font-size:14.5px}"+
     ".r-head{text-align:center;border-bottom:2px dashed #cfe0d5;padding-bottom:10px;margin-bottom:10px}"+
     ".r-logo{width:46px;height:46px;margin:0 auto 6px;border-radius:11px;background:#084f2b;color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}"+
-    ".r-title{font-size:19px;font-weight:900;color:#084f2b}.r-shop{font-size:13.5px;color:#5d7267}"+
+    ".r-title{font-size:23px;font-weight:900;color:#084f2b;line-height:1.25;word-break:break-word}.r-shop{font-size:13.5px;color:#5d7267}"+
     ".r-row{display:flex;justify-content:space-between;gap:14px;padding:5px 0}.r-row .k{color:#5d7267}"+
     ".r-row .v{font-weight:700;text-align:end;word-break:break-word}"+
     ".r-amt{border-top:2px dashed #cfe0d5;border-bottom:2px dashed #cfe0d5;margin:10px 0;padding:10px 0;text-align:center}"+
     ".r-amt .n{font-size:27px;font-weight:900;color:#084f2b}"+
     ".r-bal{text-align:center;font-weight:850;font-size:16px;padding:4px 0}"+
-    ".r-foot{text-align:center;color:#5d7267;font-size:12.5px;margin-top:10px;border-top:2px dashed #cfe0d5;padding-top:9px;line-height:1.6}"+
+    ".r-foot{text-align:center;color:#5d7267;font-size:12.5px;margin-top:10px;border-top:2px dashed #cfe0d5;padding-top:9px;line-height:1.6}.r-foot strong{color:#084f2b;font-size:15px}"+
     ".pbtn{display:block;margin:14px auto;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:#0b6b3a;color:#fff;font-weight:700;font-size:16px;cursor:pointer}"+
     "@media print{.pbtn{display:none}body{padding:0}.receipt-paper{border:0;max-width:72mm;width:72mm;padding:2mm 1mm}}";
   var html="<!doctype html><html lang='"+state.lang+"' dir='"+(state.lang==="ur"?"rtl":"ltr")+"'><head><meta charset='utf-8'>"+
     "<meta name='viewport' content='width=device-width,initial-scale=1'>"+
-    "<title>SDK Khata Book — "+esc(t("receipt"))+"</title><style>"+css+"</style></head><body>"+
+    "<title>"+esc(shopName())+" — "+esc(t("receipt"))+"</title><style>"+css+"</style></head><body>"+
     receiptRowsHTML(r)+
     "<button class='pbtn' onclick='window.print()'>"+esc(t("printReceipt"))+"</button>";
   if(autoPrint)html+="<scr"+"ipt>window.addEventListener('load',function(){setTimeout(function(){window.print()},350)});</scr"+"ipt>";
@@ -1251,8 +1291,10 @@ function receiptFileName(r){
   var who=String(r.name||"customer").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")||"customer";
   return "sdk-receipt-"+who+"-"+(r.date||todayStr())+".html";
 }
+var pendingReceipt=null;
 function receiptModal(r,savedMsg){
   if(!r)return;
+  if(!shopName()){pendingReceipt={r:r,savedMsg:savedMsg};shopModal(true);return}
   currentReceipt=r;
   openModal((savedMsg?'<div class="saved-banner receipt-no-print">'+esc(savedMsg)+"</div>":"")+
     "<h3 class='receipt-no-print'>"+esc(t("receiptOf").replace("{name}",r.name||""))+"</h3>"+
@@ -1289,7 +1331,7 @@ function receiptModal(r,savedMsg){
   $("rcShare").addEventListener("click",function(){
     var text=receiptText(currentReceipt);
     if(navigator.share){
-      navigator.share({title:"SDK Khata Book — "+t("receipt"),text:text}).catch(function(){});
+      navigator.share({title:shopName()+" — "+t("receipt"),text:text}).catch(function(){});
     }else if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(function(){toast(t("receiptCopied"))})
         .catch(function(){toast(text)});
@@ -1310,6 +1352,7 @@ function stripCreated(list){return list.map(function(x){
   var o={};Object.keys(x).forEach(function(k){if(k!=="createdAt")o[k]=x[k]});return o})}
 $("backupBtn").addEventListener("click",function(){
   var data={app:"SDK Khata Book",version:1,exportedAt:new Date().toISOString(),
+    shop:{name:state.shop.name||"",phone:state.shop.phone||"",address:state.shop.address||""},
     customers:stripCreated(state.customers),entries:stripCreated(state.entries),
     expenses:stripCreated(state.expenses)};
   download("sdk-khata-book-backup-"+todayStr()+".json",JSON.stringify(data,null,2),"application/json");
@@ -1357,6 +1400,12 @@ $("restoreFile").addEventListener("change",function(){
           jobs.push(batch.commit());
         }
       }
+      if(data.shop&&data.shop.name){
+        jobs.push(userRef().set({shopName:String(data.shop.name),
+          shopPhone:String(data.shop.phone||""),shopAddress:String(data.shop.address||"")},{merge:true}));
+        state.shop={name:String(data.shop.name),phone:String(data.shop.phone||""),address:String(data.shop.address||"")};
+        paintShop();paintProfile();
+      }
       writeAll("customers",data.customers);
       writeAll("entries",data.entries);
       writeAll("expenses",data.expenses);
@@ -1389,10 +1438,10 @@ $("printBtn").addEventListener("click",function(){
         "</td><td>"+esc(e.note||"")+"</td></tr>"}).join("");
   var html="<!doctype html><html lang='"+state.lang+"' dir='"+(state.lang==="ur"?"rtl":"ltr")+"'><head><meta charset='utf-8'>"+
     "<meta name='viewport' content='width=device-width,initial-scale=1'>"+
-    "<title>SDK Khata Book Report</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#12211a}"+
+    "<title>"+esc(shopName()||"SDK Khata Book")+" — Report</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#12211a}"+
     "h1{color:#084f2b}table{width:100%;border-collapse:collapse;margin:10px 0 26px;font-size:14px}"+
     "td,th{border:1px solid #ccc;padding:7px;text-align:left}.big{font-size:20px;font-weight:800}@media print{button{display:none}}</style></head><body>"+
-    "<h1>SDK Khata Book — Report</h1><p>"+esc(state.profileName||"")+" · "+fmtDate(todayStr())+"</p>"+
+    "<h1>"+esc(shopName()||"SDK Khata Book")+" — Report</h1><p>"+esc([state.shop.phone,state.shop.address].filter(Boolean).join(" · "))+(shopName()?" · ":"")+fmtDate(todayStr())+"</p>"+
     "<p class='big'>"+esc(t("reportTotalReceivable"))+money(total)+"</p>"+
     "<h2>"+esc(t("customersAndBalance"))+"</h2><table><tr><th>"+esc(t("nameCol"))+"</th><th>"+esc(t("numberCol"))+"</th><th>"+esc(t("balanceCol"))+"</th></tr>"+
     (custRows||"<tr><td colspan='3'>"+esc(t("noCustomers"))+"</td></tr>")+"</table>"+
@@ -1402,7 +1451,7 @@ $("printBtn").addEventListener("click",function(){
     (zaatiRows||"<tr><td colspan='5'>"+esc(t("noEntriesYet"))+"</td></tr>")+"</table>"+
     "<button onclick='window.print()' style='display:block;margin:18px auto;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:#0b6b3a;color:#fff;font-weight:700;font-size:16px;cursor:pointer'>"+
     esc(t("printReportBtn"))+"</button>"+
-    "<p>SDK Khata Book — by Azeem Arslan · WhatsApp 0370 8793459</p>"+
+    (shopName()?"<p><strong>"+esc(shopName())+"</strong></p>":"")+
     "<scr"+"ipt>window.addEventListener('load',function(){setTimeout(function(){window.print()},400)});</scr"+"ipt></body></html>";
   var blob=new Blob([html],{type:"text/html"});
   var url=URL.createObjectURL(blob);
@@ -1414,6 +1463,49 @@ $("printBtn").addEventListener("click",function(){
     toast(t("reportDownloaded"));
   }
 });
+
+/* ---------- My Shop ---------- */
+function shopName(){return String((state.shop&&state.shop.name)||"").trim()}
+function paintShop(){
+  var name=shopName();
+  var meta=[state.shop.phone,state.shop.address].filter(Boolean).join(" · ");
+  Array.prototype.forEach.call(document.querySelectorAll(".shop-name-display"),function(el){
+    el.textContent=name||t("shopNotAdded")});
+  Array.prototype.forEach.call(document.querySelectorAll(".shop-meta-display"),function(el){
+    el.textContent=name?meta:t("shopNotAddedText")});
+  Array.prototype.forEach.call(document.querySelectorAll(".edit-shop-btn"),function(el){
+    el.textContent=name?t("editShop"):t("addMyShop")});
+  var lbl=$("shopStatLabel");
+  if(lbl)lbl.textContent=name?name+" — "+t("totalReceivable"):t("shopTotalReceivable");
+}
+function shopModal(forReceipt){
+  var sh=state.shop||{name:"",phone:"",address:""};
+  openModal("<h3>"+esc(t("myShop"))+"</h3>"+
+    (forReceipt?'<div class="saved-banner">'+esc(t("shopReceiptNeed"))+"</div>":"")+
+    '<form id="shopForm">'+
+    '<label class="field"><span>'+esc(t("shopNameLabel"))+'</span><input type="text" id="sfName" required maxlength="80" placeholder="'+esc(t("shopNamePh"))+'" value="'+esc(sh.name||"")+'"></label>'+
+    '<label class="field"><span>'+esc(t("shopPhoneLabel"))+'</span><input type="tel" id="sfPhone" maxlength="20" placeholder="03XX XXXXXXX" value="'+esc(sh.phone||"")+'"></label>'+
+    '<label class="field"><span>'+esc(t("shopAddressLabel"))+'</span><input type="text" id="sfAddress" maxlength="140" placeholder="'+esc(t("shopAddressPh"))+'" value="'+esc(sh.address||"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="sfCancel">'+esc(t("cancel"))+'</button>'+
+    '<button class="btn" type="submit" id="sfSave">'+esc(t("saveShop"))+'</button></div></form>');
+  $("sfCancel").addEventListener("click",function(){pendingReceipt=null;closeModal()});
+  $("shopForm").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var data={name:$("sfName").value.trim(),phone:$("sfPhone").value.trim(),address:$("sfAddress").value.trim()};
+    if(!data.name){toast(t("enterShopName"));return}
+    busy($("sfSave"),true);
+    userRef().set({shopName:data.name,shopPhone:data.phone,shopAddress:data.address},{merge:true})
+      .then(function(){
+        state.shop=data;paintShop();paintProfile();
+        var pending=pendingReceipt;pendingReceipt=null;
+        closeModal();toast(t("shopSaved"));
+        if(pending)receiptModal(pending.r,pending.savedMsg);
+      })
+      .catch(function(){busy($("sfSave"),false);toast(t("saveFailed"))});
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".edit-shop-btn"),function(btn){
+  btn.addEventListener("click",function(){pendingReceipt=null;shopModal(false)})});
 
 /* ---------- Profile / Admin ---------- */
 $("profileForm").addEventListener("submit",function(ev){
@@ -1435,7 +1527,7 @@ function paintProfile(){
   $("profileEmail").textContent=state.user?state.user.email:"";
   $("profileAvatar").textContent=initial(name||(state.user?state.user.email:"?"));
   $("profileNameInput").value=name;
-  $("headerSub").textContent=name?t("headerSubNamed").replace("{name}",name):t("headerSub");
+  $("headerSub").textContent=shopName()?shopName():(name?t("headerSubNamed").replace("{name}",name):t("headerSub"));
 }
 function paintAdmin(){
   var admin=isAdmin();
@@ -1494,6 +1586,7 @@ function setAuthMode(mode){
   $("tabLogin").classList.toggle("on",mode==="login");
   $("tabSignup").classList.toggle("on",mode==="signup");
   $("nameField").classList.toggle("hidden",mode!=="signup");
+  $("shopField").classList.toggle("hidden",mode!=="signup");
   $("authSubmit").textContent=mode==="signup"?t("createAccount"):t("login");
   $("authPassword").setAttribute("autocomplete",mode==="signup"?"new-password":"current-password");
   $("forgotBtn").classList.toggle("hidden",mode!=="login");
@@ -1517,13 +1610,17 @@ $("authForm").addEventListener("submit",function(ev){
   $("authError").classList.add("hidden");$("authInfo").classList.add("hidden");
   var email=$("authEmail").value.trim(),pass=$("authPassword").value;
   var name=$("authName").value.trim();
+  var shop=$("authShopName").value.trim();
   if(state.authMode==="signup"&&!name){showAuthError(t("enterName"));return}
+  if(state.authMode==="signup"&&!shop){showAuthError(t("enterShopName"));return}
   busy($("authSubmit"),true,state.authMode==="signup"?t("creatingAccount"):t("loggingIn"));
   var p=state.authMode==="signup"
     ?auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
         return cred.user.updateProfile({displayName:name}).then(function(){
           return db.collection("users").doc(cred.user.uid).set(
-            {name:name,email:email,lang:state.lang,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+            {name:name,email:email,lang:state.lang,shopName:shop,shopPhone:"",shopAddress:"",
+             createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+            .then(function(){state.shop={name:shop,phone:"",address:""};paintShop();paintProfile()});
         });})
     :auth.signInWithEmailAndPassword(email,pass);
   p.catch(function(err){busy($("authSubmit"),false);showAuthError(authErrorMsg(err))});
@@ -1572,6 +1669,7 @@ auth.onAuthStateChanged(function(user){
   if(!user){
     stopListeners();
     state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;
+    state.shop={name:"",phone:"",address:""};pendingReceipt=null;paintShop();
     $("appView").classList.add("hidden");
     $("bottomNav").classList.add("hidden");
     $("logoutTopBtn").classList.add("hidden");
@@ -1592,12 +1690,18 @@ auth.onAuthStateChanged(function(user){
   userRef().get().then(function(doc){
     if(doc.exists&&(doc.data().lang==="en"||doc.data().lang==="ur")&&doc.data().lang!==state.lang){
       state.lang=doc.data().lang;applyLanguage();}
+    if(doc.exists){
+      var d=doc.data();
+      state.shop={name:d.shopName||(d.shop&&d.shop.name)||"",
+        phone:d.shopPhone||(d.shop&&d.shop.phone)||"",
+        address:d.shopAddress||(d.shop&&d.shop.address)||""};
+    }
     if(doc.exists&&doc.data().name){state.profileName=doc.data().name}
     else{
       userRef().set({name:state.profileName,email:user.email,
         createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});
     }
-    paintProfile();renderHome();
+    paintShop();paintProfile();renderHome();
   }).catch(function(){});
   startListeners();
 });
