@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,6 +43,7 @@ p{margin:0}
 .icon-btn{min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.16);
   color:#fff;font-size:19px;display:grid;place-items:center;padding:0 10px}
 .icon-btn:active{background:rgba(255,255,255,.3)}
+.lang-btn{font-size:13.5px;font-weight:800;white-space:nowrap}
 
 /* ---------- generic ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -103,7 +104,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand)}
 .val.red{color:var(--red)} .val.green{color:var(--brand)}
 
 /* ---------- lists ---------- */
-.list-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);
+.list-item{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
   display:grid;place-items:center;font-weight:850;font-size:19px}
@@ -127,7 +128,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand)}
 /* ---------- ad banner ---------- */
 .ad{background:linear-gradient(135deg,#0b6b3a,#084f2b);color:#fff;border-radius:var(--radius);
   padding:17px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
-.ad::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;
+.ad::after{content:"";position:absolute;inset-inline-end:-34px;top:-34px;width:120px;height:120px;border-radius:50%;
   background:rgba(255,255,255,.10)}
 .ad .tag{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;margin-bottom:6px}
 .ad h3{font-size:19px;line-height:1.3;margin-bottom:6px;position:relative;z-index:1}
@@ -143,7 +144,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand)}
   font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px}
 .bottomnav button .ic{font-size:21px;line-height:1}
 .bottomnav button.on{color:var(--brand);background:var(--brand-soft)}
-.wa-float{position:fixed;right:16px;z-index:41;width:58px;height:58px;border-radius:50%;background:var(--wa);
+.wa-float{position:fixed;inset-inline-end:16px;z-index:41;width:58px;height:58px;border-radius:50%;background:var(--wa);
   display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none;
   bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
 .wa-float svg{width:31px;height:31px;fill:#fff}
@@ -172,8 +173,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand)}
 .bar{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-td:last-child,th:last-child{text-align:right}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+td:last-child,th:last-child{text-align:end}
 /* ---------- calculator ---------- */
 .calc-bg{position:fixed;inset:0;z-index:70;background:rgba(5,20,12,.6);display:flex;align-items:flex-end;justify-content:center}
 .calc{background:var(--surface);width:100%;max-width:430px;border-radius:20px 20px 0 0;
@@ -193,6 +194,11 @@ td:last-child,th:last-child{text-align:right}
 .amount-row{display:flex;gap:9px}
 .amount-row input{flex:1;min-width:0}
 .amount-row .btn{flex:0 0 auto}
+html[dir="rtl"] body{font-family:"Noto Nastaliq Urdu","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.75}
+html[dir="rtl"] .calc-display,html[dir="rtl"] .calc-grid{direction:ltr}
+html[dir="rtl"] input[type=email],html[dir="rtl"] input[type=password],html[dir="rtl"] input[type=tel],
+html[dir="rtl"] input[type=number],html[dir="rtl"] input[type=date],html[dir="rtl"] input[type=month]{direction:ltr;text-align:left}
+.stat .val,.list-item .amt .n,.entry .amt,#custBalance{direction:ltr;unicode-bidi:embed}
 .print-only{display:none}
 @media print{
   body{padding:0;background:#fff;color:#000}
@@ -211,43 +217,44 @@ td:last-child,th:last-child{text-align:right}
     <div class="logo">SDK</div>
     <div class="grow">
       <h1>SDK Khata Book</h1>
-      <div class="sub" id="headerSub">Dukaan aur zaati hisaab, aik jagah</div>
+      <div class="sub" id="headerSub">Shop &amp; personal accounts, in one place</div>
     </div>
-    <button class="icon-btn hidden" id="calcTopBtn" type="button" aria-label="Calculator kholein" title="Calculator">🧮</button>
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language / Zuban badlein" title="Language">🌐 اردو</button>
+    <button class="icon-btn hidden" id="calcTopBtn" type="button" aria-label="Open calculator" title="Calculator">🧮</button>
     <button class="icon-btn hidden" id="logoutTopBtn" type="button" aria-label="Logout" title="Logout">⎋</button>
   </div>
 </header>
 
 <main class="wrap">
   <div id="fatalError" class="alert err hidden" role="alert"></div>
-  <div id="loadingBox"><div class="spinner" aria-label="Load ho raha hai"></div>
-    <p class="muted" style="text-align:center">Load ho raha hai…</p></div>
+  <div id="loadingBox"><div class="spinner" aria-label="Loading"></div>
+    <p class="muted" style="text-align:center" data-i18n="loading">Loading…</p></div>
 
   <!-- ============ AUTH ============ -->
   <section id="authView" class="hidden">
     <div class="auth-hero">
       <div class="book">📒</div>
-      <h2>Apna khata, mehfooz online</h2>
-      <p>Har kisi ka apna account. Dukaan ka udhaar, vasooli aur zaati kharcha — sab kuch aap ke account mein mehfooz rahega.</p>
+      <h2 data-i18n="authTitle">Your ledger, safe online</h2>
+      <p data-i18n="authDesc">Everyone gets their own account. Shop credit, payments received and personal expenses — everything stays safe in your account.</p>
     </div>
     <div class="card" style="margin-top:18px">
       <div class="tabs" role="tablist">
-        <button type="button" id="tabLogin" class="on">Login</button>
-        <button type="button" id="tabSignup">Naya Account</button>
+        <button type="button" id="tabLogin" class="on" data-i18n="login">Login</button>
+        <button type="button" id="tabSignup" data-i18n="signUp">Sign Up</button>
       </div>
       <div id="authError" class="alert err hidden" role="alert"></div>
       <div id="authInfo" class="alert info hidden" role="status"></div>
       <form id="authForm">
-        <label class="field hidden" id="nameField"><span>Aap ka naam</span>
-          <input type="text" id="authName" autocomplete="name" placeholder="Masalan: Muhammad Ali"></label>
-        <label class="field"><span>Email</span>
+        <label class="field hidden" id="nameField"><span data-i18n="yourName">Your name</span>
+          <input type="text" id="authName" autocomplete="name" placeholder="e.g. Muhammad Ali" data-i18n-ph="namePh"></label>
+        <label class="field"><span data-i18n="email">Email</span>
           <input type="email" id="authEmail" autocomplete="email" required placeholder="aapki@email.com"></label>
-        <label class="field"><span>Password</span>
-          <input type="password" id="authPassword" autocomplete="current-password" required minlength="6" placeholder="Kam az kam 6 haroof"></label>
-        <button class="btn block" type="submit" id="authSubmit">Login Karein</button>
+        <label class="field"><span data-i18n="password">Password</span>
+          <input type="password" id="authPassword" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" data-i18n-ph="passwordPh"></label>
+        <button class="btn block" type="submit" id="authSubmit">Login</button>
       </form>
       <div style="text-align:center">
-        <button class="link-btn" type="button" id="forgotBtn">Password bhool gaye?</button>
+        <button class="link-btn" type="button" id="forgotBtn" data-i18n="forgotPassword">Forgot Password?</button>
       </div>
     </div>
     <div id="adAuth"></div>
@@ -258,27 +265,27 @@ td:last-child,th:last-child{text-align:right}
 
     <!-- HOME -->
     <section class="view" id="view-home">
-      <h2 id="greeting" style="font-size:21px;margin:4px 2px 14px">Assalam-o-Alaikum</h2>
+      <h2 id="greeting" style="font-size:21px;margin:4px 2px 14px">Welcome</h2>
       <div class="stats">
         <div class="stat hero">
-          <div class="lbl">Dukaan — Kul Udhaar Lena Hai</div>
+          <div class="lbl" data-i18n="shopTotalReceivable">Shop — Total Credit to Receive</div>
           <div class="val" id="statTotalUdhaar">Rs. 0</div>
           <div class="lbl" id="statCustomersLine" style="margin:6px 0 0"></div>
         </div>
-        <div class="stat"><div class="lbl">Is Mahinay Vasooli</div><div class="val green" id="statVasooliMonth">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Is Mahinay Udhaar Diya</div><div class="val red" id="statUdhaarMonth">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Zaati Aamdani (mahina)</div><div class="val green" id="statIncomeMonth">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Zaati Kharcha (mahina)</div><div class="val red" id="statExpenseMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="receivedThisMonth">Received This Month</div><div class="val green" id="statVasooliMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="creditGivenThisMonth">Credit Given This Month</div><div class="val red" id="statUdhaarMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="personalIncomeMonth">Personal Income (month)</div><div class="val green" id="statIncomeMonth">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="personalExpenseMonth">Personal Expenses (month)</div><div class="val red" id="statExpenseMonth">Rs. 0</div></div>
       </div>
       <div class="fab-row no-print">
-        <button class="btn" type="button" data-goto="dukaan">🏪 Dukaan Khata</button>
-        <button class="btn ghost" type="button" data-goto="zaati">👛 Zaati Kharcha</button>
+        <button class="btn" type="button" data-goto="dukaan" data-i18n="shopLedger">🏪 Shop Ledger</button>
+        <button class="btn ghost" type="button" data-goto="zaati" data-i18n="personalExpensesBtn">👛 Personal Expenses</button>
       </div>
       <div class="fab-row no-print">
-        <button class="btn ghost block" type="button" id="calcHomeBtn">🧮 Calculator — hisaab karke raqam khate mein daalein</button>
+        <button class="btn ghost block" type="button" id="calcHomeBtn" data-i18n="calcHomeBtn">🧮 Calculator — calculate and put the amount in your ledger</button>
       </div>
       <div id="adHome"></div>
-      <h3 class="section-title">Haal ki entries</h3>
+      <h3 class="section-title" data-i18n="recentEntries">Recent Entries</h3>
       <div id="recentList"></div>
     </section>
 
@@ -286,23 +293,23 @@ td:last-child,th:last-child{text-align:right}
     <section class="view hidden" id="view-dukaan">
       <div class="stats">
         <div class="stat hero">
-          <div class="lbl">Kul Udhaar Lena Hai</div>
+          <div class="lbl" data-i18n="totalReceivable">Total Credit to Receive</div>
           <div class="val" id="dukaanTotal">Rs. 0</div>
           <div class="lbl" id="dukaanCount" style="margin:6px 0 0"></div>
         </div>
       </div>
       <div class="fab-row">
-        <button class="btn block" type="button" id="addCustomerBtn">＋ Naya Grahak Add Karein</button>
+        <button class="btn block" type="button" id="addCustomerBtn" data-i18n="addCustomer">＋ Add New Customer</button>
       </div>
       <div class="searchbar">
-        <input type="search" id="customerSearch" placeholder="🔍 Grahak ka naam ya number dhoondein" aria-label="Grahak dhoondein">
+        <input type="search" id="customerSearch" placeholder="🔍 Search customer name or number" data-i18n-ph="searchPh" aria-label="Search customers" data-i18n-aria="searchAria">
       </div>
       <div id="customerList"></div>
     </section>
 
     <!-- CUSTOMER DETAIL -->
     <section class="view hidden" id="view-customer">
-      <button class="link-btn" type="button" id="backToDukaan">← Wapas grahakon ki list</button>
+      <button class="link-btn" type="button" id="backToDukaan" data-i18n="backToCustomers">← Back to customer list</button>
       <div class="card">
         <div class="row">
           <div class="avatar" id="custAvatar">?</div>
@@ -316,39 +323,39 @@ td:last-child,th:last-child{text-align:right}
           <div id="custBalance" style="font-size:32px;font-weight:900">Rs. 0</div>
         </div>
         <div class="fab-row" style="margin-top:12px">
-          <button class="btn red" type="button" id="addUdhaarBtn">↑ Udhaar Diya</button>
-          <button class="btn" type="button" id="addVasooliBtn">↓ Vasooli Mili</button>
+          <button class="btn red" type="button" id="addUdhaarBtn" data-i18n="creditGivenBtn">↑ Credit Given</button>
+          <button class="btn" type="button" id="addVasooliBtn" data-i18n="paymentReceivedBtn">↓ Payment Received</button>
         </div>
         <div class="fab-row">
-          <button class="btn wa" type="button" id="reminderBtn">WhatsApp Reminder</button>
-          <a class="btn ghost hidden" id="callBtn" href="#">📞 Call</a>
+          <button class="btn wa" type="button" id="reminderBtn" data-i18n="whatsappReminder">WhatsApp Reminder</button>
+          <a class="btn ghost hidden" id="callBtn" href="#" data-i18n="callBtn">📞 Call</a>
         </div>
         <div class="row wrap-row">
-          <button class="btn ghost small" type="button" id="editCustomerBtn">✏️ Grahak Edit</button>
-          <button class="btn ghost small" type="button" id="deleteCustomerBtn" style="color:var(--red)">🗑 Grahak Delete</button>
+          <button class="btn ghost small" type="button" id="editCustomerBtn" data-i18n="editCustomer">✏️ Edit Customer</button>
+          <button class="btn ghost small" type="button" id="deleteCustomerBtn" style="color:var(--red)" data-i18n="deleteCustomer">🗑 Delete Customer</button>
         </div>
       </div>
-      <h3 class="section-title">Is grahak ki entries</h3>
+      <h3 class="section-title" data-i18n="customerEntries">This Customer's Entries</h3>
       <div id="custEntries"></div>
     </section>
 
     <!-- ZAATI -->
     <section class="view hidden" id="view-zaati">
-      <label class="field"><span>Mahina chunein</span>
+      <label class="field"><span data-i18n="selectMonth">Select month</span>
         <input type="month" id="zaatiMonth"></label>
       <div class="stats">
-        <div class="stat"><div class="lbl">Aamdani</div><div class="val green" id="zaatiIncome">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Kharcha</div><div class="val red" id="zaatiExpense">Rs. 0</div></div>
-        <div class="stat hero"><div class="lbl">Bachat (Aamdani − Kharcha)</div><div class="val" id="zaatiSaving">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="income">Income</div><div class="val green" id="zaatiIncome">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="expense">Expenses</div><div class="val red" id="zaatiExpense">Rs. 0</div></div>
+        <div class="stat hero"><div class="lbl" data-i18n="savings">Savings (Income − Expenses)</div><div class="val" id="zaatiSaving">Rs. 0</div></div>
       </div>
       <div class="fab-row">
-        <button class="btn block" type="button" id="addZaatiBtn">＋ Kharcha / Aamdani Add Karein</button>
+        <button class="btn block" type="button" id="addZaatiBtn" data-i18n="addExpenseIncome">＋ Add Expense / Income</button>
       </div>
       <div class="card" id="categoryCard">
-        <h3 style="font-size:16px;margin-bottom:13px">Kharcha kis cheez par hua</h3>
+        <h3 style="font-size:16px;margin-bottom:13px" data-i18n="expenseByCategory">Expenses by Category</h3>
         <div id="categoryBars"></div>
       </div>
-      <h3 class="section-title">Is mahinay ki entries</h3>
+      <h3 class="section-title" data-i18n="monthEntriesTitle">This Month's Entries</h3>
       <div id="zaatiList"></div>
     </section>
 
@@ -358,39 +365,39 @@ td:last-child,th:last-child{text-align:right}
         <h2>SDK Khata Book — Report</h2>
         <p id="printMeta"></p>
       </div>
-      <h2 style="font-size:21px;margin:4px 2px 14px" class="no-print">Report aur Backup</h2>
+      <h2 style="font-size:21px;margin:4px 2px 14px" class="no-print" data-i18n="reportBackup">Report &amp; Backup</h2>
       <div class="stats">
-        <div class="stat"><div class="lbl">Kul Udhaar Lena Hai</div><div class="val red" id="repUdhaar">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Grahak</div><div class="val" id="repCustomers">0</div></div>
-        <div class="stat"><div class="lbl">Kul Vasooli (ab tak)</div><div class="val green" id="repVasooli">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Kul Udhaar Diya (ab tak)</div><div class="val" id="repGiven">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Zaati Aamdani (is mahina)</div><div class="val green" id="repIncome">Rs. 0</div></div>
-        <div class="stat"><div class="lbl">Zaati Kharcha (is mahina)</div><div class="val red" id="repExpense">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="totalReceivable">Total Credit to Receive</div><div class="val red" id="repUdhaar">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="customers">Customers</div><div class="val" id="repCustomers">0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="totalReceivedAll">Total Received (all time)</div><div class="val green" id="repVasooli">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="totalCreditAll">Total Credit Given (all time)</div><div class="val" id="repGiven">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="personalIncomeThisMonth">Personal Income (this month)</div><div class="val green" id="repIncome">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="personalExpenseThisMonth">Personal Expenses (this month)</div><div class="val red" id="repExpense">Rs. 0</div></div>
       </div>
       <div class="card">
-        <h3 style="font-size:16px;margin-bottom:10px">Sab se zyada udhaar walay grahak</h3>
+        <h3 style="font-size:16px;margin-bottom:10px" data-i18n="topDebtors">Customers With the Most Pending Credit</h3>
         <div id="repTopDebtors"></div>
       </div>
       <div class="card no-print">
-        <h3 style="font-size:16px;margin-bottom:6px">Backup aur Export</h3>
-        <p class="muted" style="margin-bottom:14px;line-height:1.55">Apna saara data file mein mehfooz karein. Backup file baad mein isi app mein wapas restore bhi ho sakti hai.</p>
+        <h3 style="font-size:16px;margin-bottom:6px" data-i18n="backupExport">Backup &amp; Export</h3>
+        <p class="muted" style="margin-bottom:14px;line-height:1.55" data-i18n="backupDesc">Save all your data in a file. The backup file can be restored back into this app later.</p>
         <div class="fab-row">
-          <button class="btn" type="button" id="backupBtn">⬇ Backup (JSON)</button>
-          <button class="btn ghost" type="button" id="csvBtn">⬇ CSV Export</button>
+          <button class="btn" type="button" id="backupBtn" data-i18n="backupJson">⬇ Backup (JSON)</button>
+          <button class="btn ghost" type="button" id="csvBtn" data-i18n="csvExport">⬇ CSV Export</button>
         </div>
         <div class="fab-row">
-          <button class="btn ghost" type="button" id="restoreBtn">⬆ Backup Restore Karein</button>
-          <button class="btn ghost" type="button" id="printBtn">⬇ Report File</button>
+          <button class="btn ghost" type="button" id="restoreBtn" data-i18n="restoreBackup">⬆ Restore Backup</button>
+          <button class="btn ghost" type="button" id="printBtn" data-i18n="reportFile">⬇ Report File</button>
         </div>
         <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
-        <p class="muted">Report file download karke browser mein kholein — wahan se print ya “Save as PDF” ho jayegi.</p>
+        <p class="muted" data-i18n="reportNote">Download the report file and open it in your browser — from there you can print it or “Save as PDF”.</p>
       </div>
       <div id="adReport" class="no-print"></div>
     </section>
 
     <!-- MORE / ADMIN -->
     <section class="view hidden" id="view-more">
-      <h2 style="font-size:21px;margin:4px 2px 14px">Mera Account</h2>
+      <h2 style="font-size:21px;margin:4px 2px 14px" data-i18n="myAccount">My Account</h2>
       <div class="card">
         <div class="row">
           <div class="avatar" id="profileAvatar">?</div>
@@ -401,57 +408,57 @@ td:last-child,th:last-child{text-align:right}
           <span class="chip amber hidden" id="adminChip">ADMIN</span>
         </div>
         <form id="profileForm" style="margin-top:16px">
-          <label class="field"><span>Naam badlein</span>
+          <label class="field"><span data-i18n="changeName">Change name</span>
             <input type="text" id="profileNameInput" autocomplete="name"></label>
-          <button class="btn ghost block" type="submit" id="profileSaveBtn">Naam Save Karein</button>
+          <button class="btn ghost block" type="submit" id="profileSaveBtn" data-i18n="saveName">Save Name</button>
         </form>
       </div>
 
       <div class="card hidden" id="adminPanel">
-        <h3 style="font-size:17px;margin-bottom:6px">👑 Admin Panel</h3>
-        <p class="muted" style="margin-bottom:14px;line-height:1.55">Ye panel sirf aap ko nazar aata hai. Yahan se app mein chalnay wali mashoori (ad banner) badlein.</p>
+        <h3 style="font-size:17px;margin-bottom:6px" data-i18n="adminPanel">👑 Admin Panel</h3>
+        <p class="muted" style="margin-bottom:14px;line-height:1.55" data-i18n="adminDesc">Only you can see this panel. Change the advertisement banner shown in the app from here.</p>
         <form id="adsForm">
-          <label class="field"><span>Mashoori ka title</span>
+          <label class="field"><span data-i18n="adTitleLabel">Advertisement title</span>
             <input type="text" id="adsTitle" maxlength="90"></label>
-          <label class="field"><span>Mashoori ki tafseel</span>
+          <label class="field"><span data-i18n="adTextLabel">Advertisement details</span>
             <textarea id="adsText" maxlength="300"></textarea></label>
-          <label class="field"><span>Button ka text</span>
+          <label class="field"><span data-i18n="adButtonLabel">Button text</span>
             <input type="text" id="adsButton" maxlength="40"></label>
           <label class="row" style="margin-bottom:14px;min-height:44px">
             <input type="checkbox" id="adsEnabled" style="width:22px;height:22px">
-            <span style="font-weight:650">Mashoori sab users ko dikhayein</span>
+            <span style="font-weight:650" data-i18n="showAdToAll">Show advertisement to all users</span>
           </label>
-          <button class="btn block" type="submit" id="adsSaveBtn">Mashoori Save Karein</button>
+          <button class="btn block" type="submit" id="adsSaveBtn" data-i18n="saveAd">Save Advertisement</button>
         </form>
-        <h3 style="font-size:16px;margin:20px 0 8px">App Stats</h3>
-        <div id="adminStatsBox"><p class="muted">Stats load ho rahay hain…</p></div>
-        <button class="btn ghost small" type="button" id="statsRefreshBtn" style="margin-top:10px">Stats Dobara Load Karein</button>
+        <h3 style="font-size:16px;margin:20px 0 8px" data-i18n="appStats">App Stats</h3>
+        <div id="adminStatsBox"><p class="muted" data-i18n="statsLoading">Loading stats…</p></div>
+        <button class="btn ghost small" type="button" id="statsRefreshBtn" style="margin-top:10px" data-i18n="reloadStats">Reload Stats</button>
       </div>
 
       <div id="adMore"></div>
 
       <div class="card">
-        <h3 style="font-size:16px;margin-bottom:8px">SDK Khata Book ke baaray mein</h3>
-        <p class="muted" style="line-height:1.6">Dukaan ka udhaar khata aur zaati kharcha/aamdani — har user ka data sirf usi ke account mein mehfooz hai. WhatsApp reminder, report aur backup sab isi app mein hai.</p>
-        <p class="muted" style="line-height:1.6;margin-top:8px">Banaya gaya: <strong>Azeem Arslan</strong> — Graphic Designing, Website Development, Digital Marketing, YouTube Automation.</p>
+        <h3 style="font-size:16px;margin-bottom:8px" data-i18n="aboutTitle">About SDK Khata Book</h3>
+        <p class="muted" style="line-height:1.6" data-i18n="aboutText">Shop credit ledger and personal expenses/income — every user's data stays safe in their own account only. WhatsApp reminders, reports and backup are all in this app.</p>
+        <p class="muted" style="line-height:1.6;margin-top:8px"><span data-i18n="createdBy">Created by</span>: <strong>Azeem Arslan</strong> — <span data-i18n="servicesList">Graphic Designing, Website Development, Digital Marketing, YouTube Automation.</span></p>
       </div>
-      <button class="btn red block" type="button" id="logoutBtn">Logout Karein</button>
+      <button class="btn red block" type="button" id="logoutBtn" data-i18n="logout">Logout</button>
     </section>
   </div>
 </main>
 
 <nav class="bottomnav hidden" id="bottomNav" aria-label="App menu">
   <div class="bottomnav-in">
-    <button type="button" data-nav="home" class="on"><span class="ic">🏠</span>Home</button>
-    <button type="button" data-nav="dukaan"><span class="ic">🏪</span>Dukaan</button>
-    <button type="button" data-nav="zaati"><span class="ic">👛</span>Zaati</button>
-    <button type="button" data-nav="report"><span class="ic">📊</span>Report</button>
-    <button type="button" data-nav="more"><span class="ic">👤</span>Account</button>
+    <button type="button" data-nav="home" class="on"><span class="ic">🏠</span><span data-i18n="navHome">Home</span></button>
+    <button type="button" data-nav="dukaan"><span class="ic">🏪</span><span data-i18n="navShop">Shop</span></button>
+    <button type="button" data-nav="zaati"><span class="ic">👛</span><span data-i18n="navPersonal">Personal</span></button>
+    <button type="button" data-nav="report"><span class="ic">📊</span><span data-i18n="navReport">Report</span></button>
+    <button type="button" data-nav="more"><span class="ic">👤</span><span data-i18n="navAccount">Account</span></button>
   </div>
 </nav>
 
-<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Azeem Arslan se WhatsApp par baat karein"
-   href="https://wa.me/923708793459?text=Assalam-o-Alaikum%20Azeem%20bhai%2C%20mujhe%20aap%20ki%20services%20ke%20baary%20mein%20maloomat%20chahiye.">
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat with Azeem Arslan on WhatsApp" data-i18n-aria="waAria"
+   href="https://wa.me/923708793459?text=Assalam-o-Alaikum%20Azeem%20bhai%2C%20I%20want%20information%20about%20your%20services.">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.9 5.1 2.5 7.2L4.6 29l7.1-1.9c1.3.7 2.8 1.1 4.3 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.3-1.4-2.9-1.4-4.5 0-4.7 3.8-8.5 8.4-8.5s8.4 3.8 8.4 8.5-3.8 8.3-8.4 8.3zm4.6-6.3c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-2.9-1.4-4.7-4.2-5-4.4-.2-.3.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
 </a>
 
@@ -468,15 +475,236 @@ td:last-child,th:last-child{text-align:right}
 var $=function(id){return document.getElementById(id)};
 var ADMIN_EMAIL="ahubofstore@gmail.com";
 var OWNER_WA="923708793459";
-var DEFAULT_AD={
-  title:"Graphic Designing, Website, Digital Marketing — Azeem Arslan",
-  text:"Poster, logo, social media design, professional website, digital marketing aur YouTube automation. Apnay karobar ko online barhayein — aaj hi WhatsApp par baat karein.",
-  buttonText:"WhatsApp Par Order Karein", enabled:true
+var DEFAULT_ADS={
+  en:{title:"Graphic Designing, Website, Digital Marketing — Azeem Arslan",
+    text:"Posters, logos, social media design, professional websites, digital marketing and YouTube automation. Grow your business online — chat on WhatsApp today.",
+    buttonText:"Order on WhatsApp", enabled:true},
+  ur:{title:"گرافک ڈیزائننگ، ویب سائٹ، ڈیجیٹل مارکیٹنگ — عظیم ارسلان",
+    text:"پوسٹر، لوگو، سوشل میڈیا ڈیزائن، پروفیشنل ویب سائٹ، ڈیجیٹل مارکیٹنگ اور یوٹیوب آٹومیشن۔ اپنے کاروبار کو آن لائن بڑھائیں — آج ہی واٹس ایپ پر بات کریں۔",
+    buttonText:"واٹس ایپ پر آرڈر کریں", enabled:true}
 };
+function defaultAd(){return DEFAULT_ADS[state.lang]||DEFAULT_ADS.en}
 var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankhwah","Karobar","Deegar"];
 
-var state={user:null,profileName:"",customers:[],entries:[],expenses:[],ads:null,
+var state={user:null,profileName:"",customers:[],entries:[],expenses:[],ads:null,lang:"en",
   currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date())};
+
+var LANG={
+en:{loading:"Loading…",headerSub:"Shop & personal accounts, in one place",
+authTitle:"Your ledger, safe online",
+authDesc:"Everyone gets their own account. Shop credit, payments received and personal expenses — everything stays safe in your account.",
+login:"Login",signUp:"Sign Up",yourName:"Your name",namePh:"e.g. Muhammad Ali",email:"Email",
+password:"Password",passwordPh:"At least 6 characters",forgotPassword:"Forgot Password?",createAccount:"Create Account",
+greeting:"Welcome",shopTotalReceivable:"Shop — Total Credit to Receive",receivedThisMonth:"Received This Month",
+creditGivenThisMonth:"Credit Given This Month",personalIncomeMonth:"Personal Income (month)",
+personalExpenseMonth:"Personal Expenses (month)",shopLedger:"🏪 Shop Ledger",personalExpensesBtn:"👛 Personal Expenses",
+calcHomeBtn:"🧮 Calculator — calculate and put the amount in your ledger",recentEntries:"Recent Entries",
+totalReceivable:"Total Credit to Receive",addCustomer:"＋ Add New Customer",
+searchPh:"🔍 Search customer name or number",searchAria:"Search customers",backToCustomers:"← Back to customer list",
+creditGivenBtn:"↑ Credit Given",paymentReceivedBtn:"↓ Payment Received",whatsappReminder:"WhatsApp Reminder",
+callBtn:"📞 Call",editCustomer:"✏️ Edit Customer",deleteCustomer:"🗑 Delete Customer",
+customerEntries:"This Customer's Entries",selectMonth:"Select month",income:"Income",expense:"Expenses",
+savings:"Savings (Income − Expenses)",addExpenseIncome:"＋ Add Expense / Income",expenseByCategory:"Expenses by Category",
+monthEntriesTitle:"This Month's Entries",reportBackup:"Report & Backup",customers:"Customers",
+totalReceivedAll:"Total Received (all time)",totalCreditAll:"Total Credit Given (all time)",
+personalIncomeThisMonth:"Personal Income (this month)",personalExpenseThisMonth:"Personal Expenses (this month)",
+topDebtors:"Customers With the Most Pending Credit",backupExport:"Backup & Export",
+backupDesc:"Save all your data in a file. The backup file can be restored back into this app later.",
+backupJson:"⬇ Backup (JSON)",csvExport:"⬇ CSV Export",restoreBackup:"⬆ Restore Backup",reportFile:"⬇ Report File",
+reportNote:"Download the report file and open it in your browser — from there you can print it or “Save as PDF”.",
+myAccount:"My Account",changeName:"Change name",saveName:"Save Name",adminPanel:"👑 Admin Panel",
+adminDesc:"Only you can see this panel. Change the advertisement banner shown in the app from here.",
+adTitleLabel:"Advertisement title",adTextLabel:"Advertisement details",adButtonLabel:"Button text",
+showAdToAll:"Show advertisement to all users",saveAd:"Save Advertisement",appStats:"App Stats",
+statsLoading:"Loading stats…",reloadStats:"Reload Stats",aboutTitle:"About SDK Khata Book",
+aboutText:"Shop credit ledger and personal expenses/income — every user's data stays safe in their own account only. WhatsApp reminders, reports and backup are all in this app.",
+createdBy:"Created by",servicesList:"Graphic Designing, Website Development, Digital Marketing, YouTube Automation.",
+logout:"Logout",navHome:"Home",navShop:"Shop",navPersonal:"Personal",navReport:"Report",navAccount:"Account",
+waAria:"Chat with Azeem Arslan on WhatsApp",advertisement:"Advertisement",
+customersLine:"{total} customers · {owing} with pending credit",noEntriesYet:"No entries yet",
+recentEmptyText:"Add a customer in the shop ledger and write the first credit entry.",
+customerCol:"Customer",pendingCredit:"Pending credit",noPendingCredit:"No customer has pending credit. 🎉",
+paymentReceived:"Payment received",creditGiven:"Credit given",toReceive:"To receive",toPay:"To pay",
+settled:"Settled",noNumber:"No number given",noCustomerFound:"No customer found",noCustomersYet:"No customers yet",
+searchAgain:"Change your search and try again.",
+addFirstCustomerText:"Use “Add New Customer” to add your first customer, then write their credit.",
+receiveFromCustomer:"To receive from this customer",payToCustomer:"To pay this customer",
+accountSettled:"Account is settled",editEntry:"Edit entry",deleteEntry:"Delete entry",
+customerNoEntriesText:"Use “Credit Given” or “Payment Received” to write the first entry.",
+deleteEntryTitle:"Delete this entry?",deleteEntryText:"This entry will be deleted forever and the balance will change.",
+entryDeleted:"Entry deleted",deleteFailed:"Could not delete — check your internet",
+noEntriesThisMonth:"No entries this month",zaatiEmptyText:"Use “Add Expense / Income” to write the first entry.",
+deleteZaatiText:"This personal entry will be deleted forever.",noKeep:"No, keep it",yesSure:"Yes, delete",
+saving:"Saving…",editCustomerTitle:"Edit Customer",addCustomerTitle:"Add New Customer",
+customerNameReq:"Customer name *",mobileWhatsApp:"Mobile / WhatsApp number",addressNote:"Address / note",
+addressPh:"e.g. Street No. 6",cancel:"Cancel",save:"Save",addCustomerShort:"Add Customer",
+enterCustomerName:"Enter the customer name",customerSaved:"Customer saved",customerAdded:"Customer added",
+saveFailed:"Could not save — check your internet",deleteCustomerTitle:"Delete this customer?",
+deleteCustomerText:"“{name}” and all of their entries will be deleted forever. This cannot be undone.",
+customerDeleted:"Customer deleted",editEntryTitle:"Edit Entry",newEntry:"New Entry",amountRs:"Amount (Rs.) *",
+calculator:"🧮 Calculator",date:"Date",note:"Note",notePhEntry:"e.g. Sugar, flour",
+enterValidAmount:"Enter a valid amount",paymentRecorded:"Payment recorded",creditRecorded:"Credit recorded",
+addWhatsAppNumberFirst:"First add this customer's correct WhatsApp number (via Edit Customer)",
+reminderDue:"Assalam-o-Alaikum {name} bhai, your account has {amount} credit pending. Please pay it soon. Thank you — {shop} (SDK Khata Book)",
+reminderAdvance:"Assalam-o-Alaikum {name} bhai, your account has {amount} in your favour. — {shop} (SDK Khata Book)",
+reminderSettled:"Assalam-o-Alaikum {name} bhai, your account is settled — no credit pending. Thank you — {shop} (SDK Khata Book)",
+addExpenseIncomeTitle:"Add Expense / Income",expenseBtn:"↑ Expense",incomeBtn:"↓ Income",category:"Category",
+notePhZaati:"e.g. Electricity bill",incomeRecorded:"Income recorded",expenseRecorded:"Expense recorded",
+backupDownloaded:"Backup file downloaded",csvType:"Type",csvNameCategory:"Name / Category",csvDate:"Date",
+csvAmount:"Amount (Rs.)",csvNote:"Note",csvShopPayment:"Shop - Payment Received",csvShopCredit:"Shop - Credit Given",
+csvPersonalIncome:"Personal - Income",csvPersonalExpense:"Personal - Expense",deletedCustomer:"(deleted customer)",
+csvDownloaded:"CSV file downloaded",invalidBackup:"This is not a valid backup file",
+notBackupFile:"This does not look like an SDK Khata Book backup file",restoreTitle:"Restore backup?",
+restoreText:"The file has {customers} customers, {entries} shop entries and {expenses} personal entries. They will be added / updated in your account.",
+restoreDone:"Backup restored 🎉",restoreFailed:"Restore could not finish — check your internet and try again",
+fileReadFailed:"The file could not be read",reportTotalReceivable:"Total credit to receive: ",
+customersAndBalance:"Customers and balance",nameCol:"Name",numberCol:"Number",balanceCol:"Balance",
+shopEntries:"Shop entries",typeCol:"Type",amountCol:"Amount",personalEntries:"Personal expenses / income",
+noCustomers:"No customers",toReceiveSuffix:" to receive",toPaySuffix:" to pay",settledText:"Settled",
+reportDownloaded:"Report file downloaded — open it in your browser to print / save as PDF",
+enterName:"Enter your name",nameSaved:"Name saved",defaultUser:"SDK Khata Book User",
+headerSubNamed:"{name}'s ledger",
+statsEmpty:"There are no app stats on the server yet. When stats are recorded they will appear here. (Even the admin cannot see users' personal ledgers — every user's data is their own.)",
+statsFailed:"Stats could not load. Check your internet and try again.",adminOnly:"Only the admin can do this",
+adSaved:"Advertisement saved — all users will see the new advertisement",
+adSaveFailed:"Could not save — only the admin account can save this",
+errInvalidEmail:"The email address is not valid.",
+errUserNotFound:"No account found for this email. Please Sign Up first.",
+errWrongPassword:"Wrong password. Please check again.",errInvalidCredential:"Email or password is wrong.",
+errEmailInUse:"An account with this email already exists. Please Login.",
+errWeakPassword:"Password is too weak — use at least 6 characters.",
+errTooMany:"Too many attempts. Please try again after a while.",
+errNetwork:"No internet connection. Check your connection and try again.",
+errGeneric:"Something went wrong. Check your internet and try again.",
+creatingAccount:"Creating account…",loggingIn:"Logging in…",
+enterEmailFirst:"First enter your email, then tap “Forgot Password?”.",
+resetEmailSent:"A password reset email has been sent to {email}. Check Gmail (including the Spam folder).",
+logoutTitle:"Logout?",logoutText:"Your data will stay safe in your account. Login again to get everything back.",
+loggedOut:"Logged out",customersLoadFailed:"Customers could not load — check your internet",
+entriesLoadFailed:"Entries could not load — check your internet",
+personalLoadFailed:"Personal ledger could not load — check your internet",
+fatalError:"The server could not load from the internet. Check your internet and open the page again — SDK Khata Book needs internet to work.",
+calcCloseAria:"Close calculator",calcHintExpr:"Enter a calculation",
+calcPercentHint:"For percentage: to find 10% of 200, tap <strong>200 × 10 %</strong>.",
+useAmount:"✓ Put This Amount in the Ledger",copyResult:"Copy Result",
+calcIncomplete:"Calculation incomplete — enter a valid number first",
+enterValidCalc:"Enter a valid calculation first",amountPositive:"Amount must be more than zero",
+amountFilled:"Amount filled: {amount}",resultCopied:"Result copied: {result}",resultLabel:"Result: {result}",
+waOwnerMsg:"Assalam-o-Alaikum Azeem bhai, I want information about your services (design / website / marketing)."},
+ur:{loading:"لوڈ ہو رہا ہے…",headerSub:"دکان اور ذاتی حساب، ایک جگہ",
+authTitle:"آپ کا کھاتہ، آن لائن محفوظ",
+authDesc:"ہر کسی کا اپنا اکاؤنٹ۔ دکان کا ادھار، وصولی اور ذاتی خرچہ — سب کچھ آپ کے اکاؤنٹ میں محفوظ رہے گا۔",
+login:"لاگ ان",signUp:"سائن اپ",yourName:"آپ کا نام",namePh:"مثلاً: محمد علی",email:"ای میل",
+password:"پاس ورڈ",passwordPh:"کم از کم 6 حروف",forgotPassword:"پاس ورڈ بھول گئے؟",createAccount:"اکاؤنٹ بنائیں",
+greeting:"السلام علیکم",shopTotalReceivable:"دکان — کل ادھار لینا ہے",receivedThisMonth:"اس مہینے وصولی",
+creditGivenThisMonth:"اس مہینے ادھار دیا",personalIncomeMonth:"ذاتی آمدنی (مہینہ)",
+personalExpenseMonth:"ذاتی خرچہ (مہینہ)",shopLedger:"🏪 دکان کھاتہ",personalExpensesBtn:"👛 ذاتی خرچہ",
+calcHomeBtn:"🧮 کیلکولیٹر — حساب کر کے رقم کھاتے میں ڈالیں",recentEntries:"حالیہ اندراجات",
+totalReceivable:"کل ادھار لینا ہے",addCustomer:"＋ نیا گاہک شامل کریں",
+searchPh:"🔍 گاہک کا نام یا نمبر تلاش کریں",searchAria:"گاہک تلاش کریں",backToCustomers:"← گاہکوں کی فہرست پر واپس",
+creditGivenBtn:"↑ ادھار دیا",paymentReceivedBtn:"↓ وصولی ملی",whatsappReminder:"واٹس ایپ یاد دہانی",
+callBtn:"📞 کال",editCustomer:"✏️ گاہک میں ترمیم",deleteCustomer:"🗑 گاہک حذف کریں",
+customerEntries:"اس گاہک کے اندراجات",selectMonth:"مہینہ منتخب کریں",income:"آمدنی",expense:"خرچہ",
+savings:"بچت (آمدنی − خرچہ)",addExpenseIncome:"＋ خرچہ / آمدنی شامل کریں",expenseByCategory:"خرچہ کس چیز پر ہوا",
+monthEntriesTitle:"اس مہینے کے اندراجات",reportBackup:"رپورٹ اور بیک اپ",customers:"گاہک",
+totalReceivedAll:"کل وصولی (اب تک)",totalCreditAll:"کل ادھار دیا (اب تک)",
+personalIncomeThisMonth:"ذاتی آمدنی (اس مہینے)",personalExpenseThisMonth:"ذاتی خرچہ (اس مہینے)",
+topDebtors:"سب سے زیادہ ادھار والے گاہک",backupExport:"بیک اپ اور ایکسپورٹ",
+backupDesc:"اپنا سارا ڈیٹا فائل میں محفوظ کریں۔ بیک اپ فائل بعد میں اسی ایپ میں واپس بحال بھی ہو سکتی ہے۔",
+backupJson:"⬇ بیک اپ (JSON)",csvExport:"⬇ CSV ایکسپورٹ",restoreBackup:"⬆ بیک اپ بحال کریں",reportFile:"⬇ رپورٹ فائل",
+reportNote:"رپورٹ فائل ڈاؤن لوڈ کر کے براؤزر میں کھولیں — وہاں سے پرنٹ یا “Save as PDF” ہو جائے گی۔",
+myAccount:"میرا اکاؤنٹ",changeName:"نام تبدیل کریں",saveName:"نام محفوظ کریں",adminPanel:"👑 ایڈمن پینل",
+adminDesc:"یہ پینل صرف آپ کو نظر آتا ہے۔ یہاں سے ایپ میں چلنے والا اشتہار (ایڈ بینر) تبدیل کریں۔",
+adTitleLabel:"اشتہار کا عنوان",adTextLabel:"اشتہار کی تفصیل",adButtonLabel:"بٹن کا متن",
+showAdToAll:"اشتہار تمام صارفین کو دکھائیں",saveAd:"اشتہار محفوظ کریں",appStats:"ایپ کے اعداد و شمار",
+statsLoading:"اعداد و شمار لوڈ ہو رہے ہیں…",reloadStats:"اعداد و شمار دوبارہ لوڈ کریں",aboutTitle:"SDK Khata Book کے بارے میں",
+aboutText:"دکان کا ادھار کھاتہ اور ذاتی خرچہ/آمدنی — ہر صارف کا ڈیٹا صرف اسی کے اکاؤنٹ میں محفوظ ہے۔ واٹس ایپ یاد دہانی، رپورٹ اور بیک اپ سب اسی ایپ میں ہے۔",
+createdBy:"بنایا گیا",servicesList:"گرافک ڈیزائننگ، ویب سائٹ ڈیویلپمنٹ، ڈیجیٹل مارکیٹنگ، یوٹیوب آٹومیشن۔",
+logout:"لاگ آؤٹ",navHome:"ہوم",navShop:"دکان",navPersonal:"ذاتی",navReport:"رپورٹ",navAccount:"اکاؤنٹ",
+waAria:"عظیم ارسلان سے واٹس ایپ پر بات کریں",advertisement:"اشتہار",
+customersLine:"{total} گاہک · {owing} پر ادھار باقی ہے",noEntriesYet:"ابھی کوئی اندراج نہیں",
+recentEmptyText:"دکان کھاتے میں گاہک شامل کر کے پہلا ادھار اندراج لکھیں۔",
+customerCol:"گاہک",pendingCredit:"ادھار باقی",noPendingCredit:"کسی گاہک پر ادھار باقی نہیں ہے۔ 🎉",
+paymentReceived:"وصولی ملی",creditGiven:"ادھار دیا",toReceive:"لینا ہے",toPay:"دینا ہے",
+settled:"حساب برابر",noNumber:"نمبر نہیں دیا",noCustomerFound:"کوئی گاہک نہیں ملا",noCustomersYet:"ابھی کوئی گاہک نہیں",
+searchAgain:"تلاش بدل کر دوبارہ دیکھیں۔",
+addFirstCustomerText:"“نیا گاہک شامل کریں” سے پہلا گاہک شامل کریں، پھر اس کا ادھار لکھیں۔",
+receiveFromCustomer:"اس گاہک سے لینا ہے",payToCustomer:"اس گاہک کو دینا ہے",
+accountSettled:"حساب برابر ہے",editEntry:"اندراج میں ترمیم",deleteEntry:"اندراج حذف کریں",
+customerNoEntriesText:"“ادھار دیا” یا “وصولی ملی” سے پہلا اندراج لکھیں۔",
+deleteEntryTitle:"اندراج حذف کریں؟",deleteEntryText:"یہ اندراج ہمیشہ کے لیے حذف ہو جائے گا اور بیلنس بدل جائے گا۔",
+entryDeleted:"اندراج حذف ہو گیا",deleteFailed:"حذف نہیں ہو سکا، انٹرنیٹ چیک کریں",
+noEntriesThisMonth:"اس مہینے کوئی اندراج نہیں",zaatiEmptyText:"“خرچہ / آمدنی شامل کریں” سے پہلا اندراج لکھیں۔",
+deleteZaatiText:"یہ ذاتی اندراج ہمیشہ کے لیے حذف ہو جائے گا۔",noKeep:"نہیں، رہنے دیں",yesSure:"ہاں، پکا",
+saving:"محفوظ ہو رہا ہے…",editCustomerTitle:"گاہک میں ترمیم کریں",addCustomerTitle:"نیا گاہک شامل کریں",
+customerNameReq:"گاہک کا نام *",mobileWhatsApp:"موبائل / واٹس ایپ نمبر",addressNote:"پتہ / نوٹ",
+addressPh:"مثلاً: گلی نمبر 6",cancel:"منسوخ کریں",save:"محفوظ کریں",addCustomerShort:"گاہک شامل کریں",
+enterCustomerName:"گاہک کا نام لکھیں",customerSaved:"گاہک محفوظ ہو گیا",customerAdded:"گاہک شامل ہو گیا",
+saveFailed:"محفوظ نہیں ہو سکا، انٹرنیٹ چیک کریں",deleteCustomerTitle:"گاہک حذف کریں؟",
+deleteCustomerText:"“{name}” اور اس کے تمام اندراجات ہمیشہ کے لیے حذف ہو جائیں گے۔ یہ واپس نہیں آئے گا۔",
+customerDeleted:"گاہک حذف ہو گیا",editEntryTitle:"اندراج میں ترمیم کریں",newEntry:"نیا اندراج",amountRs:"رقم (روپے) *",
+calculator:"🧮 کیلکولیٹر",date:"تاریخ",note:"نوٹ",notePhEntry:"مثلاً: چینی، آٹا",
+enterValidAmount:"صحیح رقم لکھیں",paymentRecorded:"وصولی لکھ دی گئی",creditRecorded:"ادھار لکھ دیا گیا",
+addWhatsAppNumberFirst:"اس گاہک کا صحیح واٹس ایپ نمبر پہلے شامل کریں (گاہک میں ترمیم سے)",
+reminderDue:"السلام علیکم {name} بھائی، آپ کے کھاتے میں {amount} ادھار باقی ہے۔ مہربانی کر کے جلد ادا کر دیں۔ شکریہ — {shop} (SDK Khata Book)",
+reminderAdvance:"السلام علیکم {name} بھائی، آپ کے کھاتے میں {amount} آپ کے حق میں باقی ہے۔ — {shop} (SDK Khata Book)",
+reminderSettled:"السلام علیکم {name} بھائی، آپ کا کھاتہ حساب برابر ہے، کوئی ادھار باقی نہیں۔ شکریہ — {shop} (SDK Khata Book)",
+addExpenseIncomeTitle:"خرچہ / آمدنی شامل کریں",expenseBtn:"↑ خرچہ",incomeBtn:"↓ آمدنی",category:"زمرہ",
+notePhZaati:"مثلاً: بجلی کا بل",incomeRecorded:"آمدنی لکھ دی گئی",expenseRecorded:"خرچہ لکھ دیا گیا",
+backupDownloaded:"بیک اپ فائل ڈاؤن لوڈ ہو گئی",csvType:"قسم",csvNameCategory:"نام / زمرہ",csvDate:"تاریخ",
+csvAmount:"رقم (روپے)",csvNote:"نوٹ",csvShopPayment:"دکان - وصولی",csvShopCredit:"دکان - ادھار دیا",
+csvPersonalIncome:"ذاتی - آمدنی",csvPersonalExpense:"ذاتی - خرچہ",deletedCustomer:"(حذف شدہ گاہک)",
+csvDownloaded:"CSV فائل ڈاؤن لوڈ ہو گئی",invalidBackup:"یہ صحیح بیک اپ فائل نہیں ہے",
+notBackupFile:"یہ SDK Khata Book کی بیک اپ فائل نہیں لگتی",restoreTitle:"بیک اپ بحال کریں؟",
+restoreText:"فائل میں {customers} گاہک، {entries} دکان کے اندراجات اور {expenses} ذاتی اندراجات ہیں۔ یہ آپ کے اکاؤنٹ میں شامل / اپڈیٹ ہو جائیں گے۔",
+restoreDone:"بیک اپ بحال ہو گیا 🎉",restoreFailed:"بحالی مکمل نہیں ہو سکی، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں",
+fileReadFailed:"فائل پڑھی نہیں جا سکی",reportTotalReceivable:"کل ادھار لینا ہے: ",
+customersAndBalance:"گاہک اور بیلنس",nameCol:"نام",numberCol:"نمبر",balanceCol:"بیلنس",
+shopEntries:"دکان کے اندراجات",typeCol:"قسم",amountCol:"رقم",personalEntries:"ذاتی خرچہ / آمدنی",
+noCustomers:"کوئی گاہک نہیں",toReceiveSuffix:" لینا ہے",toPaySuffix:" دینا ہے",settledText:"حساب برابر",
+reportDownloaded:"رپورٹ فائل ڈاؤن لوڈ ہو گئی — براؤزر میں کھول کر پرنٹ / PDF کریں",
+enterName:"نام لکھیں",nameSaved:"نام محفوظ ہو گیا",defaultUser:"SDK Khata Book صارف",
+headerSubNamed:"{name} کا کھاتہ",
+statsEmpty:"ابھی سرور پر ایپ کے اعداد و شمار موجود نہیں ہیں۔ جب اعداد و شمار ریکارڈ ہوں گے تو یہاں نظر آئیں گے۔ (صارفین کا ذاتی کھاتہ ایڈمن کو بھی نظر نہیں آتا — ہر صارف کا ڈیٹا صرف اسی کا ہے۔)",
+statsFailed:"اعداد و شمار لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",adminOnly:"یہ صرف ایڈمن کر سکتا ہے",
+adSaved:"اشتہار محفوظ ہو گیا — تمام صارفین کو نیا اشتہار نظر آئے گا",
+adSaveFailed:"محفوظ نہیں ہو سکا — صرف ایڈمن اکاؤنٹ سے محفوظ ہوتا ہے",
+errInvalidEmail:"ای میل صحیح نہیں لکھی گئی۔",
+errUserNotFound:"اس ای میل کا اکاؤنٹ نہیں ملا۔ پہلے سائن اپ کریں۔",
+errWrongPassword:"پاس ورڈ غلط ہے۔ دوبارہ چیک کریں۔",errInvalidCredential:"ای میل یا پاس ورڈ غلط ہے۔",
+errEmailInUse:"اس ای میل کا اکاؤنٹ پہلے سے بنا ہے۔ لاگ ان کریں۔",
+errWeakPassword:"پاس ورڈ کمزور ہے — کم از کم 6 حروف رکھیں۔",
+errTooMany:"بہت زیادہ کوششیں ہو گئی ہیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+errNetwork:"انٹرنیٹ نہیں مل رہا۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
+errGeneric:"کچھ غلط ہو گیا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+creatingAccount:"اکاؤنٹ بن رہا ہے…",loggingIn:"لاگ ان ہو رہا ہے…",
+enterEmailFirst:"پہلے اپنی ای میل لکھیں، پھر “پاس ورڈ بھول گئے؟” دبائیں۔",
+resetEmailSent:"پاس ورڈ بدلنے کی ای میل {email} پر بھیج دی گئی ہے۔ جی میل چیک کریں (اسپام فولڈر بھی)۔",
+logoutTitle:"لاگ آؤٹ کریں؟",logoutText:"آپ کا ڈیٹا اکاؤنٹ میں محفوظ رہے گا۔ دوبارہ لاگ ان کر کے سب واپس مل جائے گا۔",
+loggedOut:"لاگ آؤٹ ہو گیا",customersLoadFailed:"گاہک لوڈ نہیں ہو سکے، انٹرنیٹ چیک کریں",
+entriesLoadFailed:"اندراجات لوڈ نہیں ہو سکے، انٹرنیٹ چیک کریں",
+personalLoadFailed:"ذاتی کھاتہ لوڈ نہیں ہو سکا، انٹرنیٹ چیک کریں",
+fatalError:"انٹرنیٹ سے سرور لوڈ نہیں ہو سکا۔ اپنا انٹرنیٹ چیک کر کے صفحہ دوبارہ کھولیں — SDK Khata Book کو چلنے کے لیے انٹرنیٹ چاہیے۔",
+calcCloseAria:"کیلکولیٹر بند کریں",calcHintExpr:"حساب لکھیں",
+calcPercentHint:"فیصد کے لیے: 200 کا 10% نکالنا ہو تو <strong>200 × 10 %</strong> دبائیں۔",
+useAmount:"✓ یہ رقم کھاتے میں ڈالیں",copyResult:"نتیجہ کاپی کریں",
+calcIncomplete:"حساب مکمل نہیں — پہلے صحیح نمبر لکھیں",
+enterValidCalc:"پہلے صحیح حساب لکھیں",amountPositive:"رقم صفر سے زیادہ ہونی چاہیے",
+amountFilled:"رقم بھر دی گئی: {amount}",resultCopied:"نتیجہ کاپی ہو گیا: {result}",resultLabel:"نتیجہ: {result}",
+waOwnerMsg:"السلام علیکم عظیم بھائی، مجھے آپ کی سروسز (ڈیزائن / ویب سائٹ / مارکیٹنگ) کے بارے میں معلومات چاہیے۔"}};
+function t(k){var d=LANG[state.lang]||LANG.en;return d[k]||LANG.en[k]||k}
+var CAT_LABELS={
+  en:{Khana:"Food",Safar:"Travel",Bill:"Bill",Shopping:"Shopping",Sehat:"Health",Taleem:"Education",Ghar:"Home",Tankhwah:"Salary",Karobar:"Business",Deegar:"Other"},
+  ur:{Khana:"کھانا",Safar:"سفر",Bill:"بل",Shopping:"شاپنگ",Sehat:"صحت",Taleem:"تعلیم",Ghar:"گھر",Tankhwah:"تنخواہ",Karobar:"کاروبار",Deegar:"دیگر"}};
+function catLabel(k){var d=CAT_LABELS[state.lang]||CAT_LABELS.en;return d[k]||k}
+$("langBtn").addEventListener("click",function(){
+  state.lang=state.lang==="ur"?"en":"ur";
+  applyLanguage();
+  if(state.user){
+    userRef().set({lang:state.lang},{merge:true}).catch(function(){});
+  }
+});
+
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -501,7 +729,7 @@ function waNumber(phone){var d=String(phone||"").replace(/\D/g,"");
 if(typeof firebase==="undefined"||!firebase.initializeApp){
   $("loadingBox").classList.add("hidden");
   var fe=$("fatalError");fe.classList.remove("hidden");
-  fe.textContent="Internet se server load nahi ho saka. Apna internet check karke page dobara kholein — SDK Khata Book ko chalnay ke liye internet chahiye.";
+  fe.textContent=t("fatalError");
   return;
 }
 firebase.initializeApp({
@@ -519,13 +747,13 @@ function isAdmin(){return state.user && String(state.user.email||"").toLowerCase
 
 /* ---------- Ads ---------- */
 function adHTML(){
-  var ad=state.ads||DEFAULT_AD;
+  var ad=state.ads||defaultAd();
   if(ad.enabled===false)return "";
-  return '<div class="ad"><div class="tag">Mashoori</div><h3>'+esc(ad.title||DEFAULT_AD.title)+
-    '</h3><p>'+esc(ad.text||DEFAULT_AD.text)+'</p>'+
+  return '<div class="ad"><div class="tag">'+esc(t("advertisement"))+'</div><h3>'+esc(ad.title||defaultAd().title)+
+    '</h3><p>'+esc(ad.text||defaultAd().text)+'</p>'+
     '<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/'+OWNER_WA+
-    '?text='+encodeURIComponent("Assalam-o-Alaikum Azeem bhai, mujhe aap ki services (design / website / marketing) ke baary mein maloomat chahiye.")+
-    '">'+esc(ad.buttonText||DEFAULT_AD.buttonText)+'</a></div>';
+    '?text='+encodeURIComponent(t("waOwnerMsg"))+
+    '">'+esc(ad.buttonText||defaultAd().buttonText)+'</a></div>';
 }
 function renderAds(){
   var h=adHTML();
@@ -548,7 +776,7 @@ function sum(list){return list.reduce(function(a,e){return a+(Number(e.amount)||
 function entryRowHTML(e,showCustomer){
   var isVas=e.type==="vasooli";
   var cust=showCustomer?customerById(e.customerId):null;
-  var title=(isVas?"Vasooli mili":"Udhaar diya")+(cust?" — "+cust.name:"");
+  var title=(isVas?t("paymentReceived"):t("creditGiven"))+(cust?" — "+cust.name:"");
   return '<div class="entry"><div class="dot '+(isVas?"down":"up")+'">'+(isVas?"↓":"↑")+'</div>'+
     '<div class="grow"><div style="font-weight:700">'+esc(title)+'</div>'+
     '<div class="muted">'+fmtDate(e.date)+(e.note?" · "+esc(e.note):"")+'</div></div>'+
@@ -559,7 +787,7 @@ function renderHome(){
   state.customers.forEach(function(c){var b=balanceOf(c.id);if(b>0){total+=b;owing++}});
   $("statTotalUdhaar").textContent=money(total);
   $("dukaanTotal").textContent=money(total);
-  var line=state.customers.length+" grahak · "+owing+" par udhaar baqi hai";
+  var line=t("customersLine").replace("{total}",state.customers.length).replace("{owing}",owing);
   $("statCustomersLine").textContent=line; $("dukaanCount").textContent=line;
   var mk=monthKey(new Date());
   var mEntries=monthEntries(state.entries,mk);
@@ -571,7 +799,7 @@ function renderHome(){
   var recent=state.entries.slice().sort(function(a,b){
     return String(b.date||"").localeCompare(String(a.date||""))}).slice(0,6);
   $("recentList").innerHTML=recent.length?recent.map(function(e){return entryRowHTML(e,true)}).join("")
-    :'<div class="card empty"><div class="big">📒</div><h3>Abhi koi entry nahi</h3><p>Dukaan khata mein grahak add karke pehli udhaar entry likhein.</p></div>';
+    :'<div class="card empty"><div class="big">📒</div><h3>'+esc(t("noEntriesYet"))+'</h3><p>'+esc(t("recentEmptyText"))+'</p></div>';
   /* report */
   $("repUdhaar").textContent=money(total);
   $("repCustomers").textContent=String(state.customers.length);
@@ -582,10 +810,10 @@ function renderHome(){
   var debtors=state.customers.map(function(c){return{c:c,b:balanceOf(c.id)}})
     .filter(function(x){return x.b>0}).sort(function(a,b){return b.b-a.b}).slice(0,10);
   $("repTopDebtors").innerHTML=debtors.length
-    ?'<table><tr><th>Grahak</th><th>Udhaar baqi</th></tr>'+debtors.map(function(x){
+    ?'<table><tr><th>'+esc(t("customerCol"))+'</th><th>'+esc(t("pendingCredit"))+'</th></tr>'+debtors.map(function(x){
       return "<tr><td>"+esc(x.c.name)+(x.c.phone?'<div class="muted">'+esc(x.c.phone)+"</div>":"")+
         "</td><td><strong>"+money(x.b)+"</strong></td></tr>"}).join("")+"</table>"
-    :'<p class="muted">Kisi grahak par udhaar baqi nahi hai. 🎉</p>';
+    :'<p class="muted">'+esc(t("noPendingCredit"))+'</p>';
   $("printMeta").textContent=(state.profileName||"")+" · "+fmtDate(todayStr());
 }
 
@@ -598,17 +826,17 @@ function renderCustomers(){
     .sort(function(a,b){return b.b-a.b||String(a.c.name).localeCompare(String(b.c.name))});
   if(!list.length){
     $("customerList").innerHTML='<div class="card empty"><div class="big">🏪</div><h3>'+
-      (state.customers.length?"Koi grahak nahi mila":"Abhi koi grahak nahi")+'</h3><p>'+
-      (state.customers.length?"Search badal kar dobara dekhein.":"“Naya Grahak Add Karein” se pehla grahak add karein, phir us ka udhaar likhein.")+
+      esc(state.customers.length?t("noCustomerFound"):t("noCustomersYet"))+'</h3><p>'+
+      esc(state.customers.length?t("searchAgain"):t("addFirstCustomerText"))+
       '</p></div>';return;
   }
   $("customerList").innerHTML=list.map(function(x){
-    var chip=x.b>0?'<span class="chip red">Lena hai</span>'
-      :x.b<0?'<span class="chip green">Dena hai</span>':'<span class="chip green">Hisaab barabar</span>';
+    var chip=x.b>0?'<span class="chip red">'+esc(t("toReceive"))+'</span>'
+      :x.b<0?'<span class="chip green">'+esc(t("toPay"))+'</span>':'<span class="chip green">'+esc(t("settled"))+'</span>';
     return '<button type="button" class="list-item" data-customer="'+esc(x.c.id)+'">'+
       '<span class="avatar">'+esc(initial(x.c.name))+'</span>'+
       '<span class="grow"><span class="name">'+esc(x.c.name)+'</span>'+
-      '<span class="meta" style="display:block">'+esc(x.c.phone||x.c.note||"Number nahi diya")+'</span></span>'+
+      '<span class="meta" style="display:block">'+esc(x.c.phone||x.c.note||t("noNumber"))+'</span></span>'+
       '<span class="amt"><span class="n" style="color:'+(x.b>0?"var(--red)":"var(--brand)")+'">'+
       money(Math.abs(x.b))+'</span><span class="t" style="display:block">'+chip+'</span></span></button>';
   }).join("");
@@ -623,10 +851,10 @@ function renderCustomerDetail(){
   var b=balanceOf(c.id);
   $("custAvatar").textContent=initial(c.name);
   $("custName").textContent=c.name||"";
-  $("custMeta").textContent=[c.phone,c.note].filter(Boolean).join(" · ")||"Number nahi diya";
+  $("custMeta").textContent=[c.phone,c.note].filter(Boolean).join(" · ")||t("noNumber");
   $("custBalance").textContent=money(Math.abs(b));
   $("custBalance").style.color=b>0?"var(--red)":"var(--brand)";
-  $("custBalanceLabel").textContent=b>0?"Is grahak se lena hai":b<0?"Is grahak ko dena hai":"Hisaab barabar hai";
+  $("custBalanceLabel").textContent=b>0?t("receiveFromCustomer"):b<0?t("payToCustomer"):t("accountSettled");
   var call=$("callBtn");
   if(c.phone){call.classList.remove("hidden");call.href="tel:"+String(c.phone).replace(/[^\d+]/g,"")}
   else call.classList.add("hidden");
@@ -635,15 +863,15 @@ function renderCustomerDetail(){
   $("custEntries").innerHTML=list.length?list.map(function(e){
     var isVas=e.type==="vasooli";
     return '<div class="entry"><div class="dot '+(isVas?"down":"up")+'">'+(isVas?"↓":"↑")+'</div>'+
-      '<div class="grow"><div style="font-weight:700">'+(isVas?"Vasooli mili":"Udhaar diya")+'</div>'+
+      '<div class="grow"><div style="font-weight:700">'+esc(isVas?t("paymentReceived"):t("creditGiven"))+'</div>'+
       '<div class="muted">'+fmtDate(e.date)+(e.note?" · "+esc(e.note):"")+'</div></div>'+
       '<div><div class="amt" style="color:'+(isVas?"var(--brand)":"var(--red)")+'">'+money(e.amount)+'</div>'+
       '<div class="row" style="justify-content:flex-end;margin-top:5px">'+
-      '<button type="button" class="mini-btn" data-edit-entry="'+esc(e.id)+'" aria-label="Entry edit">✏️</button>'+
-      '<button type="button" class="mini-btn" data-del-entry="'+esc(e.id)+'" aria-label="Entry delete">🗑</button>'+
+      '<button type="button" class="mini-btn" data-edit-entry="'+esc(e.id)+'" aria-label="'+esc(t("editEntry"))+'">✏️</button>'+
+      '<button type="button" class="mini-btn" data-del-entry="'+esc(e.id)+'" aria-label="'+esc(t("deleteEntry"))+'">🗑</button>'+
       '</div></div></div>';
   }).join("")
-  :'<div class="card empty"><div class="big">🧾</div><h3>Abhi koi entry nahi</h3><p>“Udhaar Diya” ya “Vasooli Mili” se pehli entry likhein.</p></div>';
+  :'<div class="card empty"><div class="big">🧾</div><h3>'+esc(t("noEntriesYet"))+'</h3><p>'+esc(t("customerNoEntriesText"))+'</p></div>';
   Array.prototype.forEach.call($("custEntries").querySelectorAll("[data-edit-entry]"),function(btn){
     btn.addEventListener("click",function(){
       var e=state.entries.filter(function(x){return x.id===btn.getAttribute("data-edit-entry")})[0];
@@ -651,10 +879,10 @@ function renderCustomerDetail(){
   });
   Array.prototype.forEach.call($("custEntries").querySelectorAll("[data-del-entry]"),function(btn){
     btn.addEventListener("click",function(){
-      confirmModal("Entry delete karein?","Ye entry hamesha ke liye delete ho jayegi aur balance badal jayega.",function(){
+      confirmModal(t("deleteEntryTitle"),t("deleteEntryText"),function(){
         userRef().collection("entries").doc(btn.getAttribute("data-del-entry")).delete()
-          .then(function(){toast("Entry delete ho gayi")})
-          .catch(function(){toast("Delete nahi ho saka, internet check karein")});
+          .then(function(){toast(t("entryDeleted"))})
+          .catch(function(){toast(t("deleteFailed"))});
       });});
   });
 }
@@ -676,23 +904,23 @@ function renderZaati(){
   $("categoryCard").classList.toggle("hidden",!cats.length);
   $("categoryBars").innerHTML=cats.map(function(k){
     var pct=exp?Math.round(byCat[k]/exp*100):0;
-    return '<div class="bar-row"><div class="row"><span style="font-weight:650">'+esc(k)+
+    return '<div class="bar-row"><div class="row"><span style="font-weight:650">'+esc(catLabel(k))+
       '</span><span>'+money(byCat[k])+' · '+pct+'%</span></div>'+
       '<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
   }).join("");
   $("zaatiList").innerHTML=list.length?list.map(function(e){
     var isInc=e.type==="aamdani";
     return '<div class="entry"><div class="dot '+(isInc?"down":"up")+'">'+(isInc?"↓":"↑")+'</div>'+
-      '<div class="grow"><div style="font-weight:700">'+esc(e.category||"Deegar")+
-      ' <span class="chip '+(isInc?"green":"red")+'">'+(isInc?"Aamdani":"Kharcha")+'</span></div>'+
+      '<div class="grow"><div style="font-weight:700">'+esc(catLabel(e.category||"Deegar"))+
+      ' <span class="chip '+(isInc?"green":"red")+'">'+esc(isInc?t("income"):t("expense"))+'</span></div>'+
       '<div class="muted">'+fmtDate(e.date)+(e.note?" · "+esc(e.note):"")+'</div></div>'+
       '<div><div class="amt" style="color:'+(isInc?"var(--brand)":"var(--red)")+'">'+money(e.amount)+'</div>'+
       '<div class="row" style="justify-content:flex-end;margin-top:5px">'+
-      '<button type="button" class="mini-btn" data-edit-zaati="'+esc(e.id)+'" aria-label="Entry edit">✏️</button>'+
-      '<button type="button" class="mini-btn" data-del-zaati="'+esc(e.id)+'" aria-label="Entry delete">🗑</button>'+
+      '<button type="button" class="mini-btn" data-edit-zaati="'+esc(e.id)+'" aria-label="'+esc(t("editEntry"))+'">✏️</button>'+
+      '<button type="button" class="mini-btn" data-del-zaati="'+esc(e.id)+'" aria-label="'+esc(t("deleteEntry"))+'">🗑</button>'+
       '</div></div></div>';
   }).join("")
-  :'<div class="card empty"><div class="big">👛</div><h3>Is mahinay koi entry nahi</h3><p>“Kharcha / Aamdani Add Karein” se pehli entry likhein.</p></div>';
+  :'<div class="card empty"><div class="big">👛</div><h3>'+esc(t("noEntriesThisMonth"))+'</h3><p>'+esc(t("zaatiEmptyText"))+'</p></div>';
   Array.prototype.forEach.call($("zaatiList").querySelectorAll("[data-edit-zaati]"),function(btn){
     btn.addEventListener("click",function(){
       var e=state.expenses.filter(function(x){return x.id===btn.getAttribute("data-edit-zaati")})[0];
@@ -700,10 +928,10 @@ function renderZaati(){
   });
   Array.prototype.forEach.call($("zaatiList").querySelectorAll("[data-del-zaati]"),function(btn){
     btn.addEventListener("click",function(){
-      confirmModal("Entry delete karein?","Ye zaati entry hamesha ke liye delete ho jayegi.",function(){
+      confirmModal(t("deleteEntryTitle"),t("deleteZaatiText"),function(){
         userRef().collection("expenses").doc(btn.getAttribute("data-del-zaati")).delete()
-          .then(function(){toast("Entry delete ho gayi")})
-          .catch(function(){toast("Delete nahi ho saka, internet check karein")});
+          .then(function(){toast(t("entryDeleted"))})
+          .catch(function(){toast(t("deleteFailed"))});
       });});
   });
 }
@@ -738,35 +966,35 @@ function openModal(html){
 function closeModal(){$("modalRoot").innerHTML=""}
 function confirmModal(title,text,onYes){
   openModal("<h3>"+esc(title)+'</h3><p class="muted" style="line-height:1.6;margin-bottom:18px">'+esc(text)+
-    '</p><div class="fab-row"><button class="btn ghost" type="button" id="cfNo">Nahi, rehne dein</button>'+
-    '<button class="btn red" type="button" id="cfYes">Haan, pakka</button></div>');
+    '</p><div class="fab-row"><button class="btn ghost" type="button" id="cfNo">'+esc(t("noKeep"))+'</button>'+
+    '<button class="btn red" type="button" id="cfYes">'+esc(t("yesSure"))+'</button></div>');
   $("cfNo").addEventListener("click",closeModal);
   $("cfYes").addEventListener("click",function(){closeModal();onYes()});
 }
 function busy(btn,on,label){if(!btn)return;btn.disabled=on;
-  if(on){btn.dataset.old=btn.textContent;btn.textContent=label||"Save ho raha hai…"}
+  if(on){btn.dataset.old=btn.textContent;btn.textContent=label||t("saving")}
   else if(btn.dataset.old)btn.textContent=btn.dataset.old}
 
 /* ---------- Customer form ---------- */
 function customerModal(existing){
   var c=existing||{name:"",phone:"",note:""};
-  openModal("<h3>"+(existing?"Grahak Edit Karein":"Naya Grahak Add Karein")+'</h3><form id="custForm">'+
-    '<label class="field"><span>Grahak ka naam *</span><input type="text" id="cfName" required maxlength="80" value="'+esc(c.name)+'"></label>'+
-    '<label class="field"><span>Mobile / WhatsApp number</span><input type="tel" id="cfPhone" maxlength="20" placeholder="03XX XXXXXXX" value="'+esc(c.phone||"")+'"></label>'+
-    '<label class="field"><span>Pata / note</span><input type="text" id="cfNote" maxlength="120" placeholder="Masalan: Galli No 6" value="'+esc(c.note||"")+'"></label>'+
-    '<div class="fab-row"><button class="btn ghost" type="button" id="cfCancel">Cancel</button>'+
-    '<button class="btn" type="submit" id="cfSave">'+(existing?"Save Karein":"Grahak Add Karein")+'</button></div></form>');
+  openModal("<h3>"+esc(existing?t("editCustomerTitle"):t("addCustomerTitle"))+'</h3><form id="custForm">'+
+    '<label class="field"><span>'+esc(t("customerNameReq"))+'</span><input type="text" id="cfName" required maxlength="80" value="'+esc(c.name)+'"></label>'+
+    '<label class="field"><span>'+esc(t("mobileWhatsApp"))+'</span><input type="tel" id="cfPhone" maxlength="20" placeholder="03XX XXXXXXX" value="'+esc(c.phone||"")+'"></label>'+
+    '<label class="field"><span>'+esc(t("addressNote"))+'</span><input type="text" id="cfNote" maxlength="120" placeholder="'+esc(t("addressPh"))+'" value="'+esc(c.note||"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="cfCancel">'+esc(t("cancel"))+'</button>'+
+    '<button class="btn" type="submit" id="cfSave">'+esc(existing?t("save"):t("addCustomerShort"))+'</button></div></form>');
   $("cfCancel").addEventListener("click",closeModal);
   $("custForm").addEventListener("submit",function(ev){
     ev.preventDefault();
     var data={name:$("cfName").value.trim(),phone:$("cfPhone").value.trim(),note:$("cfNote").value.trim()};
-    if(!data.name){toast("Grahak ka naam likhein");return}
+    if(!data.name){toast(t("enterCustomerName"));return}
     busy($("cfSave"),true);
     var ref=userRef().collection("customers");
     var p=existing?ref.doc(existing.id).update(data)
       :ref.add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
-    p.then(function(){closeModal();toast(existing?"Grahak save ho gaya":"Grahak add ho gaya")})
-     .catch(function(){busy($("cfSave"),false);toast("Save nahi ho saka, internet check karein")});
+    p.then(function(){closeModal();toast(existing?t("customerSaved"):t("customerAdded"))})
+     .catch(function(){busy($("cfSave"),false);toast(t("saveFailed"))});
   });
 }
 $("addCustomerBtn").addEventListener("click",function(){customerModal(null)});
@@ -774,14 +1002,14 @@ $("editCustomerBtn").addEventListener("click",function(){
   var c=customerById(state.currentCustomerId);if(c)customerModal(c)});
 $("deleteCustomerBtn").addEventListener("click",function(){
   var c=customerById(state.currentCustomerId);if(!c)return;
-  confirmModal("Grahak delete karein?",
-    "“"+c.name+"” aur is ki saari entries hamesha ke liye delete ho jayengi. Ye wapas nahi aayega.",function(){
+  confirmModal(t("deleteCustomerTitle"),
+    t("deleteCustomerText").replace("{name}",c.name),function(){
     var batch=db.batch();
     state.entries.filter(function(e){return e.customerId===c.id}).forEach(function(e){
       batch.delete(userRef().collection("entries").doc(e.id))});
     batch.delete(userRef().collection("customers").doc(c.id));
-    batch.commit().then(function(){state.currentCustomerId=null;showView("dukaan");toast("Grahak delete ho gaya")})
-      .catch(function(){toast("Delete nahi ho saka, internet check karein")});
+    batch.commit().then(function(){state.currentCustomerId=null;showView("dukaan");toast(t("customerDeleted"))})
+      .catch(function(){toast(t("deleteFailed"))});
   });
 });
 
@@ -789,14 +1017,14 @@ $("deleteCustomerBtn").addEventListener("click",function(){
 function entryModal(type,existing){
   var c=customerById(state.currentCustomerId);if(!c)return;
   var cur=existing?existing.type:type;
-  openModal("<h3>"+(existing?"Entry Edit Karein":"Nayi Entry")+" — "+esc(c.name)+'</h3><form id="entryForm">'+
-    '<div class="seg"><button type="button" id="segUdhaar">↑ Udhaar Diya</button>'+
-    '<button type="button" id="segVasooli">↓ Vasooli Mili</button></div>'+
-    '<label class="field"><span>Raqam (Rs.) *</span><span class="amount-row"><input type="number" id="efAmount" required min="1" step="any" inputmode="decimal" value="'+(existing?esc(existing.amount):"")+'"><button class="btn ghost" type="button" id="efCalc">🧮 Calculator</button></span></label>'+
-    '<label class="field"><span>Tareekh</span><input type="date" id="efDate" value="'+esc(existing?existing.date:todayStr())+'"></label>'+
-    '<label class="field"><span>Note</span><input type="text" id="efNote" maxlength="140" placeholder="Masalan: Cheeni, atta" value="'+esc(existing?existing.note||"":"")+'"></label>'+
-    '<div class="fab-row"><button class="btn ghost" type="button" id="efCancel">Cancel</button>'+
-    '<button class="btn" type="submit" id="efSave">Save Karein</button></div></form>');
+  openModal("<h3>"+esc(existing?t("editEntryTitle"):t("newEntry"))+" — "+esc(c.name)+'</h3><form id="entryForm">'+
+    '<div class="seg"><button type="button" id="segUdhaar">'+esc(t("creditGivenBtn"))+'</button>'+
+    '<button type="button" id="segVasooli">'+esc(t("paymentReceivedBtn"))+'</button></div>'+
+    '<label class="field"><span>'+esc(t("amountRs"))+'</span><span class="amount-row"><input type="number" id="efAmount" required min="1" step="any" inputmode="decimal" value="'+(existing?esc(existing.amount):"")+'"><button class="btn ghost" type="button" id="efCalc">'+esc(t("calculator"))+'</button></span></label>'+
+    '<label class="field"><span>'+esc(t("date"))+'</span><input type="date" id="efDate" value="'+esc(existing?existing.date:todayStr())+'"></label>'+
+    '<label class="field"><span>'+esc(t("note"))+'</span><input type="text" id="efNote" maxlength="140" placeholder="'+esc(t("notePhEntry"))+'" value="'+esc(existing?existing.note||"":"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="efCancel">'+esc(t("cancel"))+'</button>'+
+    '<button class="btn" type="submit" id="efSave">'+esc(t("save"))+'</button></div></form>');
   function paint(){
     $("segUdhaar").className=cur==="udhaar"?"on-red":"";
     $("segVasooli").className=cur==="vasooli"?"on-green":"";
@@ -809,15 +1037,15 @@ function entryModal(type,existing){
   $("entryForm").addEventListener("submit",function(ev){
     ev.preventDefault();
     var amount=Number($("efAmount").value);
-    if(!(amount>0)){toast("Sahi raqam likhein");return}
+    if(!(amount>0)){toast(t("enterValidAmount"));return}
     var data={customerId:c.id,type:cur,amount:amount,
       date:$("efDate").value||todayStr(),note:$("efNote").value.trim()};
     busy($("efSave"),true);
     var ref=userRef().collection("entries");
     var p=existing?ref.doc(existing.id).update(data)
       :ref.add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
-    p.then(function(){closeModal();toast(cur==="vasooli"?"Vasooli likh di gayi":"Udhaar likh diya gaya")})
-     .catch(function(){busy($("efSave"),false);toast("Save nahi ho saka, internet check karein")});
+    p.then(function(){closeModal();toast(cur==="vasooli"?t("paymentRecorded"):t("creditRecorded"))})
+     .catch(function(){busy($("efSave"),false);toast(t("saveFailed"))});
   });
 }
 $("addUdhaarBtn").addEventListener("click",function(){entryModal("udhaar",null)});
@@ -827,14 +1055,11 @@ $("addVasooliBtn").addEventListener("click",function(){entryModal("vasooli",null
 $("reminderBtn").addEventListener("click",function(){
   var c=customerById(state.currentCustomerId);if(!c)return;
   var num=waNumber(c.phone);
-  if(num.length<10){toast("Is grahak ka sahi WhatsApp number pehle add karein (Grahak Edit se)");return}
+  if(num.length<10){toast(t("addWhatsAppNumberFirst"));return}
   var b=balanceOf(c.id);
   var shop=state.profileName||"SDK Khata Book";
-  var msg=b>0
-    ?"Assalam-o-Alaikum "+c.name+" bhai, aap ke khata mein "+money(b)+" udhaar baqi hai. Meharbani karke jald ada kar dein. Shukriya — "+shop+" (SDK Khata Book)"
-    :b<0
-    ?"Assalam-o-Alaikum "+c.name+" bhai, aap ke khata mein "+money(-b)+" aap ke haq mein baqi hai. — "+shop+" (SDK Khata Book)"
-    :"Assalam-o-Alaikum "+c.name+" bhai, aap ka khata hisaab barabar hai, koi udhaar baqi nahi. Shukriya — "+shop+" (SDK Khata Book)";
+  var tpl=b>0?t("reminderDue"):b<0?t("reminderAdvance"):t("reminderSettled");
+  var msg=tpl.replace("{name}",c.name).replace("{amount}",money(Math.abs(b))).replace("{shop}",shop);
   window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank");
 });
 
@@ -842,16 +1067,16 @@ $("reminderBtn").addEventListener("click",function(){
 function zaatiModal(existing){
   var cur=existing?existing.type:"kharcha";
   var catOpts=CATEGORIES.map(function(k){
-    return '<option value="'+esc(k)+'"'+(existing&&existing.category===k?" selected":"")+">"+esc(k)+"</option>"}).join("");
-  openModal("<h3>"+(existing?"Entry Edit Karein":"Kharcha / Aamdani Add Karein")+'</h3><form id="zaatiForm">'+
-    '<div class="seg"><button type="button" id="segKharcha">↑ Kharcha</button>'+
-    '<button type="button" id="segAamdani">↓ Aamdani</button></div>'+
-    '<label class="field"><span>Category</span><select id="zfCategory">'+catOpts+'</select></label>'+
-    '<label class="field"><span>Raqam (Rs.) *</span><span class="amount-row"><input type="number" id="zfAmount" required min="1" step="any" inputmode="decimal" value="'+(existing?esc(existing.amount):"")+'"><button class="btn ghost" type="button" id="zfCalc">🧮 Calculator</button></span></label>'+
-    '<label class="field"><span>Tareekh</span><input type="date" id="zfDate" value="'+esc(existing?existing.date:todayStr())+'"></label>'+
-    '<label class="field"><span>Note</span><input type="text" id="zfNote" maxlength="140" placeholder="Masalan: Bijli ka bill" value="'+esc(existing?existing.note||"":"")+'"></label>'+
-    '<div class="fab-row"><button class="btn ghost" type="button" id="zfCancel">Cancel</button>'+
-    '<button class="btn" type="submit" id="zfSave">Save Karein</button></div></form>');
+    return '<option value="'+esc(k)+'"'+(existing&&existing.category===k?" selected":"")+">"+esc(catLabel(k))+"</option>"}).join("");
+  openModal("<h3>"+esc(existing?t("editEntryTitle"):t("addExpenseIncomeTitle"))+'</h3><form id="zaatiForm">'+
+    '<div class="seg"><button type="button" id="segKharcha">'+esc(t("expenseBtn"))+'</button>'+
+    '<button type="button" id="segAamdani">'+esc(t("incomeBtn"))+'</button></div>'+
+    '<label class="field"><span>'+esc(t("category"))+'</span><select id="zfCategory">'+catOpts+'</select></label>'+
+    '<label class="field"><span>'+esc(t("amountRs"))+'</span><span class="amount-row"><input type="number" id="zfAmount" required min="1" step="any" inputmode="decimal" value="'+(existing?esc(existing.amount):"")+'"><button class="btn ghost" type="button" id="zfCalc">'+esc(t("calculator"))+'</button></span></label>'+
+    '<label class="field"><span>'+esc(t("date"))+'</span><input type="date" id="zfDate" value="'+esc(existing?existing.date:todayStr())+'"></label>'+
+    '<label class="field"><span>'+esc(t("note"))+'</span><input type="text" id="zfNote" maxlength="140" placeholder="'+esc(t("notePhZaati"))+'" value="'+esc(existing?existing.note||"":"")+'"></label>'+
+    '<div class="fab-row"><button class="btn ghost" type="button" id="zfCancel">'+esc(t("cancel"))+'</button>'+
+    '<button class="btn" type="submit" id="zfSave">'+esc(t("save"))+'</button></div></form>');
   function paint(){
     $("segKharcha").className=cur==="kharcha"?"on-red":"";
     $("segAamdani").className=cur==="aamdani"?"on-green":"";
@@ -864,7 +1089,7 @@ function zaatiModal(existing){
   $("zaatiForm").addEventListener("submit",function(ev){
     ev.preventDefault();
     var amount=Number($("zfAmount").value);
-    if(!(amount>0)){toast("Sahi raqam likhein");return}
+    if(!(amount>0)){toast(t("enterValidAmount"));return}
     var data={type:cur,category:$("zfCategory").value,amount:amount,
       date:$("zfDate").value||todayStr(),note:$("zfNote").value.trim()};
     busy($("zfSave"),true);
@@ -873,8 +1098,8 @@ function zaatiModal(existing){
       :ref.add(Object.assign({createdAt:firebase.firestore.FieldValue.serverTimestamp()},data));
     p.then(function(){closeModal();
         state.zaatiMonth=String(data.date).slice(0,7);renderZaati();
-        toast(cur==="aamdani"?"Aamdani likh di gayi":"Kharcha likh diya gaya")})
-     .catch(function(){busy($("zfSave"),false);toast("Save nahi ho saka, internet check karein")});
+        toast(cur==="aamdani"?t("incomeRecorded"):t("expenseRecorded"))})
+     .catch(function(){busy($("zfSave"),false);toast(t("saveFailed"))});
   });
 }
 $("addZaatiBtn").addEventListener("click",function(){zaatiModal(null)});
@@ -894,22 +1119,22 @@ $("backupBtn").addEventListener("click",function(){
     customers:stripCreated(state.customers),entries:stripCreated(state.entries),
     expenses:stripCreated(state.expenses)};
   download("sdk-khata-book-backup-"+todayStr()+".json",JSON.stringify(data,null,2),"application/json");
-  toast("Backup file download ho gayi");
+  toast(t("backupDownloaded"));
 });
 function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 $("csvBtn").addEventListener("click",function(){
-  var rows=[["Qisam","Naam / Category","Tareekh","Raqam (Rs.)","Note"]];
+  var rows=[[t("csvType"),t("csvNameCategory"),t("csvDate"),t("csvAmount"),t("csvNote")]];
   state.entries.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))})
     .forEach(function(e){var c=customerById(e.customerId);
-      rows.push([e.type==="vasooli"?"Dukaan - Vasooli":"Dukaan - Udhaar Diya",
-        c?c.name:"(delete shuda grahak)",e.date||"",e.amount||0,e.note||""])});
+      rows.push([e.type==="vasooli"?t("csvShopPayment"):t("csvShopCredit"),
+        c?c.name:t("deletedCustomer"),e.date||"",e.amount||0,e.note||""])});
   state.expenses.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))})
     .forEach(function(e){
-      rows.push([e.type==="aamdani"?"Zaati - Aamdani":"Zaati - Kharcha",
-        e.category||"Deegar",e.date||"",e.amount||0,e.note||""])});
+      rows.push([e.type==="aamdani"?t("csvPersonalIncome"):t("csvPersonalExpense"),
+        catLabel(e.category||"Deegar"),e.date||"",e.amount||0,e.note||""])});
   download("sdk-khata-book-"+todayStr()+".csv",
     "﻿"+rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n"),"text/csv");
-  toast("CSV file download ho gayi");
+  toast(t("csvDownloaded"));
 });
 $("restoreBtn").addEventListener("click",function(){$("restoreFile").click()});
 $("restoreFile").addEventListener("change",function(){
@@ -918,12 +1143,12 @@ $("restoreFile").addEventListener("change",function(){
   var reader=new FileReader();
   reader.onload=function(){
     var data;
-    try{data=JSON.parse(String(reader.result))}catch(e){toast("Ye sahi backup file nahi hai");return}
+    try{data=JSON.parse(String(reader.result))}catch(e){toast(t("invalidBackup"));return}
     if(!data||!Array.isArray(data.customers)||!Array.isArray(data.entries)||!Array.isArray(data.expenses)){
-      toast("Ye SDK Khata Book ki backup file nahi lagti");return}
-    confirmModal("Backup restore karein?",
-      "File mein "+data.customers.length+" grahak, "+data.entries.length+
-      " dukaan entries aur "+data.expenses.length+" zaati entries hain. Ye aap ke account mein add / update ho jayengi.",function(){
+      toast(t("notBackupFile"));return}
+    confirmModal(t("restoreTitle"),
+      t("restoreText").replace("{customers}",data.customers.length)
+        .replace("{entries}",data.entries.length).replace("{expenses}",data.expenses.length),function(){
       var jobs=[];
       function writeAll(colName,list){
         for(var i=0;i<list.length;i+=400){
@@ -941,11 +1166,11 @@ $("restoreFile").addEventListener("change",function(){
       writeAll("customers",data.customers);
       writeAll("entries",data.entries);
       writeAll("expenses",data.expenses);
-      Promise.all(jobs).then(function(){toast("Backup restore ho gaya 🎉")})
-        .catch(function(){toast("Restore mukammal nahi ho saka, internet check karke dobara try karein")});
+      Promise.all(jobs).then(function(){toast(t("restoreDone"))})
+        .catch(function(){toast(t("restoreFailed"))});
     });
   };
-  reader.onerror=function(){toast("File parhi nahi ja saki")};
+  reader.onerror=function(){toast(t("fileReadFailed"))};
   reader.readAsText(file);
 });
 $("printBtn").addEventListener("click",function(){
@@ -954,66 +1179,66 @@ $("printBtn").addEventListener("click",function(){
     .sort(function(a,b){return b.b-a.b}).map(function(x){
       if(x.b>0)total+=x.b;
       return "<tr><td>"+esc(x.c.name)+"</td><td>"+esc(x.c.phone||"")+"</td><td>"+
-        (x.b>0?money(x.b)+" lena hai":x.b<0?money(-x.b)+" dena hai":"Hisaab barabar")+"</td></tr>";
+        (x.b>0?money(x.b)+t("toReceiveSuffix"):x.b<0?money(-x.b)+t("toPaySuffix"):t("settledText"))+"</td></tr>";
     }).join("");
   var entryRows=state.entries.slice()
     .sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))})
     .map(function(e){var c=customerById(e.customerId);
       return "<tr><td>"+fmtDate(e.date)+"</td><td>"+esc(c?c.name:"")+"</td><td>"+
-        (e.type==="vasooli"?"Vasooli mili":"Udhaar diya")+"</td><td>"+money(e.amount)+
+        esc(e.type==="vasooli"?t("paymentReceived"):t("creditGiven"))+"</td><td>"+money(e.amount)+
         "</td><td>"+esc(e.note||"")+"</td></tr>"}).join("");
   var zaatiRows=state.expenses.slice()
     .sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))})
     .map(function(e){
-      return "<tr><td>"+fmtDate(e.date)+"</td><td>"+esc(e.category||"Deegar")+"</td><td>"+
-        (e.type==="aamdani"?"Aamdani":"Kharcha")+"</td><td>"+money(e.amount)+
+      return "<tr><td>"+fmtDate(e.date)+"</td><td>"+esc(catLabel(e.category||"Deegar"))+"</td><td>"+
+        esc(e.type==="aamdani"?t("income"):t("expense"))+"</td><td>"+money(e.amount)+
         "</td><td>"+esc(e.note||"")+"</td></tr>"}).join("");
-  var html="<!doctype html><html lang='ur'><head><meta charset='utf-8'>"+
+  var html="<!doctype html><html lang='"+state.lang+"' dir='"+(state.lang==="ur"?"rtl":"ltr")+"'><head><meta charset='utf-8'>"+
     "<meta name='viewport' content='width=device-width,initial-scale=1'>"+
     "<title>SDK Khata Book Report</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#12211a}"+
     "h1{color:#084f2b}table{width:100%;border-collapse:collapse;margin:10px 0 26px;font-size:14px}"+
     "td,th{border:1px solid #ccc;padding:7px;text-align:left}.big{font-size:20px;font-weight:800}</style></head><body>"+
     "<h1>SDK Khata Book — Report</h1><p>"+esc(state.profileName||"")+" · "+fmtDate(todayStr())+"</p>"+
-    "<p class='big'>Kul udhaar lena hai: "+money(total)+"</p>"+
-    "<h2>Grahak aur balance</h2><table><tr><th>Naam</th><th>Number</th><th>Balance</th></tr>"+
-    (custRows||"<tr><td colspan='3'>Koi grahak nahi</td></tr>")+"</table>"+
-    "<h2>Dukaan entries</h2><table><tr><th>Tareekh</th><th>Grahak</th><th>Qisam</th><th>Raqam</th><th>Note</th></tr>"+
-    (entryRows||"<tr><td colspan='5'>Koi entry nahi</td></tr>")+"</table>"+
-    "<h2>Zaati kharcha / aamdani</h2><table><tr><th>Tareekh</th><th>Category</th><th>Qisam</th><th>Raqam</th><th>Note</th></tr>"+
-    (zaatiRows||"<tr><td colspan='5'>Koi entry nahi</td></tr>")+"</table>"+
+    "<p class='big'>"+esc(t("reportTotalReceivable"))+money(total)+"</p>"+
+    "<h2>"+esc(t("customersAndBalance"))+"</h2><table><tr><th>"+esc(t("nameCol"))+"</th><th>"+esc(t("numberCol"))+"</th><th>"+esc(t("balanceCol"))+"</th></tr>"+
+    (custRows||"<tr><td colspan='3'>"+esc(t("noCustomers"))+"</td></tr>")+"</table>"+
+    "<h2>"+esc(t("shopEntries"))+"</h2><table><tr><th>"+esc(t("csvDate"))+"</th><th>"+esc(t("customerCol"))+"</th><th>"+esc(t("typeCol"))+"</th><th>"+esc(t("amountCol"))+"</th><th>"+esc(t("csvNote"))+"</th></tr>"+
+    (entryRows||"<tr><td colspan='5'>"+esc(t("noEntriesYet"))+"</td></tr>")+"</table>"+
+    "<h2>"+esc(t("personalEntries"))+"</h2><table><tr><th>"+esc(t("csvDate"))+"</th><th>"+esc(t("category"))+"</th><th>"+esc(t("typeCol"))+"</th><th>"+esc(t("amountCol"))+"</th><th>"+esc(t("csvNote"))+"</th></tr>"+
+    (zaatiRows||"<tr><td colspan='5'>"+esc(t("noEntriesYet"))+"</td></tr>")+"</table>"+
     "<p>SDK Khata Book — by Azeem Arslan · WhatsApp 0370 8793459</p></body></html>";
   download("sdk-khata-book-report-"+todayStr()+".html",html,"text/html");
-  toast("Report file download ho gayi — browser mein khol kar print / PDF karein");
+  toast(t("reportDownloaded"));
 });
 
 /* ---------- Profile / Admin ---------- */
 $("profileForm").addEventListener("submit",function(ev){
   ev.preventDefault();
   var name=$("profileNameInput").value.trim();
-  if(!name){toast("Naam likhein");return}
+  if(!name){toast(t("enterName"));return}
   busy($("profileSaveBtn"),true);
   Promise.all([
     state.user.updateProfile({displayName:name}),
     userRef().set({name:name,email:state.user.email},{merge:true})
   ]).then(function(){state.profileName=name;paintProfile();busy($("profileSaveBtn"),false);
-      toast("Naam save ho gaya")})
-    .catch(function(){busy($("profileSaveBtn"),false);toast("Save nahi ho saka, internet check karein")});
+      toast(t("nameSaved"))})
+    .catch(function(){busy($("profileSaveBtn"),false);toast(t("saveFailed"))});
 });
 function paintProfile(){
   var name=state.profileName||(state.user&&state.user.displayName)||"";
-  $("greeting").textContent="Assalam-o-Alaikum"+(name?", "+name:"")+" 👋";
-  $("profileName").textContent=name||"SDK Khata Book User";
+  $("greeting").textContent=t("greeting")+(name?", "+name:"")+" 👋";
+  $("profileName").textContent=name||t("defaultUser");
   $("profileEmail").textContent=state.user?state.user.email:"";
   $("profileAvatar").textContent=initial(name||(state.user?state.user.email:"?"));
   $("profileNameInput").value=name;
-  $("headerSub").textContent=name?name+" ka khata":"Dukaan aur zaati hisaab, aik jagah";
+  $("headerSub").textContent=name?t("headerSubNamed").replace("{name}",name):t("headerSub");
 }
 function paintAdmin(){
   var admin=isAdmin();
   $("adminPanel").classList.toggle("hidden",!admin);
   $("adminChip").classList.toggle("hidden",!admin);
   if(!admin)return;
-  var ad=state.ads||DEFAULT_AD;
+  var ad=state.ads||defaultAd();
   $("adsTitle").value=ad.title||"";
   $("adsText").value=ad.text||"";
   $("adsButton").value=ad.buttonText||"";
@@ -1022,10 +1247,10 @@ function paintAdmin(){
 }
 function loadAdminStats(){
   if(!isAdmin())return;
-  $("adminStatsBox").innerHTML='<p class="muted">Stats load ho rahay hain…</p>';
+  $("adminStatsBox").innerHTML='<p class="muted">'+esc(t("statsLoading"))+'</p>';
   db.collection("adminStats").get().then(function(snap){
     if(snap.empty){
-      $("adminStatsBox").innerHTML='<p class="muted" style="line-height:1.6">Abhi server par app stats maujood nahi hain. Jab stats record honge to yahan nazar aayenge. (Users ka zaati khata admin ko bhi nazar nahi aata — har user ka data sirf usi ka hai.)</p>';
+      $("adminStatsBox").innerHTML='<p class="muted" style="line-height:1.6">'+esc(t("statsEmpty"))+'</p>';
       return;
     }
     var html="<table>";
@@ -1040,23 +1265,23 @@ function loadAdminStats(){
     });
     $("adminStatsBox").innerHTML=html+"</table>";
   }).catch(function(){
-    $("adminStatsBox").innerHTML='<p class="muted">Stats load nahi ho sakay. Internet check karke dobara try karein.</p>';
+    $("adminStatsBox").innerHTML='<p class="muted">'+esc(t("statsFailed"))+'</p>';
   });
 }
 $("statsRefreshBtn").addEventListener("click",loadAdminStats);
 $("adsForm").addEventListener("submit",function(ev){
   ev.preventDefault();
-  if(!isAdmin()){toast("Ye sirf admin kar sakta hai");return}
-  var data={title:$("adsTitle").value.trim()||DEFAULT_AD.title,
-    text:$("adsText").value.trim()||DEFAULT_AD.text,
-    buttonText:$("adsButton").value.trim()||DEFAULT_AD.buttonText,
+  if(!isAdmin()){toast(t("adminOnly"));return}
+  var data={title:$("adsTitle").value.trim()||defaultAd().title,
+    text:$("adsText").value.trim()||defaultAd().text,
+    buttonText:$("adsButton").value.trim()||defaultAd().buttonText,
     enabled:$("adsEnabled").checked,
     updatedBy:state.user.email,
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   busy($("adsSaveBtn"),true);
   db.collection("appConfig").doc("ads").set(data,{merge:true})
-    .then(function(){busy($("adsSaveBtn"),false);toast("Mashoori save ho gayi — sab users ko nayi mashoori nazar aayegi")})
-    .catch(function(){busy($("adsSaveBtn"),false);toast("Save nahi ho saka — sirf admin account se save hota hai")});
+    .then(function(){busy($("adsSaveBtn"),false);toast(t("adSaved"))})
+    .catch(function(){busy($("adsSaveBtn"),false);toast(t("adSaveFailed"))});
 });
 
 /* ---------- Auth UI ---------- */
@@ -1065,7 +1290,7 @@ function setAuthMode(mode){
   $("tabLogin").classList.toggle("on",mode==="login");
   $("tabSignup").classList.toggle("on",mode==="signup");
   $("nameField").classList.toggle("hidden",mode!=="signup");
-  $("authSubmit").textContent=mode==="signup"?"Account Banayein":"Login Karein";
+  $("authSubmit").textContent=mode==="signup"?t("createAccount"):t("login");
   $("authPassword").setAttribute("autocomplete",mode==="signup"?"new-password":"current-password");
   $("forgotBtn").classList.toggle("hidden",mode!=="login");
   $("authError").classList.add("hidden");
@@ -1075,16 +1300,12 @@ $("tabSignup").addEventListener("click",function(){setAuthMode("signup")});
 function authErrorMsg(err){
   var code=(err&&err.code)||"";
   var map={
-    "auth/invalid-email":"Email sahi nahi likhi gayi.",
-    "auth/user-not-found":"Is email ka account nahi mila. Pehle “Naya Account” banayein.",
-    "auth/wrong-password":"Password ghalat hai. Dobara check karein.",
-    "auth/invalid-credential":"Email ya password ghalat hai.",
-    "auth/email-already-in-use":"Is email ka account pehle se bana hai. Login karein.",
-    "auth/weak-password":"Password kamzor hai — kam az kam 6 haroof rakhein.",
-    "auth/too-many-requests":"Bohat zyada koshishein ho gayi hain. Thodi dair baad dobara try karein.",
-    "auth/network-request-failed":"Internet nahi mil raha. Connection check karke dobara try karein."
+    "auth/invalid-email":"errInvalidEmail","auth/user-not-found":"errUserNotFound",
+    "auth/wrong-password":"errWrongPassword","auth/invalid-credential":"errInvalidCredential",
+    "auth/email-already-in-use":"errEmailInUse","auth/weak-password":"errWeakPassword",
+    "auth/too-many-requests":"errTooMany","auth/network-request-failed":"errNetwork"
   };
-  return map[code]||"Kuch ghalat ho gaya. Internet check karke dobara try karein.";
+  return t(map[code]||"errGeneric");
 }
 function showAuthError(msg){var e=$("authError");e.textContent=msg;e.classList.remove("hidden")}
 $("authForm").addEventListener("submit",function(ev){
@@ -1092,29 +1313,29 @@ $("authForm").addEventListener("submit",function(ev){
   $("authError").classList.add("hidden");$("authInfo").classList.add("hidden");
   var email=$("authEmail").value.trim(),pass=$("authPassword").value;
   var name=$("authName").value.trim();
-  if(state.authMode==="signup"&&!name){showAuthError("Apna naam likhein.");return}
-  busy($("authSubmit"),true,state.authMode==="signup"?"Account ban raha hai…":"Login ho raha hai…");
+  if(state.authMode==="signup"&&!name){showAuthError(t("enterName"));return}
+  busy($("authSubmit"),true,state.authMode==="signup"?t("creatingAccount"):t("loggingIn"));
   var p=state.authMode==="signup"
     ?auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
         return cred.user.updateProfile({displayName:name}).then(function(){
           return db.collection("users").doc(cred.user.uid).set(
-            {name:name,email:email,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+            {name:name,email:email,lang:state.lang,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
         });})
     :auth.signInWithEmailAndPassword(email,pass);
   p.catch(function(err){busy($("authSubmit"),false);showAuthError(authErrorMsg(err))});
 });
 $("forgotBtn").addEventListener("click",function(){
   var email=$("authEmail").value.trim();
-  if(!email){showAuthError("Pehle apni email likhein, phir “Password bhool gaye?” dabayein.");return}
+  if(!email){showAuthError(t("enterEmailFirst"));return}
   auth.sendPasswordResetEmail(email).then(function(){
     var i=$("authInfo");
-    i.textContent="Password badalnay ki email "+email+" par bhej di gayi hai. Gmail check karein (Spam folder bhi).";
+    i.textContent=t("resetEmailSent").replace("{email}",email);
     i.classList.remove("hidden");$("authError").classList.add("hidden");
   }).catch(function(err){showAuthError(authErrorMsg(err))});
 });
 function doLogout(){
-  confirmModal("Logout karein?","Aap ka data account mein mehfooz rahega. Dobara login karke sab wapas mil jayega.",function(){
-    auth.signOut().then(function(){toast("Logout ho gaya")});
+  confirmModal(t("logoutTitle"),t("logoutText"),function(){
+    auth.signOut().then(function(){toast(t("loggedOut"))});
   });
 }
 $("logoutBtn").addEventListener("click",doLogout);
@@ -1129,13 +1350,13 @@ function startListeners(){
   var base=userRef();
   state.unsubs.push(base.collection("customers").onSnapshot(function(s){
     state.customers=snapList(s);renderAll();
-  },function(){toast("Grahak load nahi ho sakay, internet check karein")}));
+  },function(){toast(t("customersLoadFailed"))}));
   state.unsubs.push(base.collection("entries").onSnapshot(function(s){
     state.entries=snapList(s);renderAll();
-  },function(){toast("Entries load nahi ho sakin, internet check karein")}));
+  },function(){toast(t("entriesLoadFailed"))}));
   state.unsubs.push(base.collection("expenses").onSnapshot(function(s){
     state.expenses=snapList(s);renderAll();
-  },function(){toast("Zaati khata load nahi ho saka, internet check karein")}));
+  },function(){toast(t("personalLoadFailed"))}));
   state.unsubs.push(db.collection("appConfig").doc("ads").onSnapshot(function(doc){
     state.ads=doc.exists?doc.data():null;renderAds();paintAdmin();
   },function(){state.ads=null;renderAds()}));
@@ -1152,7 +1373,7 @@ auth.onAuthStateChanged(function(user){
     $("logoutTopBtn").classList.add("hidden");
     $("calcTopBtn").classList.add("hidden");
     $("authView").classList.remove("hidden");
-    $("headerSub").textContent="Dukaan aur zaati hisaab, aik jagah";
+    $("headerSub").textContent=t("headerSub");
     busy($("authSubmit"),false);
     renderAds();
     return;
@@ -1165,6 +1386,8 @@ auth.onAuthStateChanged(function(user){
   state.profileName=user.displayName||"";
   paintProfile();paintAdmin();showView("home");renderAll();
   userRef().get().then(function(doc){
+    if(doc.exists&&(doc.data().lang==="en"||doc.data().lang==="ur")&&doc.data().lang!==state.lang){
+      state.lang=doc.data().lang;applyLanguage();}
     if(doc.exists&&doc.data().name){state.profileName=doc.data().name}
     else{
       userRef().set({name:state.profileName,email:user.email,
@@ -1220,7 +1443,7 @@ function calcFormat(n){
 function calcPaint(){
   var ex=$("calcExpr"),res=$("calcResult");
   if(!ex)return;
-  ex.textContent=calc.expr?calcPretty(calc.expr):"Hisaab likhein";
+  ex.textContent=calc.expr?calcPretty(calc.expr):t("calcHintExpr");
   try{
     res.textContent=calc.expr?calcFormat(calcEval(calc.expr)):"0";
   }catch(e){res.textContent=calc.expr?"…":"0"}
@@ -1231,7 +1454,7 @@ function calcPress(key){
   else if(key==="⌫"){calc.expr=calc.expr.slice(0,-1);calc.justEvaluated=false}
   else if(key==="="){
     try{calc.expr=calcFormat(calcEval(calc.expr));calc.justEvaluated=true}
-    catch(e){toast("Hisaab mukammal nahi — pehle sahi number likhein");return}
+    catch(e){toast(t("calcIncomplete"));return}
   }
   else if("+-*/".indexOf(key)>-1){
     if(!calc.expr&&key!=="-")return;
@@ -1268,13 +1491,13 @@ function openCalculator(targetId){
   }).join("");
   $("calcRoot").innerHTML='<div class="calc-bg" id="calcBg"><div class="calc" role="dialog" aria-modal="true" aria-label="Calculator">'+
     '<div class="row" style="margin-bottom:12px"><h3 class="grow" style="font-size:18px">🧮 Calculator</h3>'+
-    '<button type="button" class="mini-btn" id="calcClose" aria-label="Calculator band karein">✕</button></div>'+
-    '<div class="calc-display"><div class="calc-expr" id="calcExpr">Hisaab likhein</div>'+
+    '<button type="button" class="mini-btn" id="calcClose" aria-label="'+esc(t("calcCloseAria"))+'">✕</button></div>'+
+    '<div class="calc-display"><div class="calc-expr" id="calcExpr">'+esc(t("calcHintExpr"))+'</div>'+
     '<div class="calc-result" id="calcResult">0</div></div>'+
     '<div class="calc-grid">'+grid+'</div>'+
-    '<p class="muted" style="margin:12px 2px;line-height:1.55">Percentage ke liye: 200 ka 10% nikalna ho to <strong>200 × 10 %</strong> dabayein.</p>'+
+    '<p class="muted" style="margin:12px 2px;line-height:1.55">'+t("calcPercentHint")+'</p>'+
     '<button type="button" class="btn block" id="calcUse">'+
-    (calc.targetId?"✓ Ye Raqam Khate Mein Daalein":"Result Copy Karein")+'</button>'+
+    esc(calc.targetId?t("useAmount"):t("copyResult"))+'</button>'+
     '</div></div>';
   $("calcBg").addEventListener("click",function(ev){if(ev.target===this)closeCalculator()});
   $("calcClose").addEventListener("click",closeCalculator);
@@ -1286,19 +1509,19 @@ function openCalculator(targetId){
   });
   $("calcUse").addEventListener("click",function(){
     var val;
-    try{val=calcEval(calc.expr)}catch(e){toast("Pehle sahi hisaab likhein");return}
+    try{val=calcEval(calc.expr)}catch(e){toast(t("enterValidCalc"));return}
     if(calc.targetId){
       var input=$(calc.targetId);
-      if(!(val>0)){toast("Raqam zero se zyada honi chahiye");return}
+      if(!(val>0)){toast(t("amountPositive"));return}
       if(input)input.value=String(Math.round(val*100)/100);
       closeCalculator();
-      toast("Raqam bhar di gayi: "+money(val));
+      toast(t("amountFilled").replace("{amount}",money(val)));
     }else{
       var text=calcFormat(val);
       if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){toast("Result copy ho gaya: "+text)})
-          .catch(function(){toast("Result: "+text)});
-      }else toast("Result: "+text);
+        navigator.clipboard.writeText(text).then(function(){toast(t("resultCopied").replace("{result}",text))})
+          .catch(function(){toast(t("resultLabel").replace("{result}",text))});
+      }else toast(t("resultLabel").replace("{result}",text));
     }
   });
   calcPaint();
@@ -1314,7 +1537,34 @@ document.addEventListener("keydown",function(ev){
   else if(k==="Backspace"){ev.preventDefault();calcPress("⌫")}
 });
 
-renderAds();
+/* ---------- Language (English / Urdu) ---------- */
+function applyLanguage(){
+  var ur=state.lang==="ur";
+  document.documentElement.lang=ur?"ur":"en";
+  document.documentElement.dir=ur?"rtl":"ltr";
+  $("langBtn").textContent=ur?"🌐 English":"🌐 اردو";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){
+    el.textContent=t(el.getAttribute("data-i18n"));});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){
+    el.setAttribute("placeholder",t(el.getAttribute("data-i18n-ph")));});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){
+    el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")));});
+  $("waFloat").href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(t("waOwnerMsg"));
+  if(!$("fatalError").classList.contains("hidden"))$("fatalError").textContent=t("fatalError");
+  setAuthMode(state.authMode);
+  paintProfile();
+  renderAds();
+  renderAll();
+  if(isAdmin()){
+    if(!state.ads){
+      $("adsTitle").value=defaultAd().title;
+      $("adsText").value=defaultAd().text;
+      $("adsButton").value=defaultAd().buttonText;
+    }
+    loadAdminStats();
+  }
+}
+applyLanguage();
 })();
 </script>
 </body>
