@@ -410,6 +410,7 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
       <div class="fab-row no-print">
         <button class="btn ghost block" type="button" id="calcHomeBtn" data-i18n="calcHomeBtn">🧮 Calculator — count and put the amount in your book</button>
       </div>
+      <div id="announceHome"></div>
       <div id="adHome"></div>
       <h3 class="section-title" data-i18n="recentEntries">New Records</h3>
       <div id="recentList"></div>
@@ -567,6 +568,35 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
       <div class="card hidden" id="adminPanel">
         <h3 style="font-size:17px;margin-bottom:6px" data-i18n="adminPanel">👑 Admin Panel</h3>
         <p class="muted" style="margin-bottom:14px;line-height:1.55" data-i18n="adminDesc">Only you can see this. Change the ad shown in the app from here.</p>
+        <div id="adminLock">
+          <p class="muted" id="adminLockText" style="margin-bottom:12px;line-height:1.55"></p>
+          <label class="field"><span id="adminPassLabel"></span>
+            <input type="password" id="adminPass" autocomplete="current-password"></label>
+          <button class="btn block" type="button" id="adminPassBtn"></button>
+          <button class="btn ghost block hidden" type="button" id="adminSendLinkBtn" style="margin-top:10px"></button>
+          <button class="btn ghost block hidden" type="button" id="adminVerifiedBtn" style="margin-top:10px"></button>
+          <p class="muted hidden" id="adminLockMsg" style="margin-top:12px;line-height:1.55"></p>
+        </div>
+        <div id="adminContent" class="hidden">
+        <h3 style="font-size:16px;margin:6px 0 10px" id="adminStatsTitle"></h3>
+        <div class="stats" id="adminStats"></div>
+        <p class="muted hidden" id="adminUsersError" style="margin-bottom:12px;line-height:1.55"></p>
+        <h3 style="font-size:16px;margin:16px 0 10px" id="adminUsersTitle"></h3>
+        <label class="field"><input type="search" id="adminUserSearch"></label>
+        <div id="adminUsersList"></div>
+        <h3 style="font-size:16px;margin:18px 0 10px" id="adminBroadcastTitle"></h3>
+        <form id="announceForm">
+          <label class="field"><span id="announceTitleLabel"></span>
+            <input type="text" id="announceTitle" maxlength="90"></label>
+          <label class="field"><span id="announceTextLabel"></span>
+            <textarea id="announceText" maxlength="500"></textarea></label>
+          <label class="row" style="margin-bottom:14px;min-height:44px">
+            <input type="checkbox" id="announceEnabled" style="width:22px;height:22px">
+            <span style="font-weight:650" id="announceShowLabel"></span>
+          </label>
+          <button class="btn block" type="submit" id="announceSaveBtn"></button>
+        </form>
+        <h3 style="font-size:16px;margin:18px 0 10px" id="adminAdTitle"></h3>
         <form id="adsForm">
           <label class="field"><span data-i18n="adTitleLabel">Ad title</span>
             <input type="text" id="adsTitle" maxlength="90"></label>
@@ -580,6 +610,8 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
           </label>
           <button class="btn block" type="submit" id="adsSaveBtn" data-i18n="saveAd">Save Ad</button>
         </form>
+        <button class="btn ghost block" type="button" id="adminLockNowBtn" style="margin-top:14px"></button>
+        </div>
       </div>
 
       <div id="adMore"></div>
@@ -635,7 +667,7 @@ var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankh
 
 var savedLangChoice=null;try{var _sl=localStorage.getItem("sdk-khata-lang");if(_sl==="ur"||_sl==="en")savedLangChoice=_sl}catch(e){}
 var state={user:null,profileName:"",shop:{name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""},customers:[],entries:[],expenses:[],ads:null,lang:savedLangChoice||"en",
-  currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date())};
+  currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date()),adminUnlocked:false,adminPassOk:false,adminUsers:null,adminUsersError:""};
 
 var LANG={
 en:{loading:"Loading…",headerSub:"Shop and my own account, in one place",
@@ -970,7 +1002,7 @@ function adHTML(){
 }
 function renderAds(){
   var h=adHTML();
-  ["adAuth","adHome","adReport","adMore"].forEach(function(id){var el=$(id);if(el)el.innerHTML=h});
+  ["adAuth","adHome","adReport","adMore"].forEach(function(id){var el=$(id);if(el)el.innerHTML=h});renderAnnouncement();
 }
 
 /* ---------- Computed ---------- */
@@ -1943,12 +1975,164 @@ function paintProfile(){
   $("profileNameInput").value=name;
   $("headerSub").textContent=shopName()?shopName():(name?t("headerSubNamed").replace("{name}",name):t("headerSub"));
 }
+
+/* ---------- Admin analytics / users / broadcast / lock ---------- */
+var ADMIN_T={
+en:{lockText:"For your safety, the admin panel does not open directly. Step 1: write your account password again. Step 2: we will send a verification link to your Gmail — tap that link in Gmail, then tap the last button here.",
+passLabel:"Your account password again",passBtn:"Step 1 — Check Password",sendLink:"Step 2 — Send Link to My Gmail",
+verifiedBtn:"Step 3 — I Tapped the Link in Gmail",passOk:"Password is right. Now tap Step 2, open your Gmail and tap the verification link.",
+linkSent:"Link sent to your Gmail. Open Gmail, tap the link, then come back and tap Step 3.",
+wrongPass:"Wrong password. The admin panel stays locked.",notVerified:"Your Gmail is not verified yet. Tap the link in your Gmail first, then tap Step 3.",
+unlocked:"Admin panel is open for this session.",lockNow:"Lock Admin Panel",stats:"App Analysis",users:"All Users",
+totalUsers:"Total Users",totalShops:"Total Shops",newMonth:"New Users This Month",withPhone:"Users With Shop Phone",
+searchPh:"Search name, email, shop or number",noUsers:"No user found.",joined:"Joined",waUser:"WhatsApp",
+usersError:"User list could not be read yet. The server rule for admin reading the users list still needs to be added in Firebase. No fake numbers are shown.",
+broadcast:"Message to All Users",bTitle:"Message title",bText:"Message",bShow:"Show this message to all users",bSave:"Send Message to All",
+bSaved:"Message sent. Every signed-in user will see it in the app.",adTitle:"Advertisement",announceTag:"Message from Admin",dismiss:"Close",unavailable:"—"},
+ur:{lockText:"آپ کی حفاظت کے لیے ایڈمن پینل سیدھا نہیں کھلتا۔ قدم 1: اپنا اکاؤنٹ پاس ورڈ دوبارہ لکھیں۔ قدم 2: ہم آپ کی جی میل پر تصدیقی لنک بھیجیں گے — جی میل میں وہ لنک دبائیں، پھر یہاں آخری بٹن دبائیں۔",
+passLabel:"اپنا اکاؤنٹ پاس ورڈ دوبارہ",passBtn:"قدم 1 — پاس ورڈ چیک کریں",sendLink:"قدم 2 — میری جی میل پر لنک بھیجو",
+verifiedBtn:"قدم 3 — میں نے جی میل میں لنک دبا دیا",passOk:"پاس ورڈ ٹھیک ہے۔ اب قدم 2 دبائیں، اپنی جی میل کھول کر تصدیقی لنک دبائیں۔",
+linkSent:"لنک آپ کی جی میل پر بھیج دیا گیا ہے۔ جی میل کھول کر لنک دبائیں، پھر واپس آ کر قدم 3 دبائیں۔",
+wrongPass:"پاس ورڈ غلط ہے۔ ایڈمن پینل بند رہے گا۔",notVerified:"آپ کی جی میل ابھی تصدیق شدہ نہیں۔ پہلے جی میل میں لنک دبائیں، پھر قدم 3 دبائیں۔",
+unlocked:"ایڈمن پینل اس سیشن کے لیے کھل گیا ہے۔",lockNow:"ایڈمن پینل بند کرو",stats:"ایپ کا جائزہ",users:"تمام صارفین",
+totalUsers:"کل صارفین",totalShops:"کل دکانیں",newMonth:"اس مہینے نئے صارفین",withPhone:"دکان فون والے صارفین",
+searchPh:"نام، ای میل، دکان یا نمبر تلاش کریں",noUsers:"کوئی صارف نہیں ملا۔",joined:"شامل ہوا",waUser:"واٹس ایپ",
+usersError:"صارفین کی فہرست ابھی نہیں پڑھی جا سکی۔ ایڈمن کے لیے صارفین پڑھنے کا سرور اصول فائر بیس میں شامل کرنا باقی ہے۔ کوئی جھوٹا نمبر نہیں دکھایا گیا۔",
+broadcast:"تمام صارفین کو پیغام",bTitle:"پیغام کا عنوان",bText:"پیغام",bShow:"یہ پیغام تمام صارفین کو دکھاؤ",bSave:"تمام کو پیغام بھیجو",
+bSaved:"پیغام بھیج دیا گیا۔ ہر لاگ ان صارف اسے ایپ میں دیکھے گا۔",adTitle:"اشتہار",announceTag:"ایڈمن کا پیغام",dismiss:"بند کریں",unavailable:"—"}};
+function at(k){return (ADMIN_T[state.lang]||ADMIN_T.en)[k]||k}
+function adminLockMsg(msg){var el=$("adminLockMsg");el.textContent=msg;el.classList.remove("hidden")}
+function paintAdminTexts(){
+  $("adminLockText").textContent=at("lockText");$("adminPassLabel").textContent=at("passLabel");
+  $("adminPassBtn").textContent=at("passBtn");$("adminSendLinkBtn").textContent=at("sendLink");
+  $("adminVerifiedBtn").textContent=at("verifiedBtn");$("adminLockNowBtn").textContent="🔒 "+at("lockNow");
+  $("adminStatsTitle").textContent="📊 "+at("stats");$("adminUsersTitle").textContent="👥 "+at("users");
+  $("adminUserSearch").placeholder=at("searchPh");$("adminBroadcastTitle").textContent="📣 "+at("broadcast");
+  $("announceTitleLabel").textContent=at("bTitle");$("announceTextLabel").textContent=at("bText");
+  $("announceShowLabel").textContent=at("bShow");$("announceSaveBtn").textContent=at("bSave");
+  $("adminAdTitle").textContent="📢 "+at("adTitle");
+}
+function userJoinedMillis(u){var c=u&&u.createdAt;if(!c)return 0;
+  if(typeof c.toMillis==="function")return c.toMillis();
+  if(typeof c.seconds==="number")return c.seconds*1000;
+  var n=Number(c);return isNaN(n)?0:n}
+function renderAdminStats(){
+  var box=$("adminStats"),err=$("adminUsersError");
+  if(state.adminUsersError){err.textContent=at("usersError");err.classList.remove("hidden")}
+  else err.classList.add("hidden");
+  var users=state.adminUsers;
+  function stat(lbl,val){return '<div class="stat"><div class="lbl">'+esc(lbl)+'</div><div class="val">'+esc(val)+'</div></div>'}
+  if(!users){box.innerHTML=stat(at("totalUsers"),at("unavailable"))+stat(at("totalShops"),at("unavailable"))+
+    stat(at("newMonth"),at("unavailable"))+stat(at("withPhone"),at("unavailable"));return}
+  var shops=0,phones=0,fresh=0,mk=monthKey(new Date());
+  users.forEach(function(u){if(String(u.shopName||"").trim())shops++;
+    if(String(u.shopPhone||"").replace(/\D/g,"").length>=10)phones++;
+    var ms=userJoinedMillis(u);if(ms&&monthKey(new Date(ms))===mk)fresh++});
+  box.innerHTML=stat(at("totalUsers"),users.length)+stat(at("totalShops"),shops)+
+    stat(at("newMonth"),fresh)+stat(at("withPhone"),phones);
+}
+function renderAdminUsers(){
+  var box=$("adminUsersList");if(!box)return;
+  var users=state.adminUsers;
+  if(!users){box.innerHTML='<p class="muted">'+esc(at("noUsers"))+'</p>';return}
+  var q=String($("adminUserSearch").value||"").trim().toLowerCase();
+  var rows=users.filter(function(u){if(!q)return true;
+    return [u.name,u.email,u.shopName,u.shopPhone].join(" ").toLowerCase().indexOf(q)>=0});
+  if(!rows.length){box.innerHTML='<p class="muted">'+esc(at("noUsers"))+'</p>';return}
+  box.innerHTML=rows.map(function(u){
+    var ms=userJoinedMillis(u);
+    var joined=ms?at("joined")+": "+fmtDate(new Date(ms).toISOString().slice(0,10)):"";
+    var phone=String(u.shopPhone||"").trim();
+    var wa=phone.replace(/\D/g,"").length>=10?
+      '<a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/'+waNumber(phone)+'">'+esc(at("waUser"))+'</a>':"";
+    return '<div class="entry"><div class="avatar">'+esc(initial(u.name||u.email))+'</div><div class="grow">'+
+      '<div style="font-weight:800">'+esc(u.name||"—")+'</div>'+
+      '<div class="muted" style="word-break:break-all">'+esc(u.email||"")+'</div>'+
+      '<div class="muted">'+esc([u.shopName,phone,joined].filter(Boolean).join(" · "))+'</div></div>'+wa+'</div>';
+  }).join("");
+}
+function loadAdminUsers(){
+  if(!isAdmin()||!state.adminUnlocked)return;
+  db.collection("users").get().then(function(snap){
+    state.adminUsers=snapList(snap);state.adminUsersError="";
+    renderAdminStats();renderAdminUsers();
+  }).catch(function(){state.adminUsers=null;state.adminUsersError="rules";
+    renderAdminStats();renderAdminUsers();});
+}
+function renderAnnouncement(){
+  var box=$("announceHome");if(!box)return;
+  var ad=state.ads;
+  if(!state.user||!ad||ad.announceEnabled!==true||!String(ad.announceText||"").trim()){box.innerHTML="";return}
+  var key="sdk-khata-announce-"+String(ad.announceId||"");
+  try{if(localStorage.getItem(key)==="1"){box.innerHTML="";return}}catch(e){}
+  box.innerHTML='<div class="ad"><div class="tag">'+esc(at("announceTag"))+'</div>'+
+    (ad.announceTitle?'<h3>'+esc(ad.announceTitle)+'</h3>':"")+
+    '<p>'+esc(ad.announceText)+'</p>'+
+    '<button class="btn small" type="button" id="announceDismiss">'+esc(at("dismiss"))+'</button></div>';
+  $("announceDismiss").addEventListener("click",function(){
+    try{localStorage.setItem(key,"1")}catch(e){} box.innerHTML="";});
+}
+$("adminPassBtn").addEventListener("click",function(){
+  if(!isAdmin())return;
+  var pass=$("adminPass").value;
+  if(!pass){adminLockMsg(at("wrongPass"));return}
+  busy($("adminPassBtn"),true);
+  var cred=firebase.auth.EmailAuthProvider.credential(state.user.email,pass);
+  state.user.reauthenticateWithCredential(cred).then(function(){
+    state.adminPassOk=true;$("adminPass").value="";
+    $("adminSendLinkBtn").classList.remove("hidden");
+    adminLockMsg(at("passOk"));busy($("adminPassBtn"),false);
+  }).catch(function(){busy($("adminPassBtn"),false);adminLockMsg(at("wrongPass"))});
+});
+$("adminSendLinkBtn").addEventListener("click",function(){
+  if(!isAdmin()||!state.adminPassOk)return;
+  busy($("adminSendLinkBtn"),true);
+  state.user.sendEmailVerification().then(function(){
+    $("adminVerifiedBtn").classList.remove("hidden");
+    adminLockMsg(at("linkSent"));busy($("adminSendLinkBtn"),false);
+  }).catch(function(){busy($("adminSendLinkBtn"),false);adminLockMsg(at("notVerified"))});
+});
+$("adminVerifiedBtn").addEventListener("click",function(){
+  if(!isAdmin()||!state.adminPassOk)return;
+  busy($("adminVerifiedBtn"),true);
+  state.user.reload().then(function(){
+    busy($("adminVerifiedBtn"),false);
+    if(state.user.emailVerified){
+      state.adminUnlocked=true;paintAdmin();loadAdminUsers();toast(at("unlocked"));
+    }else adminLockMsg(at("notVerified"));
+  }).catch(function(){busy($("adminVerifiedBtn"),false);adminLockMsg(at("notVerified"))});
+});
+$("adminLockNowBtn").addEventListener("click",function(){
+  state.adminUnlocked=false;state.adminPassOk=false;state.adminUsers=null;paintAdmin();});
+$("adminUserSearch").addEventListener("input",renderAdminUsers);
+$("announceForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!isAdmin()||!state.adminUnlocked){toast(t("adminOnly"));return}
+  var data={announceTitle:$("announceTitle").value.trim(),
+    announceText:$("announceText").value.trim(),
+    announceEnabled:$("announceEnabled").checked,
+    announceId:String(Date.now()),announceBy:state.user.email,
+    announceAt:firebase.firestore.FieldValue.serverTimestamp()};
+  busy($("announceSaveBtn"),true);
+  db.collection("appConfig").doc("ads").set(data,{merge:true})
+    .then(function(){busy($("announceSaveBtn"),false);toast(at("bSaved"))})
+    .catch(function(){busy($("announceSaveBtn"),false);toast(t("adSaveFailed"))});
+});
+
 function paintAdmin(){
   var admin=isAdmin();
   $("adminPanel").classList.toggle("hidden",!admin);
   $("adminChip").classList.toggle("hidden",!admin);
   if(!admin)return;
+  paintAdminTexts();
+  $("adminLock").classList.toggle("hidden",state.adminUnlocked);
+  $("adminContent").classList.toggle("hidden",!state.adminUnlocked);
+  if(!state.adminUnlocked)return;
   var ad=state.ads||defaultAd();
+  $("announceTitle").value=(state.ads&&state.ads.announceTitle)||"";
+  $("announceText").value=(state.ads&&state.ads.announceText)||"";
+  $("announceEnabled").checked=!!(state.ads&&state.ads.announceEnabled===true);
+  renderAdminStats();renderAdminUsers();
   $("adsTitle").value=ad.title||"";
   $("adsText").value=ad.text||"";
   $("adsButton").value=ad.buttonText||"";
@@ -1956,7 +2140,7 @@ function paintAdmin(){
 }
 $("adsForm").addEventListener("submit",function(ev){
   ev.preventDefault();
-  if(!isAdmin()){toast(t("adminOnly"));return}
+  if(!isAdmin()||!state.adminUnlocked){toast(t("adminOnly"));return}
   var data={title:$("adsTitle").value.trim()||defaultAd().title,
     text:$("adsText").value.trim()||defaultAd().text,
     buttonText:$("adsButton").value.trim()||defaultAd().buttonText,
@@ -2071,7 +2255,7 @@ auth.onAuthStateChanged(function(user){
   state.user=user;
   if(!user){
     stopListeners();
-    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;
+    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;state.adminUnlocked=false;state.adminPassOk=false;state.adminUsers=null;
     state.shop={name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""};pendingReceipt=null;paintShop();
     $("appView").classList.add("hidden");
     $("bottomNav").classList.add("hidden");
