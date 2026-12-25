@@ -318,6 +318,14 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
 #splash .s-line{width:64px;height:3px;border-radius:99px;background:linear-gradient(90deg,#e8c766,#8a6d1f);margin:0 auto 16px}
 #splash p{color:#b8b0a0;font-size:15px;line-height:1.7;max-width:420px}
 #splash .s-by{margin-top:18px;color:#f0c169;font-weight:800}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.role-tabs button{min-height:64px;border-radius:14px;border:1.5px solid #3a3423;background:#1f1f23;color:#b8b0a0;font-weight:850;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 6px;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+.role-tabs button .role-sub{font-size:12px;font-weight:650;opacity:.85}
+.role-tabs button.on{background:linear-gradient(135deg,#e8c766,#c9a227);border-color:#d4af37;color:#14100a;box-shadow:0 8px 24px rgba(212,175,55,.28)}
+.role-tabs button:active{transform:scale(.97)}
+.role-q{text-align:center;font-weight:850;color:#f0c169;margin-bottom:10px;font-size:15.5px}
+.admin-note{border:1px solid #8a6d1f;background:#1c1a14;border-radius:12px;padding:12px 14px;line-height:1.6;color:#f5f1e6;margin-bottom:14px;font-size:14.5px}
+#authView{padding-bottom:110px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -356,7 +364,13 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
       <p data-i18n="authDesc">Every person gets his own account. Shop loan, money received and my expenses — all safe in your account.</p>
     </div>
     <div class="card" style="margin-top:18px">
-      <div class="tabs" role="tablist">
+      <div class="role-q" data-i18n="roleQuestion">Who are you?</div>
+      <div class="role-tabs" role="tablist" aria-label="Shopkeeper or Admin">
+        <button type="button" id="roleShopkeeper" class="on" aria-pressed="true"><span data-i18n="roleShopkeeper">🏪 Shopkeeper</span><span class="role-sub" data-i18n="roleShopkeeperSub">My shop and my khata</span></button>
+        <button type="button" id="roleAdmin" aria-pressed="false"><span data-i18n="roleAdmin">👑 Admin</span><span class="role-sub" data-i18n="roleAdminSub">App owner only</span></button>
+      </div>
+      <div id="adminLoginNote" class="admin-note hidden" data-i18n="adminLoginNote">Admin login is only for the app owner (ahubofstore@gmail.com). There is no admin sign-up. After login, password check and Gmail verification link will open the admin panel.</div>
+      <div class="tabs" role="tablist" id="authTabs">
         <button type="button" id="tabLogin" class="on" data-i18n="login">Login</button>
         <button type="button" id="tabSignup" data-i18n="signUp">Sign Up</button>
       </div>
@@ -692,13 +706,16 @@ var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankh
 
 var savedLangChoice=null;try{var _sl=localStorage.getItem("sdk-khata-lang");if(_sl==="ur"||_sl==="en")savedLangChoice=_sl}catch(e){}
 var state={user:null,profileName:"",shop:{name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""},customers:[],entries:[],expenses:[],ads:null,lang:savedLangChoice||"en",
-  currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date()),adminUnlocked:false,adminPassOk:false,adminLinkSent:false,adminUsers:null,adminUsersError:""};
+  currentCustomerId:null,authMode:"login",authRole:"shopkeeper",pendingAdminLogin:false,unsubs:[],zaatiMonth:monthKey(new Date()),adminUnlocked:false,adminPassOk:false,adminLinkSent:false,adminUsers:null,adminUsersError:""};
 
 var LANG={
 en:{loading:"Loading…",headerSub:"Shop and my own account, in one place",
 authTitle:"Your account book, safe online",
 authDesc:"Every person gets his own account. Shop loan, money received and my expenses — all safe in your account.",
-login:"Login",signUp:"Sign Up",yourName:"Your name",namePh:"e.g. Muhammad Ali",email:"Email",
+login:"Login",signUp:"Sign Up",roleQuestion:"Who are you?",roleShopkeeper:"🏪 Shopkeeper",roleShopkeeperSub:"My shop and my khata",roleAdmin:"👑 Admin",roleAdminSub:"App owner only",
+adminLoginNote:"Admin login is only for the app owner (ahubofstore@gmail.com). There is no admin sign-up. After login, password check and Gmail verification link will open the admin panel.",
+adminWrongEmail:"This is not the admin email. Admin login is only for ahubofstore@gmail.com. If you are a shopkeeper, tap Shopkeeper above and login there.",
+adminLoginBtn:"Admin Login",yourName:"Your name",namePh:"e.g. Muhammad Ali",email:"Email",
 password:"Password",passwordPh:"At least 6 characters",forgotPassword:"Forgot Password?",createAccount:"Create Account",
 greeting:"Welcome",shopTotalReceivable:"Shop — Total Loan to Receive",receivedThisMonth:"Money Received This Month",
 creditGivenThisMonth:"Loan Given This Month",personalIncomeMonth:"My Income (month)",
@@ -799,7 +816,10 @@ waOwnerMsg:"Assalam-o-Alaikum Azeem bhai, I want information about your services
 ur:{loading:"لوڈ ہو رہا ہے…",headerSub:"دکان اور میرا حساب، ایک جگہ",
 authTitle:"آپ کا کھاتہ، آن لائن محفوظ",
 authDesc:"ہر کسی کا اپنا اکاؤنٹ۔ دکان کا ادھار، پیسے ملے اور میرا خرچہ — سب کچھ آپ کے اکاؤنٹ میں سیو رہے گا۔",
-login:"لاگ ان",signUp:"سائن اپ",yourName:"آپ کا نام",namePh:"مثلاً: محمد علی",email:"ای میل",
+login:"لاگ ان",signUp:"سائن اپ",roleQuestion:"آپ کون ہیں؟",roleShopkeeper:"🏪 دکان دار",roleShopkeeperSub:"میری دکان اور میرا کھاتہ",roleAdmin:"👑 ایڈمن",roleAdminSub:"صرف ایپ کا مالک",
+adminLoginNote:"ایڈمن لاگ ان صرف ایپ کے مالک (ahubofstore@gmail.com) کے لیے ہے۔ ایڈمن کا سائن اپ نہیں ہوتا۔ لاگ ان کے بعد پاس ورڈ چیک اور جی میل تصدیقی لنک سے ایڈمن پینل کھلے گا۔",
+adminWrongEmail:"یہ ایڈمن کی ای میل نہیں ہے۔ ایڈمن لاگ ان صرف ahubofstore@gmail.com کے لیے ہے۔ اگر آپ دکان دار ہیں تو اوپر دکان دار دبائیں اور وہاں لاگ ان کریں۔",
+adminLoginBtn:"ایڈمن لاگ ان",yourName:"آپ کا نام",namePh:"مثلاً: محمد علی",email:"ای میل",
 password:"پاس ورڈ",passwordPh:"کم از کم 6 حروف",forgotPassword:"پاس ورڈ بھول گئے؟",createAccount:"اکاؤنٹ بنائیں",
 greeting:"السلام علیکم",shopTotalReceivable:"دکان — کل ادھار لینا ہے",receivedThisMonth:"اس مہینے پیسے ملے",
 creditGivenThisMonth:"اس مہینے ادھار دیا",personalIncomeMonth:"میری آمدنی (مہینہ)",
@@ -2192,20 +2212,39 @@ $("adsForm").addEventListener("submit",function(ev){
 
 /* ---------- Auth UI ---------- */
 function setAuthMode(mode){
+  if(state.authRole==="admin")mode="login";
   state.authMode=mode;
   $("tabLogin").classList.toggle("on",mode==="login");
   $("tabSignup").classList.toggle("on",mode==="signup");
-  $("nameField").classList.toggle("hidden",mode!=="signup");
-  $("shopField").classList.toggle("hidden",mode!=="signup");
-  $("shopPhoneField").classList.toggle("hidden",mode!=="signup");
-  $("shopTypeField").classList.toggle("hidden",mode!=="signup");
+  var signup=mode==="signup"&&state.authRole!=="admin";
+  $("nameField").classList.toggle("hidden",!signup);
+  $("shopField").classList.toggle("hidden",!signup);
+  $("shopPhoneField").classList.toggle("hidden",!signup);
+  $("shopTypeField").classList.toggle("hidden",!signup);
+  if(!signup)$("shopTypeOtherField").classList.add("hidden");
   paintAuthShopType();
-  $("authSubmit").textContent=mode==="signup"?t("createAccount"):t("login");
+  $("authSubmit").textContent=state.authRole==="admin"?t("adminLoginBtn"):(mode==="signup"?t("createAccount"):t("login"));
   $("authPassword").setAttribute("autocomplete",mode==="signup"?"new-password":"current-password");
   $("forgotBtn").classList.toggle("hidden",mode!=="login");
   $("authError").classList.add("hidden");
 }
+function setAuthRole(role){
+  state.authRole=role==="admin"?"admin":"shopkeeper";
+  var admin=state.authRole==="admin";
+  $("roleShopkeeper").classList.toggle("on",!admin);
+  $("roleAdmin").classList.toggle("on",admin);
+  $("roleShopkeeper").setAttribute("aria-pressed",String(!admin));
+  $("roleAdmin").setAttribute("aria-pressed",String(admin));
+  $("adminLoginNote").classList.toggle("hidden",!admin);
+  $("authTabs").classList.toggle("hidden",admin);
+  if(admin)$("authEmail").value="ahubofstore@gmail.com";
+  else if($("authEmail").value.trim().toLowerCase()===ADMIN_EMAIL)$("authEmail").value="";
+  $("authInfo").classList.add("hidden");
+  setAuthMode(admin?"login":state.authMode);
+}
 $("authShopType").addEventListener("change",paintAuthShopType);
+$("roleShopkeeper").addEventListener("click",function(){setAuthRole("shopkeeper")});
+$("roleAdmin").addEventListener("click",function(){setAuthRole("admin")});
 $("tabLogin").addEventListener("click",function(){setAuthMode("login")});
 $("tabSignup").addEventListener("click",function(){setAuthMode("signup")});
 function authErrorMsg(err){
@@ -2223,6 +2262,10 @@ $("authForm").addEventListener("submit",function(ev){
   ev.preventDefault();
   $("authError").classList.add("hidden");$("authInfo").classList.add("hidden");
   var email=$("authEmail").value.trim(),pass=$("authPassword").value;
+  if(state.authRole==="admin"){
+    if(email.toLowerCase()!==ADMIN_EMAIL){showAuthError(t("adminWrongEmail"));return}
+    state.pendingAdminLogin=true;
+  }else state.pendingAdminLogin=false;
   var name=$("authName").value.trim();
   var shop=$("authShopName").value.trim();
   var shopPhone=$("authShopPhone").value.trim();
@@ -2233,8 +2276,8 @@ $("authForm").addEventListener("submit",function(ev){
   if(state.authMode==="signup"&&shopPhone.replace(/\D/g,"").length<10){showAuthError(t("enterShopPhone"));return}
   if(state.authMode==="signup"&&shopType==="other"&&!shopTypeOther){
     showAuthError(t("enterOtherShopType"));$("authShopTypeOther").focus();return}
-  busy($("authSubmit"),true,state.authMode==="signup"?t("creatingAccount"):t("loggingIn"));
-  var p=state.authMode==="signup"
+  busy($("authSubmit"),true,(state.authMode==="signup"&&state.authRole!=="admin")?t("creatingAccount"):t("loggingIn"));
+  var p=(state.authMode==="signup"&&state.authRole!=="admin")
     ?auth.createUserWithEmailAndPassword(email,pass).then(function(cred){
         return cred.user.updateProfile({displayName:name}).then(function(){
           return db.collection("users").doc(cred.user.uid).set(
@@ -2247,7 +2290,7 @@ $("authForm").addEventListener("submit",function(ev){
               paintShop();paintProfile()});
         });})
     :auth.signInWithEmailAndPassword(email,pass);
-  p.catch(function(err){busy($("authSubmit"),false);showAuthError(authErrorMsg(err))});
+  p.catch(function(err){state.pendingAdminLogin=false;busy($("authSubmit"),false);showAuthError(authErrorMsg(err))});
 });
 $("forgotBtn").addEventListener("click",function(){
   var email=$("authEmail").value.trim();
@@ -2289,10 +2332,17 @@ function startListeners(){
 
 auth.onAuthStateChanged(function(user){
   $("loadingBox").classList.add("hidden");
+  if(user&&state.pendingAdminLogin&&String(user.email||"").toLowerCase()!==ADMIN_EMAIL){
+    state.pendingAdminLogin=false;
+    auth.signOut().then(function(){
+      setAuthRole("admin");showAuthError(t("adminWrongEmail"));
+    }).catch(function(){showAuthError(t("adminWrongEmail"))});
+    return;
+  }
   state.user=user;
   if(!user){
     stopListeners();
-    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;state.adminUnlocked=false;state.adminPassOk=false;state.adminLinkSent=false;state.adminUsers=null;
+    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;state.pendingAdminLogin=false;state.adminUnlocked=false;state.adminPassOk=false;state.adminLinkSent=false;state.adminUsers=null;
     state.shop={name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""};pendingReceipt=null;paintShop();
     $("appView").classList.add("hidden");
     $("bottomNav").classList.add("hidden");
@@ -2310,7 +2360,13 @@ auth.onAuthStateChanged(function(user){
   $("logoutTopBtn").classList.remove("hidden");
   $("calcTopBtn").classList.remove("hidden");
   state.profileName=user.displayName||"";
-  paintProfile();paintAdmin();showView("home");renderAll();
+  paintProfile();paintAdmin();
+  if(state.pendingAdminLogin&&isAdmin()){
+    state.pendingAdminLogin=false;
+    showView("more");
+    setTimeout(function(){var ap=$("adminPanel");if(ap)ap.scrollIntoView({behavior:"smooth",block:"start"})},350);
+  }else showView("home");
+  renderAll();
   userRef().get().then(function(doc){
     var docLang=doc.exists?doc.data().lang:null;
     if(savedLangChoice){
@@ -2499,7 +2555,7 @@ function applyLanguage(){
     el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")));});
   $("waFloat").href="https://wa.me/"+OWNER_WA+"?text="+encodeURIComponent(t("waOwnerMsg"));
   if(!$("fatalError").classList.contains("hidden"))$("fatalError").textContent=t("fatalError");
-  setAuthMode(state.authMode);
+  setAuthRole(state.authRole);
   paintProfile();
   renderAds();
   renderAll();
