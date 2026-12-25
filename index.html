@@ -269,13 +269,10 @@ html[dir="rtl"] input[type=time]{text-align:left}
 @keyframes sdkFadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sdkPop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sdkSheetUp{from{opacity:.4;transform:translateY(48px)}to{opacity:1;transform:none}}
-.card,.shop-card,.stat,.list-item,.entry,.auth-hero{animation:sdkFadeSlide .45s ease both}
-.stats .stat:nth-child(2){animation-delay:.06s}.stats .stat:nth-child(3){animation-delay:.12s}.stats .stat:nth-child(4){animation-delay:.18s}
+.view:not(.hidden),#authView:not(.hidden){animation:sdkFadeSlide .35s ease both}
 .btn,.mini-btn,.icon-btn,.chip,.lang-btn,.bottomnav button,.tabs button{transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
 .btn:active,.mini-btn:active,.icon-btn:active,.chip:active,.bottomnav button:active{transform:scale(.96)}
 .modal{animation:sdkSheetUp .35s cubic-bezier(.2,.9,.3,1) both}
-.receipt-paper{animation:sdkPop .4s cubic-bezier(.2,.9,.3,1) both}
-.saved-banner,.alert{animation:sdkFadeSlide .35s ease both}
 .wa-float{transition:transform .2s ease}.wa-float:active{transform:scale(.92)}
 
 /* premium black + gold polish */
@@ -286,7 +283,9 @@ body{background:radial-gradient(900px 420px at 50% -80px,#2a2416 0%,#0d0d0f 55%)
 .topbar .sub{color:#b8b0a0;opacity:1}
 .icon-btn{background:#1f1f23;border:1px solid #3a3423;color:#f0c169}
 .card,.stat,.list-item,.entry{border-color:#3a3423;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(240,193,105,.08)}
-h2,.section-title{font-weight:900;letter-spacing:.2px;color:#f5f1e6}
+h2,.section-title{font-weight:900;letter-spacing:.2px;color:#f0c169}
+.view>h2{font-size:25px!important;margin:6px 2px 16px!important}
+.section-title{font-size:20px}
 .section-title,.view>h2{position:relative;padding-bottom:8px}
 .section-title::after,.view>h2::after{content:"";position:absolute;inset-inline-start:2px;bottom:0;width:46px;height:3px;border-radius:99px;background:linear-gradient(90deg,#e8c766,#8a6d1f)}
 .card h3,.modal h3{font-weight:850;letter-spacing:.2px;color:#f0c169}
@@ -307,16 +306,29 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
 .btn.red{background:#8e2f24;color:#fff;box-shadow:none}
 .link-btn{color:#f0c169}
 .chip.green{background:#2a2416;color:#f0c169}
-@keyframes sdkGoldShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.btn:not(.ghost):not(.red):not(.wa){background:linear-gradient(110deg,#c9a227,#f0c169,#c9a227);background-size:200% 100%;animation:sdkGoldShimmer 3.2s ease infinite}
 .receipt-paper{box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.25)}
 .modal{border-top:2px solid #8a6d1f}
 .spinner{border-color:#3a3423;border-top-color:#d4af37}
 #toast{background:#1c1a14;color:#f0c169;border:1px solid #8a6d1f}
+.ad{padding:12px 14px}.ad h3{font-size:16px;margin-bottom:4px}.ad p{font-size:13.5px;margin-bottom:9px;line-height:1.45}.ad .tag{margin-bottom:4px}
+#splash{position:fixed;inset:0;z-index:200;background:radial-gradient(700px 400px at 50% 20%,#2a2416 0%,#0d0d0f 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;transition:opacity .4s ease}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .s-logo{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,#e8c766,#c9a227);color:#14100a;display:grid;place-items:center;font-weight:900;font-size:30px;letter-spacing:1px;box-shadow:0 14px 36px rgba(212,175,55,.35);margin-bottom:18px}
+#splash h2{font-size:32px;color:#f0c169;margin-bottom:8px}
+#splash .s-line{width:64px;height:3px;border-radius:99px;background:linear-gradient(90deg,#e8c766,#8a6d1f);margin:0 auto 16px}
+#splash p{color:#b8b0a0;font-size:15px;line-height:1.7;max-width:420px}
+#splash .s-by{margin-top:18px;color:#f0c169;font-weight:800}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="SDK Khata Book">
+  <div class="s-logo">SDK</div>
+  <h2>SDK Khata Book</h2>
+  <div class="s-line"></div>
+  <p data-i18n="splashServices">Graphic Designing · Website Development · Digital Marketing · MS Office · YouTube Automation · Office Management</p>
+  <p class="s-by" data-i18n="splashBy">By Azeem Arslan — WhatsApp 0370 8793459</p>
+</div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -410,6 +422,9 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
       <div class="fab-row no-print">
         <button class="btn ghost block" type="button" id="calcHomeBtn" data-i18n="calcHomeBtn">🧮 Calculator — count and put the amount in your book</button>
       </div>
+      <div class="fab-row no-print">
+        <button class="btn ghost block" type="button" data-goto="report" data-i18n="openReport">📊 Report and Backup</button>
+      </div>
       <div id="announceHome"></div>
       <div id="adHome"></div>
       <h3 class="section-title" data-i18n="recentEntries">New Records</h3>
@@ -443,6 +458,7 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
       <div class="searchbar">
         <input type="search" id="customerSearch" placeholder="🔍 Search customer name or number" data-i18n-ph="searchPh" aria-label="Search customers" data-i18n-aria="searchAria">
       </div>
+      <div id="adShop"></div>
       <h3 class="section-title" id="shopCustomersTitle">Customers</h3>
       <div id="customerList"></div>
     </section>
@@ -478,6 +494,7 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
           <button class="btn ghost small" type="button" id="deleteCustomerBtn" style="color:var(--red)" data-i18n="deleteCustomer">🗑 Delete Customer</button>
         </div>
       </div>
+      <div id="adCustomer"></div>
       <h3 class="section-title" data-i18n="customerEntries">This Customer's Records</h3>
       <div id="custEntries"></div>
     </section>
@@ -498,6 +515,7 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
         <h3 style="font-size:16px;margin-bottom:13px" data-i18n="expenseByCategory">Expenses by Type</h3>
         <div id="categoryBars"></div>
       </div>
+      <div id="adZaati"></div>
       <h3 class="section-title" data-i18n="monthEntriesTitle">This Month's Records</h3>
       <div id="zaatiList"></div>
     </section>
@@ -516,6 +534,13 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
         <div class="stat"><div class="lbl" data-i18n="totalCreditAll">Total Loan Given (all time)</div><div class="val" id="repGiven">Rs. 0</div></div>
         <div class="stat"><div class="lbl" data-i18n="personalIncomeThisMonth">My Income (this month)</div><div class="val green" id="repIncome">Rs. 0</div></div>
         <div class="stat"><div class="lbl" data-i18n="personalExpenseThisMonth">My Expenses (this month)</div><div class="val red" id="repExpense">Rs. 0</div></div>
+      </div>
+      <h3 class="section-title no-print" data-i18n="reportToday">Today</h3>
+      <div class="stats">
+        <div class="stat"><div class="lbl" data-i18n="loanGivenToday">Loan Given Today</div><div class="val red" id="repGivenToday">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="receivedToday">Money Received Today</div><div class="val green" id="repReceivedToday">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="incomeToday">My Income Today</div><div class="val green" id="repIncomeToday">Rs. 0</div></div>
+        <div class="stat"><div class="lbl" data-i18n="expenseToday">My Expenses Today</div><div class="val red" id="repExpenseToday">Rs. 0</div></div>
       </div>
       <div class="card">
         <h3 style="font-size:16px;margin-bottom:10px" data-i18n="topDebtors">Customers With Most Loan to Receive</h3>
@@ -547,6 +572,7 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
           <div class="grow">
             <div class="name" id="profileName" style="font-weight:800;font-size:17px"></div>
             <div class="muted" id="profileEmail"></div>
+            <div class="muted" id="profilePhone"></div>
           </div>
           <span class="chip amber hidden" id="adminChip">ADMIN</span>
         </div>
@@ -631,7 +657,6 @@ input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3p
     <button type="button" data-nav="home" class="on"><span class="ic">🏠</span><span data-i18n="navHome">Home</span></button>
     <button type="button" data-nav="dukaan"><span class="ic">🏪</span><span data-i18n="navShop">Shop</span></button>
     <button type="button" data-nav="zaati"><span class="ic">👛</span><span data-i18n="navPersonal">Expenses</span></button>
-    <button type="button" data-nav="report"><span class="ic">📊</span><span data-i18n="navReport">Report</span></button>
     <button type="button" data-nav="more"><span class="ic">👤</span><span data-i18n="navAccount">Account</span></button>
   </div>
 </nav>
@@ -667,7 +692,7 @@ var CATEGORIES=["Khana","Safar","Bill","Shopping","Sehat","Taleem","Ghar","Tankh
 
 var savedLangChoice=null;try{var _sl=localStorage.getItem("sdk-khata-lang");if(_sl==="ur"||_sl==="en")savedLangChoice=_sl}catch(e){}
 var state={user:null,profileName:"",shop:{name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""},customers:[],entries:[],expenses:[],ads:null,lang:savedLangChoice||"en",
-  currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date()),adminUnlocked:false,adminPassOk:false,adminUsers:null,adminUsersError:""};
+  currentCustomerId:null,authMode:"login",unsubs:[],zaatiMonth:monthKey(new Date()),adminUnlocked:false,adminPassOk:false,adminLinkSent:false,adminUsers:null,adminUsersError:""};
 
 var LANG={
 en:{loading:"Loading…",headerSub:"Shop and my own account, in one place",
@@ -700,7 +725,7 @@ aboutTitle:"About SDK Khata Book",
 aboutText:"Shop loan book and my expenses/income — every user's data is safe in his own account only. WhatsApp message, report, receipt and backup are all in this app.",
 createdBy:"Created by",servicesList:"Design, Website, Online Marketing, YouTube work.",
 logout:"Logout",navHome:"Home",navShop:"Shop",navPersonal:"Expenses",navReport:"Report",navAccount:"Account",
-waAria:"Chat with Azeem Arslan on WhatsApp",advertisement:"Ad",
+waAria:"Chat with Azeem Arslan on WhatsApp",advertisement:"Ad",splashServices:"Graphic Designing · Website Development · Digital Marketing · MS Office · YouTube Automation · Office Management",splashBy:"By Azeem Arslan — WhatsApp 0370 8793459",reportToday:"Today",loanGivenToday:"Loan Given Today",receivedToday:"Money Received Today",incomeToday:"My Income Today",expenseToday:"My Expenses Today",openReport:"📊 Report and Backup",profilePhone:"Shop phone",
 customersLine:"{total} customers · {owing} with loan to receive",noEntriesYet:"No record yet",
 recentEmptyText:"Add a customer in the shop book and write the first loan record.",
 customerCol:"Customer",pendingCredit:"Loan to receive",noPendingCredit:"No customer has a loan to receive. 🎉",
@@ -801,7 +826,7 @@ aboutTitle:"SDK Khata Book کے بارے میں",
 aboutText:"دکان کا ادھار کھاتہ اور میرا خرچہ/آمدنی — ہر صارف کا ڈیٹا صرف اسی کے اکاؤنٹ میں محفوظ ہے۔ واٹس ایپ پیغام، رپورٹ اور بیک اپ سب اسی ایپ میں ہے۔",
 createdBy:"بنایا گیا",servicesList:"ڈیزائن، ویب سائٹ، آن لائن مارکیٹنگ، یوٹیوب کا کام۔",
 logout:"لاگ آؤٹ",navHome:"ہوم",navShop:"دکان",navPersonal:"میرا",navReport:"رپورٹ",navAccount:"اکاؤنٹ",
-waAria:"عظیم ارسلان سے واٹس ایپ پر بات کریں",advertisement:"ایڈ",
+waAria:"عظیم ارسلان سے واٹس ایپ پر بات کریں",advertisement:"ایڈ",splashServices:"گرافک ڈیزائننگ · ویب سائٹ · ڈیجیٹل مارکیٹنگ · ایم ایس آفس · یوٹیوب آٹومیشن · آفس مینجمنٹ",splashBy:"عظیم ارسلان — واٹس ایپ 0370 8793459",reportToday:"آج",loanGivenToday:"آج ادھار دیا",receivedToday:"آج پیسے ملے",incomeToday:"آج میری آمدنی",expenseToday:"آج میرے اخراجات",openReport:"📊 رپورٹ اور بیک اپ",profilePhone:"دکان کا فون",
 customersLine:"{total} گاہک · {owing} پر ادھار رہ گیا ہے",noEntriesYet:"ابھی کوئی ریکارڈ نہیں",
 recentEmptyText:"دکان کھاتے میں گاہک شامل کر کے پہلا ادھار ریکارڈ لکھیں۔",
 customerCol:"گاہک",pendingCredit:"ادھار رہ گیا",noPendingCredit:"کسی گاہک پر ادھار رہ نہیں گیا ہے۔ 🎉",
@@ -1002,7 +1027,7 @@ function adHTML(){
 }
 function renderAds(){
   var h=adHTML();
-  ["adAuth","adHome","adReport","adMore"].forEach(function(id){var el=$(id);if(el)el.innerHTML=h});renderAnnouncement();
+  ["adAuth","adHome","adShop","adCustomer","adZaati","adReport","adMore"].forEach(function(id){var el=$(id);if(el)el.innerHTML=h});renderAnnouncement();
 }
 
 /* ---------- Computed ---------- */
@@ -1081,6 +1106,13 @@ function renderHome(){
   $("repCustomers").textContent=String(state.customers.length);
   $("repVasooli").textContent=money(sum(state.entries.filter(function(e){return e.type==="vasooli"})));
   $("repGiven").textContent=money(sum(state.entries.filter(function(e){return e.type!=="vasooli"})));
+  var td=todayStr();
+  var tEntries=state.entries.filter(function(e){return e.date===td});
+  var tExp=state.expenses.filter(function(e){return e.date===td});
+  $("repGivenToday").textContent=money(sum(tEntries.filter(function(e){return e.type!=="vasooli"})));
+  $("repReceivedToday").textContent=money(sum(tEntries.filter(function(e){return e.type==="vasooli"})));
+  $("repIncomeToday").textContent=money(sum(tExp.filter(function(e){return e.type==="aamdani"})));
+  $("repExpenseToday").textContent=money(sum(tExp.filter(function(e){return e.type!=="aamdani"})));
   $("repIncome").textContent=$("statIncomeMonth").textContent;
   $("repExpense").textContent=$("statExpenseMonth").textContent;
   var debtors=state.customers.map(function(c){return{c:c,b:balanceOf(c.id)}})
@@ -1231,7 +1263,7 @@ function renderAll(){paintShop();renderHome();renderCustomers();renderZaati();
 function showView(name){
   ["home","dukaan","customer","zaati","report","more"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden",v!==name)});
-  var navName=name==="customer"?"dukaan":name;
+  var navName=name==="customer"?"dukaan":name==="report"?"home":name;
   Array.prototype.forEach.call(document.querySelectorAll("#bottomNav [data-nav]"),function(b){
     b.classList.toggle("on",b.getAttribute("data-nav")===navName)});
   window.scrollTo(0,0);
@@ -1971,6 +2003,7 @@ function paintProfile(){
   $("greeting").textContent=t("greeting")+(name?", "+name:"")+" 👋";
   $("profileName").textContent=name||t("defaultUser");
   $("profileEmail").textContent=state.user?state.user.email:"";
+  $("profilePhone").textContent=state.shop.phone?(t("profilePhone")+": "+state.shop.phone):"";
   $("profileAvatar").textContent=initial(name||(state.user?state.user.email:"?"));
   $("profileNameInput").value=name;
   $("headerSub").textContent=shopName()?shopName():(name?t("headerSubNamed").replace("{name}",name):t("headerSub"));
@@ -2088,12 +2121,13 @@ $("adminSendLinkBtn").addEventListener("click",function(){
   if(!isAdmin()||!state.adminPassOk)return;
   busy($("adminSendLinkBtn"),true);
   state.user.sendEmailVerification().then(function(){
+    state.adminLinkSent=true;
     $("adminVerifiedBtn").classList.remove("hidden");
     adminLockMsg(at("linkSent"));busy($("adminSendLinkBtn"),false);
   }).catch(function(){busy($("adminSendLinkBtn"),false);adminLockMsg(at("notVerified"))});
 });
 $("adminVerifiedBtn").addEventListener("click",function(){
-  if(!isAdmin()||!state.adminPassOk)return;
+  if(!isAdmin()||!state.adminPassOk||!state.adminLinkSent){adminLockMsg(at("notVerified"));return}
   busy($("adminVerifiedBtn"),true);
   state.user.reload().then(function(){
     busy($("adminVerifiedBtn"),false);
@@ -2103,7 +2137,7 @@ $("adminVerifiedBtn").addEventListener("click",function(){
   }).catch(function(){busy($("adminVerifiedBtn"),false);adminLockMsg(at("notVerified"))});
 });
 $("adminLockNowBtn").addEventListener("click",function(){
-  state.adminUnlocked=false;state.adminPassOk=false;state.adminUsers=null;paintAdmin();});
+  state.adminUnlocked=false;state.adminPassOk=false;state.adminLinkSent=false;state.adminUsers=null;paintAdmin();});
 $("adminUserSearch").addEventListener("input",renderAdminUsers);
 $("announceForm").addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -2255,7 +2289,7 @@ auth.onAuthStateChanged(function(user){
   state.user=user;
   if(!user){
     stopListeners();
-    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;state.adminUnlocked=false;state.adminPassOk=false;state.adminUsers=null;
+    state.customers=[];state.entries=[];state.expenses=[];state.currentCustomerId=null;state.adminUnlocked=false;state.adminPassOk=false;state.adminLinkSent=false;state.adminUsers=null;
     state.shop={name:"",phone:"",address:"",type:"",typeOther:"",owner:"",city:"",openTime:"",closeTime:"",offDay:"",logo:""};pendingReceipt=null;paintShop();
     $("appView").classList.add("hidden");
     $("bottomNav").classList.add("hidden");
@@ -2300,8 +2334,9 @@ auth.onAuthStateChanged(function(user){
     }
     if(doc.exists&&doc.data().name){state.profileName=doc.data().name}
     else{
-      userRef().set({name:state.profileName,email:user.email,
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});
+      var patch={name:state.profileName,email:user.email};
+      if(!(doc.exists&&doc.data().createdAt))patch.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+      userRef().set(patch,{merge:true}).catch(function(){});
     }
     paintShop();paintProfile();renderHome();
   }).catch(function(){});
@@ -2474,6 +2509,10 @@ function applyLanguage(){
   }
 }
 applyLanguage();
+(function(){var sp=$("splash");if(!sp)return;
+  function hideSplash(){sp.classList.add("hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},450)}
+  sp.addEventListener("click",hideSplash);
+  setTimeout(hideSplash,1900);})();
 })();
 </script>
 </body>
